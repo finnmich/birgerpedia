@@ -1,10 +1,28 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-11-25T13:42:12.299Z",
+  "fetchedAt": "2026-12-03T03:16:26.423Z",
   "pageCount": 2,
-  "pluggCount": 2987,
+  "pluggCount": 2989,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "violent-night-2-noen-hysterisk-morsomme-hoydepunkter-1534628",
+      "title": "Noen hysterisk morsomme høydepunkter",
+      "description": "Regissør Tommy Wirkolas actionkomedie «Violent Night 2» har noen hysterisk morsomme høydepunkter med David Harbour som den hardtslående og handlekraftige Julenissen. ",
+      "url": "https://www.nrk.no/artikkel/violent-night-2-noen-hysterisk-morsomme-hoydepunkter-1534628",
+      "image": null,
+      "published": "2026-12-02T17:00:00.000Z",
+      "source": "newcms"
+    },
+    {
+      "id": "wild-horse-nine-bitande-humor-med-dramatisk-brodd-1534489",
+      "title": "Bitande humor med dramatisk brodd",
+      "description": "«Wild Horse Nine» av Martin McDonagh med John Malkovich og Sam Rockwell som CIA-agentar er bitande humor med dramatisk brodd.",
+      "url": "https://www.nrk.no/artikkel/wild-horse-nine-bitande-humor-med-dramatisk-brodd-1534489",
+      "image": null,
+      "published": "2026-12-01T14:08:44.174Z",
+      "source": "newcms"
+    },
     {
       "id": "focker-in-law-det-svingar-ikkje-av-komikken-1533950",
       "title": "Det svingar ikkje av komikken",
