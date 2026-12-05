@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-03T03:16:26.423Z",
+  "fetchedAt": "2026-12-05T12:46:22.257Z",
   "pageCount": 2,
-  "pluggCount": 2989,
+  "pluggCount": 2990,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "the-man-with-the-bag-det-var-ikkje-dette-eg-sag-for-meg-1534765",
+      "title": "Det var ikkje dette eg såg for meg",
+      "description": "Regissør Adam Shankmans «The Man with the Bag» med Alan Ritchson og Arnold Schwarzenegger er en tannlaus julekomedie utan slagkraft.",
+      "url": "https://www.nrk.no/artikkel/the-man-with-the-bag-det-var-ikkje-dette-eg-sag-for-meg-1534765",
+      "image": null,
+      "published": "2026-12-03T13:48:47.207Z",
+      "source": "newcms"
+    },
     {
       "id": "violent-night-2-noen-hysterisk-morsomme-hoydepunkter-1534628",
       "title": "Noen hysterisk morsomme høydepunkter",

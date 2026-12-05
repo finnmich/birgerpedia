@@ -1,16 +1,16 @@
 {
-  "builtAt": "2026-12-03T03:16:51.205Z",
-  "total": 3264,
+  "builtAt": "2026-12-05T12:46:47.722Z",
+  "total": 3265,
   "droppedNonBirgerOrInvalid": 2,
   "byType": {
-    "Movie": 3206,
+    "Movie": 3207,
     "TVSeries": 32,
     "Game": 26
   },
   "byRating": {
     "1": 28,
     "2": 136,
-    "3": 527,
+    "3": 528,
     "4": 1343,
     "5": 1043,
     "6": 163,
@@ -54,8 +54,8 @@
     "Walt Disney Studios Motion Pictures Norway": 12,
     "Paramount Pictures": 12,
     "New Line Cinema": 12,
+    "Prime Video": 11,
     "Star Media Entertainment": 11,
-    "Prime Video": 10,
     "Lionsgate": 10,
     "Nordisk Film": 10,
     "Many More Films": 9,
