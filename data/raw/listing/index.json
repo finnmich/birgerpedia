@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-05T12:46:22.257Z",
+  "fetchedAt": "2026-12-10T19:01:21.999Z",
   "pageCount": 2,
-  "pluggCount": 2990,
+  "pluggCount": 2991,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "dune-part-three-solid-punktum-for-episk-trilogi-1535349",
+      "title": "Solid punktum for episk trilogi",
+      "description": "Regissør Denis Villeneuves «Dune: Part Three» med Timothée Chalamet, Zendaya, Robert Pattinson og Anya Taylor-Joy setter et solid punktum for en episk trilogi.",
+      "url": "https://www.nrk.no/artikkel/dune-part-three-solid-punktum-for-episk-trilogi-1535349",
+      "image": null,
+      "published": "2026-12-09T22:00:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "the-man-with-the-bag-det-var-ikkje-dette-eg-sag-for-meg-1534765",
       "title": "Det var ikkje dette eg såg for meg",
