@@ -1,10 +1,28 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-10T19:01:21.999Z",
+  "fetchedAt": "2026-12-11T20:16:19.322Z",
   "pageCount": 2,
-  "pluggCount": 2991,
+  "pluggCount": 2993,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "i-play-rocky-ein-far-lyst-til-a-juble-1535584",
+      "title": "Ein får lyst til å juble",
+      "description": "Regissør Peter Farrellys «I Play Rocky» med Anthony Ippolito og AnnaSophia Robb er eit sjarmerende feelgood-drama om korleis ukjende Sylvester Stallone fekk spele hovudrolla i «Rocky».",
+      "url": "https://www.nrk.no/artikkel/i-play-rocky-ein-far-lyst-til-a-juble-1535584",
+      "image": null,
+      "published": "2026-12-11T13:54:06.556Z",
+      "source": "newcms"
+    },
+    {
+      "id": "fatherland-poetisk-og-sorgmodig-1535218",
+      "title": "Ei poetisk og sørgmodig reise",
+      "description": "«Fatherland» av Paweł Pawlikowski er ein poetisk og sørgmodig reise gjennom eit delt Tyskland etter andre verdskrigen.",
+      "url": "https://www.nrk.no/artikkel/fatherland-poetisk-og-sorgmodig-1535218",
+      "image": null,
+      "published": "2026-12-11T13:50:32.523Z",
+      "source": "newcms"
+    },
     {
       "id": "dune-part-three-solid-punktum-for-episk-trilogi-1535349",
       "title": "Solid punktum for episk trilogi",

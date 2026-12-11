@@ -1,34 +1,34 @@
 {
-  "updatedAt": "2026-12-10T19:01:49.173Z",
+  "updatedAt": "2026-12-11T20:16:44.309Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
       "url": "https://www.nrk.no/artikkel/10-filmer-vi-gleder-oss-til-i-host-1523805",
-      "checkedAt": "2026-11-23T13:49:32.908Z"
+      "checkedAt": "2026-12-11T20:16:19.851Z"
     },
     "1.17890800": {
       "url": "https://www.nrk.no/filmpolitiet/de-10-beste-cannes-filmene-2026-1.17890800",
-      "checkedAt": "2026-11-23T13:49:34.397Z"
+      "checkedAt": "2026-12-11T20:16:21.064Z"
     },
     "1.17886037": {
       "url": "https://www.nrk.no/filmpolitiet/filmpolitiet-sine-hoydepunkter-fra-filmfestivalen-i-cannes-1.17886037",
-      "checkedAt": "2026-11-23T13:49:36.209Z"
+      "checkedAt": "2026-12-11T20:16:21.742Z"
     },
     "1.17675349": {
       "url": "https://www.nrk.no/filmpolitiet/2026_-filmene-vi-gleder-oss-til-1.17675349",
-      "checkedAt": "2026-11-23T13:49:36.731Z"
+      "checkedAt": "2026-12-11T20:16:22.773Z"
     },
     "1.17675345": {
       "url": "https://www.nrk.no/filmpolitiet/2025_-arets-beste-filmar-1.17675345",
-      "checkedAt": "2026-11-23T13:49:37.476Z"
+      "checkedAt": "2026-12-11T20:16:23.734Z"
     },
     "1.17662765": {
       "url": "https://www.nrk.no/filmpolitiet/ti-tips-fra-filmpolitiet_-de-heteste-filmene-og-seriene-du-kan-stromme-na-1.17662765",
-      "checkedAt": "2026-11-23T13:49:41.351Z"
+      "checkedAt": "2026-12-11T20:16:24.716Z"
     },
     "1.17657961": {
       "url": "https://www.nrk.no/filmpolitiet/de-10-beste-pixar-filmene-1.17657961",
-      "checkedAt": "2026-11-23T13:49:43.155Z"
+      "checkedAt": "2026-12-11T20:16:25.724Z"
     },
     "1.17572729": {
       "url": "https://www.nrk.no/filmpolitiet/ti-filmar-vi-gler-oss-til-i-haust-1.17572729",
@@ -832,35 +832,35 @@
     },
     "1.17233104": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-filmer-pa-havet-1.17233104",
-      "checkedAt": "2026-11-22T12:07:29.281Z"
+      "checkedAt": "2026-12-11T20:16:26.730Z"
     },
     "1.17233135": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-varmende-hostfilmer-1.17233135",
-      "checkedAt": "2026-11-22T12:07:30.551Z"
+      "checkedAt": "2026-12-11T20:16:28.068Z"
     },
     "1.17233163": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-eventyrere-1.17233163",
-      "checkedAt": "2026-11-22T12:07:32.229Z"
+      "checkedAt": "2026-12-11T20:16:29.905Z"
     },
     "1.17233186": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-heistfilmer-1.17233186",
-      "checkedAt": "2026-11-22T12:07:32.459Z"
+      "checkedAt": "2026-12-11T20:16:30.120Z"
     },
     "1.17233277": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-hayao-miyazaki-1.17233277",
-      "checkedAt": "2026-11-22T12:07:33.913Z"
+      "checkedAt": "2026-12-11T20:16:31.118Z"
     },
     "1.17233321": {
       "url": "https://www.nrk.no/filmpolitiet/_-harald-er-en-stor-unge_-1.17233321",
-      "checkedAt": "2026-11-22T12:07:34.433Z"
+      "checkedAt": "2026-12-11T20:16:32.521Z"
     },
     "1.17233346": {
       "url": "https://www.nrk.no/filmpolitiet/_dod-sno-2_-far-amerikanske-forsterkninger-1.17233346",
-      "checkedAt": "2026-11-22T12:07:35.470Z"
+      "checkedAt": "2026-12-11T20:16:33.078Z"
     },
     "1.17233360": {
       "url": "https://www.nrk.no/filmpolitiet/_som-du-ser-meg_-ble-beste-norske-kinofilm-1.17233360",
-      "checkedAt": "2026-11-22T12:07:37.305Z"
+      "checkedAt": "2026-12-11T20:16:34.194Z"
     },
     "1.17233392": {
       "url": "https://www.nrk.no/filmpolitiet/_-den-eneste-med-moralen-i-behold_-1.17233392",
@@ -868,43 +868,43 @@
     },
     "1.17233435": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-ferie-pa-film-1.17233435",
-      "checkedAt": "2026-11-22T12:07:38.297Z"
+      "checkedAt": "2026-12-11T20:16:35.097Z"
     },
     "1.17233617": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-postapokalyptiske-filmer-1.17233617",
-      "checkedAt": "2026-11-22T12:07:38.586Z"
+      "checkedAt": "2026-12-11T20:16:36.643Z"
     },
     "1.17233628": {
       "url": "https://www.nrk.no/filmpolitiet/festen-1.17233628",
-      "checkedAt": "2026-11-22T12:07:39.581Z"
+      "checkedAt": "2026-12-11T20:16:37.110Z"
     },
     "1.17233661": {
       "url": "https://www.nrk.no/filmpolitiet/dette-er-de-beste-cannes-filmene_-1.17233661",
-      "checkedAt": "2026-11-22T12:07:40.836Z"
+      "checkedAt": "2026-12-11T20:16:38.427Z"
     },
     "1.17233669": {
       "url": "https://www.nrk.no/filmpolitiet/dod-sno-zombier-fenger-cannes-1.17233669",
-      "checkedAt": "2026-11-22T12:07:42.199Z"
+      "checkedAt": "2026-12-11T20:16:39.975Z"
     },
     "1.17233670": {
       "url": "https://www.nrk.no/filmpolitiet/skal-lage-norsk-black-metal-thriller-1.17233670",
-      "checkedAt": "2026-11-22T12:07:42.533Z"
+      "checkedAt": "2026-12-11T20:16:40.177Z"
     },
     "1.17233676": {
       "url": "https://www.nrk.no/filmpolitiet/_-jeg-er-den-moderne-h.c.-andersen_-1.17233676",
-      "checkedAt": "2026-11-22T12:07:43.532Z"
+      "checkedAt": "2026-12-11T20:16:41.280Z"
     },
     "1.17233679": {
       "url": "https://www.nrk.no/filmpolitiet/_-endelig_-sporsmalet-jeg-har-ventet-pa_-1.17233679",
-      "checkedAt": "2026-11-22T12:07:44.788Z"
+      "checkedAt": "2026-12-11T20:16:42.170Z"
     },
     "1.17233681": {
       "url": "https://www.nrk.no/filmpolitiet/_-vi-ler-hele-tiden_-1.17233681",
-      "checkedAt": "2026-11-22T12:07:45.555Z"
+      "checkedAt": "2026-12-11T20:16:43.410Z"
     },
     "1.17233684": {
       "url": "https://www.nrk.no/filmpolitiet/_-dette-er-min-mest-personlige-film-1.17233684",
-      "checkedAt": "2026-11-22T12:07:46.547Z"
+      "checkedAt": "2026-12-11T20:16:44.183Z"
     },
     "1.11032890": {
       "url": "https://www.nrk.no/tromsogfinnmark/dette-ble-for-mye-for-fransk-politi-1.11032890",
