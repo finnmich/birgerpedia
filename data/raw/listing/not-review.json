@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T20:16:44.309Z",
+  "updatedAt": "2026-12-12T19:04:45.807Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
@@ -32,35 +32,35 @@
     },
     "1.17572729": {
       "url": "https://www.nrk.no/filmpolitiet/ti-filmar-vi-gler-oss-til-i-haust-1.17572729",
-      "checkedAt": "2026-11-23T13:49:43.714Z"
+      "checkedAt": "2026-12-12T19:04:21.520Z"
     },
     "1.17422405": {
       "url": "https://www.nrk.no/filmpolitiet/de-10-beste-cannes-filmene-1.17422405",
-      "checkedAt": "2026-11-25T13:42:12.830Z"
+      "checkedAt": "2026-12-12T19:04:22.445Z"
     },
     "1.17309149": {
       "url": "https://www.nrk.no/filmpolitiet/de-beste-filmene-fra-berlinalen-1.17309149",
-      "checkedAt": "2026-11-25T13:42:14.267Z"
+      "checkedAt": "2026-12-12T19:04:23.431Z"
     },
     "1.17227593": {
       "url": "https://www.nrk.no/filmpolitiet/2025_-filmene-vi-gleder-oss-til-1.17227593",
-      "checkedAt": "2026-11-25T13:42:15.006Z"
+      "checkedAt": "2026-12-12T19:04:24.438Z"
     },
     "1.17227736": {
       "url": "https://www.nrk.no/filmpolitiet/2024_-arets-beste-filmer-1.17227736",
-      "checkedAt": "2026-11-25T13:42:20.869Z"
+      "checkedAt": "2026-12-12T19:04:25.453Z"
     },
     "1.17227747": {
       "url": "https://www.nrk.no/filmpolitiet/anbefaling_-de-10-beste-julefilmene-1.17227747",
-      "checkedAt": "2026-11-25T13:42:21.026Z"
+      "checkedAt": "2026-12-12T19:04:26.476Z"
     },
     "1.17227822": {
       "url": "https://www.nrk.no/filmpolitiet/10-filmer-vi-gleder-oss-til-i-host-1.17227822",
-      "checkedAt": "2026-11-25T13:42:22.249Z"
+      "checkedAt": "2026-12-12T19:04:27.495Z"
     },
     "1.17227867": {
       "url": "https://www.nrk.no/filmpolitiet/10-filmer-vi-gleder-oss-til-i-sommer-1.17227867",
-      "checkedAt": "2026-11-25T13:42:23.291Z"
+      "checkedAt": "2026-12-12T19:04:28.637Z"
     },
     "1.17227900": {
       "url": "https://www.nrk.no/filmpolitiet/de-10-beste-cannes-filmene-1.17227900",
@@ -908,71 +908,71 @@
     },
     "1.11032890": {
       "url": "https://www.nrk.no/tromsogfinnmark/dette-ble-for-mye-for-fransk-politi-1.11032890",
-      "checkedAt": "2026-11-23T13:49:44.753Z"
+      "checkedAt": "2026-12-12T19:04:29.428Z"
     },
     "1.17233690": {
       "url": "https://www.nrk.no/filmpolitiet/_-jeg-forsoker-ikke-a-romme-fra-harry-potter_-1.17233690",
-      "checkedAt": "2026-11-23T13:49:45.938Z"
+      "checkedAt": "2026-12-12T19:04:31.120Z"
     },
     "1.17233695": {
       "url": "https://www.nrk.no/filmpolitiet/oppdaget-sin-neste-film-pa-tog-i-sibir-1.17233695",
-      "checkedAt": "2026-11-23T13:49:46.593Z"
+      "checkedAt": "2026-12-12T19:04:31.549Z"
     },
     "1.17233699": {
       "url": "https://www.nrk.no/filmpolitiet/den-rode-loperen-er-klar-for-leo_-1.17233699",
-      "checkedAt": "2026-11-23T13:49:48.113Z"
+      "checkedAt": "2026-12-12T19:04:32.898Z"
     },
     "1.17233730": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-levande-bilar-1.17233730",
-      "checkedAt": "2026-11-23T13:49:48.802Z"
+      "checkedAt": "2026-12-12T19:04:33.473Z"
     },
     "1.17233795": {
       "url": "https://www.nrk.no/filmpolitiet/her-er-arets-cannes-filmer_-1.17233795",
-      "checkedAt": "2026-11-25T13:42:24.317Z"
+      "checkedAt": "2026-12-12T19:04:34.648Z"
     },
     "1.17233812": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-zombiefilmer-1.17233812",
-      "checkedAt": "2026-11-23T13:50:50.411Z"
+      "checkedAt": "2026-12-12T19:04:35.429Z"
     },
     "1.17233921": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-disneyfilmer-vi-vil-se-i-nye-versjoner-1.17233921",
-      "checkedAt": "2026-11-23T13:50:51.341Z"
+      "checkedAt": "2026-12-12T19:04:36.927Z"
     },
     "1.17233969": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-tom-hanks-1.17233969",
-      "checkedAt": "2026-11-23T13:50:52.463Z"
+      "checkedAt": "2026-12-12T19:04:37.432Z"
     },
     "1.17233995": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-arnold-oneliners-1.17233995",
-      "checkedAt": "2026-11-23T13:50:53.679Z"
+      "checkedAt": "2026-12-12T19:04:38.427Z"
     },
     "1.17234025": {
       "url": "https://www.nrk.no/filmpolitiet/disse-filmene-vinner-oscar_-1.17234025",
-      "checkedAt": "2026-11-23T13:50:56.681Z"
+      "checkedAt": "2026-12-12T19:04:39.453Z"
     },
     "1.17234169": {
       "url": "https://www.nrk.no/filmpolitiet/vil-endre-svenskenes-nasjonale-identitet-1.17234169",
-      "checkedAt": "2026-11-23T13:50:57.128Z"
+      "checkedAt": "2026-12-12T19:04:40.433Z"
     },
     "1.17234172": {
       "url": "https://www.nrk.no/filmpolitiet/_-aeresdrap-fra-et-annet-perspektiv-1.17234172",
-      "checkedAt": "2026-11-23T13:50:58.184Z"
+      "checkedAt": "2026-12-12T19:04:41.438Z"
     },
     "1.17234203": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-tom-cruise-1.17234203",
-      "checkedAt": "2026-11-23T13:50:59.621Z"
+      "checkedAt": "2026-12-12T19:04:42.889Z"
     },
     "1.17234405": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-gangsterfilmer-1.17234405",
-      "checkedAt": "2026-11-23T13:51:00.243Z"
+      "checkedAt": "2026-12-12T19:04:43.462Z"
     },
     "1.17234573": {
       "url": "https://www.nrk.no/filmpolitiet/se-traileren-til-tommy-wirkolas-hollywood-film_-1.17234573",
-      "checkedAt": "2026-11-23T13:51:01.206Z"
+      "checkedAt": "2026-12-12T19:04:44.632Z"
     },
     "1.17234594": {
       "url": "https://www.nrk.no/filmpolitiet/hva-kan-disse-kjekkasene-fa-til-sammen_-1.17234594",
-      "checkedAt": "2026-11-23T13:51:02.493Z"
+      "checkedAt": "2026-12-12T19:04:45.665Z"
     },
     "1.17234616": {
       "url": "https://www.nrk.no/filmpolitiet/tony-scott-kjedet-meg-aldri_-1.17234616",
