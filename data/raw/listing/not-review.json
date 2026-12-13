@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T11:21:26.951Z",
+  "updatedAt": "2026-12-13T18:37:18.881Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
@@ -96,35 +96,35 @@
     },
     "1.17228144": {
       "url": "https://www.nrk.no/filmpolitiet/vant-gulloven-i-venezia-1.17228144",
-      "checkedAt": "2026-11-28T12:33:05.610Z"
+      "checkedAt": "2026-12-13T18:36:54.881Z"
     },
     "1.17228331": {
       "url": "https://www.nrk.no/filmpolitiet/10-oscar-filmer-du-bor-se-1.17228331",
-      "checkedAt": "2026-11-28T12:33:06.561Z"
+      "checkedAt": "2026-12-13T18:36:55.807Z"
     },
     "1.17228405": {
       "url": "https://www.nrk.no/filmpolitiet/2023_-filmene-vi-gleder-oss-til-1.17228405",
-      "checkedAt": "2026-11-28T12:33:07.892Z"
+      "checkedAt": "2026-12-13T18:36:56.812Z"
     },
     "1.17228417": {
       "url": "https://www.nrk.no/filmpolitiet/2022_-arets-beste-filmer-1.17228417",
-      "checkedAt": "2026-11-28T12:33:08.601Z"
+      "checkedAt": "2026-12-13T18:36:57.744Z"
     },
     "1.17228521": {
       "url": "https://www.nrk.no/filmpolitiet/5-emmy-serier-du-bor-sjekke-ut-1.17228521",
-      "checkedAt": "2026-11-28T12:33:09.593Z"
+      "checkedAt": "2026-12-13T18:36:58.833Z"
     },
     "1.17228642": {
       "url": "https://www.nrk.no/filmpolitiet/de-10-mest-spennende-cannes-filmene-1.17228642",
-      "checkedAt": "2026-11-28T12:33:10.882Z"
+      "checkedAt": "2026-12-13T18:36:59.950Z"
     },
     "1.17228719": {
       "url": "https://www.nrk.no/filmpolitiet/7-oscar-filmer-du-bor-se-1.17228719",
-      "checkedAt": "2026-11-28T12:33:11.598Z"
+      "checkedAt": "2026-12-13T18:37:00.733Z"
     },
     "1.15841416": {
       "url": "https://www.nrk.no/kultur/anbefaling_-dette-kan-du-oppleve-pa-scener-og-kino-no-1.15841416",
-      "checkedAt": "2026-11-28T12:33:12.553Z"
+      "checkedAt": "2026-12-13T18:37:01.711Z"
     },
     "1.15814981": {
       "url": "https://www.nrk.no/kultur/anbefaling_-ni-tips-til-kultur-med-rasisme-som-tema-1.15814981",
@@ -1044,71 +1044,71 @@
     },
     "1.17235391": {
       "url": "https://www.nrk.no/filmpolitiet/kan-fransk-stumfilm-vinne-oscar_-1.17235391",
-      "checkedAt": "2026-11-27T13:17:24.401Z"
+      "checkedAt": "2026-12-13T18:37:02.965Z"
     },
     "1.17235416": {
       "url": "https://www.nrk.no/filmpolitiet/2011_-arets-beste-filmer-1.17235416",
-      "checkedAt": "2026-11-27T13:17:25.322Z"
+      "checkedAt": "2026-12-13T18:37:03.746Z"
     },
     "1.17235432": {
       "url": "https://www.nrk.no/filmpolitiet/topp-10_-julefilmer-1.17235432",
-      "checkedAt": "2026-11-27T13:17:26.209Z"
+      "checkedAt": "2026-12-13T18:37:04.746Z"
     },
     "1.17235500": {
       "url": "https://www.nrk.no/filmpolitiet/scorsese-filmer-harry-hole_-1.17235500",
-      "checkedAt": "2026-11-27T13:17:27.529Z"
+      "checkedAt": "2026-12-13T18:37:05.832Z"
     },
     "1.17235609": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-filmsjaforer-1.17235609",
-      "checkedAt": "2026-11-27T13:17:28.188Z"
+      "checkedAt": "2026-12-13T18:37:06.737Z"
     },
     "1.17235697": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-star-wars-scener-1.17235697",
-      "checkedAt": "2026-11-27T13:17:29.195Z"
+      "checkedAt": "2026-12-13T18:37:07.734Z"
     },
     "1.17235781": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-ninjafilm-1.17235781",
-      "checkedAt": "2026-11-27T13:17:30.353Z"
+      "checkedAt": "2026-12-13T18:37:08.756Z"
     },
     "1.17235783": {
       "url": "https://www.nrk.no/filmpolitiet/limbo-i-amandarus_-1.17235783",
-      "checkedAt": "2026-11-27T13:17:31.379Z"
+      "checkedAt": "2026-12-13T18:37:09.982Z"
     },
     "1.17235784": {
       "url": "https://www.nrk.no/filmpolitiet/slik-var-amanda-festen_-1.17235784",
-      "checkedAt": "2026-11-27T13:17:32.411Z"
+      "checkedAt": "2026-12-13T18:37:10.998Z"
     },
     "1.17235844": {
       "url": "https://www.nrk.no/filmpolitiet/se-mot-stjernene_-1.17235844",
-      "checkedAt": "2026-11-27T13:17:33.171Z"
+      "checkedAt": "2026-12-13T18:37:11.799Z"
     },
     "1.17235857": {
       "url": "https://www.nrk.no/filmpolitiet/filmen-om-utoya-_-en-utenkelig-tanke_-1.17235857",
-      "checkedAt": "2026-11-27T13:17:34.447Z"
+      "checkedAt": "2026-12-13T18:37:13.029Z"
     },
     "1.17235867": {
       "url": "https://www.nrk.no/filmpolitiet/kan-film-gi-deg-hap_-1.17235867",
-      "checkedAt": "2026-11-27T13:17:35.156Z"
+      "checkedAt": "2026-12-13T18:37:14.044Z"
     },
     "1.17235974": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-filmlaerere-1.17235974",
-      "checkedAt": "2026-11-27T13:17:36.173Z"
+      "checkedAt": "2026-12-13T18:37:14.766Z"
     },
     "1.17236059": {
       "url": "https://www.nrk.no/filmpolitiet/filmpolitiets-kortfilmpris-2011-1.17236059",
-      "checkedAt": "2026-11-27T13:17:37.356Z"
+      "checkedAt": "2026-12-13T18:37:15.935Z"
     },
     "1.17236087": {
       "url": "https://www.nrk.no/filmpolitiet/slik-fester-nordmenn-i-cannes-1.17236087",
-      "checkedAt": "2026-11-27T13:17:38.160Z"
+      "checkedAt": "2026-12-13T18:37:17.006Z"
     },
     "1.17236088": {
       "url": "https://www.nrk.no/filmpolitiet/_-jeg-hadde-problemer-med-gud-1.17236088",
-      "checkedAt": "2026-11-27T13:17:39.165Z"
+      "checkedAt": "2026-12-13T18:37:17.933Z"
     },
     "1.17236091": {
       "url": "https://www.nrk.no/filmpolitiet/jo-nesbo-bestemmer_-1.17236091",
-      "checkedAt": "2026-11-27T13:17:40.197Z"
+      "checkedAt": "2026-12-13T18:37:18.810Z"
     },
     "1.17236095": {
       "url": "https://www.nrk.no/filmpolitiet/_-kritikere-skremmer-meg_-1.17236095",
