@@ -49,8 +49,8 @@ updates:
 
       # @types/node tracks the Node runtime, not "newest wins".
       # DefinitelyTyped publishes parallel majors for exactly this reason,
-      # and CI runs Node 24 (Active LTS). Bump this by hand when the
-      # workflow's node-version moves.
+      # and CI runs the Node major pinned in /.nvmrc (26, Active LTS).
+      # Bump this by hand when .nvmrc moves.
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
 

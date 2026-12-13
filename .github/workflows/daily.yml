@@ -54,11 +54,10 @@ jobs:
         with:
           fetch-depth: 0              # we'll commit on top of main
 
-      # Node 24 is the Active LTS line. Astro 7 requires >=22.22.0, so the
-      # previous Node 20 pin can no longer build the site.
+      # Node version lives in .nvmrc (shared with ci.yml and local `nvm use`).
       - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: app/package-lock.json
 
