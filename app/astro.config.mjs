@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
+import { isIndexedPerson } from './src/lib/people-policy.mjs';
 
 // Cache-busting tag for the JSON in public/data/. Those files keep fixed
 // URLs across deploys, so a browser can keep an old copy while the new JS
@@ -22,6 +23,18 @@ function dataVersion() {
     h.update(String(Date.now()));   // no data yet — any fresh value will do
   }
   return h.digest('hex').slice(0, 10);
+}
+
+// Person pages that carry `noindex` (see people-policy.mjs). people.json
+// lists every person with a page and is written by sync-data, which runs
+// before the config loads (same as dataVersion above).
+function unindexedPeople() {
+  try {
+    const people = JSON.parse(readFileSync(new URL('./public/data/people.json', import.meta.url), 'utf8'));
+    return people.filter((p) => !isIndexedPerson(p.n)).map((p) => `/people/${p.slug}/`);
+  } catch {
+    return [];
+  }
 }
 
 // Resolve the canonical site URL. In CI we *must* know it — otherwise every
@@ -51,16 +64,23 @@ try {
   }
 } catch { /* malformed ASTRO_SITE — fall back to '/' */ }
 
+// A sitemap lists only pages meant for search: not the /random redirect
+// stub, not noindexed person pages. Paths are relative to `base`.
+const NOT_IN_SITEMAP = new Set(['/random/', ...unindexedPeople()]);
+
 export default defineConfig({
   // Override at deploy time via `ASTRO_SITE` if you're on a custom domain.
   // GitHub Pages default URL is https://<user>.github.io/<repo>; set ASTRO_SITE
   // as a repo variable so the workflow's build step picks it up automatically.
   site: SITE ?? 'https://birgerpedia.local',
   base: BASE,
+  // Pages are served as <path>/index.html and GH Pages 301s the slashless
+  // form, so make dev behave the same: a link that misses the slash shows
+  // up locally instead of as a redirect in production. `u()` adds it.
+  trailingSlash: 'always',
   integrations: [
     vue({ jsx: false }),
-    // /random is a noindex redirect stub — keep it out of the sitemap too.
-    sitemap({ filter: (page) => !new URL(page).pathname.endsWith('/random/') }),
+    sitemap({ filter: (page) => !NOT_IN_SITEMAP.has(new URL(page).pathname.slice(BASE.length - 1)) }),
   ],
 
   vite: {

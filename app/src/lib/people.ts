@@ -11,6 +11,7 @@ import { reviewIndex } from './data';
 import type { ReviewIndexEntry } from './types';
 import { allEnrichment } from './enrichment';
 import { slugify } from './slug';
+import { hasPersonPage } from './people-policy.mjs';
 
 // Read once at module init — see enrichment.ts for why this is a runtime
 // fs read rather than a `import enrichmentJson from '...'` (Vite would
@@ -187,16 +188,9 @@ export function findPerson(slug: string): PersonPage | undefined {
   return peopleMap.get(slug);
 }
 
-// Threshold for static-page generation:
-//   - 2+ appearances always qualify (real cross-corpus presence)
-//   - 1-credit directors / creators only qualify when we have a TMDB profile
-//     photo for them — otherwise the page is just a single review card and
-//     nothing else, which is wasted weight (876 such pages in the previous
-//     build). Their name simply renders as plain text on review pages.
+// People without a page render as plain text on review pages.
 export function eligibleForPage(p: PersonPage): boolean {
-  if (p.total >= 2) return true;
-  if ((p.asDirector + p.asCreator) >= 1 && p.profile) return true;
-  return false;
+  return hasPersonPage({ total: p.total, directed: p.asDirector + p.asCreator, hasProfile: !!p.profile });
 }
 
 export const eligiblePeople = people.filter(eligibleForPage);

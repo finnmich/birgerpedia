@@ -6,6 +6,8 @@ import { eligiblePeople, findPerson, type PersonRole } from '../../lib/people';
 import { sanitizeQuotes, ratingLabel } from '../../lib/format';
 import { u } from '../../lib/url';
 import { breadcrumbs } from '../../lib/seo';
+import { isIndexedPerson } from '../../lib/people-policy.mjs';
+import { releaseYear } from '../../lib/enrichment';
 
 export async function getStaticPaths() {
   return eligiblePeople.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
@@ -76,6 +78,18 @@ const personLd = {
   name: p.name,
   ...(p.profile && { image: p.profile }),
 };
+// Search snippet: how many works, the average, and the high point.
+// Counted per review, so directing and writing one film is one film.
+const reviewed = new Set(p.appearances.map((a) => a.review.id)).size;
+const [one, many] = primaryRole === 'creator' ? ['serie', 'serier'] : ['film', 'filmer'];
+const by = primaryRole === 'actor' ? 'med' : 'av';
+const avg = p.avgRating !== null && p.totalRated > 1 ? `, med snittkast ${p.avgRating.toFixed(2).replace('.', ',')}` : '';
+const best = p.best && p.best !== p.worst ? p.best.review : null;
+const description = [
+  `Birger Vestmo har anmeldt ${reviewed === 1 ? `én ${one}` : `${reviewed} ${many}`} ${by} ${p.name}${avg}.`,
+  best && `Høyest: ${sanitizeQuotes(best.name)} (${releaseYear(best) ?? best.year}), terningkast ${best.rating}.`,
+].filter(Boolean).join(' ');
+
 const crumbsLd = breadcrumbs([
   { name: 'Birgerpedia', path: '/' },
   { name: 'Personer', path: '/people' },
@@ -85,8 +99,9 @@ const crumbsLd = breadcrumbs([
 
 <Page
   current=""
-  title={`${p.name} — Birgerpedia`}
-  description={`Hvert av Birger Vestmos terningkast på ${p.name}: ${subtitleRoles.join(', ')}.`}
+  title={`${p.name}: ${many} og terningkast — Birgerpedia`}
+  description={description}
+  noindex={!isIndexedPerson(p.total)}
   ogImage={p.profile}
   ogType="profile"
   jsonLd={[personLd, crumbsLd]}

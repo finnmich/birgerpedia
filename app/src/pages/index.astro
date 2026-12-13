@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { abs, SITE_NAME } from '../lib/seo';
+import { abs, BIRGER, SITE_NAME } from '../lib/seo';
 import Card from '../components/Card.astro';
 import Die from '../components/Die.astro';
 import Stamp from '../components/Stamp.astro';
@@ -42,7 +42,7 @@ const sixSpotlight = perfectSix.slice(0, 3);
 // Slim pool of all sixers, embedded as JSON for the client-side
 // per-page-load shuffle. ~72 items × ~200B ≈ 15 KB.
 const sixPool = perfectSix.map((r) => ({
-  slug: r.slug,
+  href: u(`/reviews/${r.slug}`),
   name: sanitizeQuotes(r.name),
   year: r.year,
   headline: r.headline ? sanitizeQuotes(r.headline) : null,
@@ -77,12 +77,15 @@ const initialIdx = Math.floor(Math.random() * Math.max(1, heroPool.length));
 
 <Page
   current="/"
+  title="Birger Vestmos filmanmeldelser og terningkast — Birgerpedia"
+  description={`Alle ${SUMMARY.total.toLocaleString('nb-NO')} anmeldelser Birger Vestmo har skrevet for NRK Filmpolitiet siden ${SUMMARY.yearMin}. Søk på tittel, regissør eller skuespiller, og se terningkastet.`}
   jsonLd={[{
     '@type': 'WebSite',
     name: SITE_NAME,
     url: abs('/'),
     inLanguage: 'nb',
     description: `Alle Birger Vestmos anmeldelser for NRK Filmpolitiet fra ${SUMMARY.yearMin} til i dag.`,
+    about: BIRGER,
   }]}
 >
   <!-- ============================================
@@ -201,7 +204,7 @@ const initialIdx = Math.floor(Math.random() * Math.max(1, heroPool.length));
 
     <a href={u('/reviews?r=6')} class="all-link h-eyebrow">Alle {SUMMARY.perfect6} sekserne →</a>
 
-    <script is:inline define:vars={{ pool: sixPool, base: import.meta.env.BASE_URL }}>
+    <script is:inline define:vars={{ pool: sixPool }}>
       // Reshuffle the three Mesterverk cards on every page load.
       // Runs synchronously before paint, so users see fresh picks — not the
       // SSR fallback that's left in place for crawlers / no-JS.
@@ -224,7 +227,7 @@ const initialIdx = Math.floor(Math.random() * Math.max(1, heroPool.length));
         cards.forEach((card, i) => {
           const r = picks[i];
           if (!r) return;
-          card.href = base + 'reviews/' + r.slug;
+          card.href = r.href;
           const img = card.querySelector('.six-img');
           if (img) img.style.backgroundImage = r.image ? `url('${r.image}')` : '';
           const meta = card.querySelector('[data-six-meta]');

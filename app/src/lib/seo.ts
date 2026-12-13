@@ -5,7 +5,7 @@
 // resolves against `site` from astro.config.mjs (ASTRO_SITE). Switching
 // domains is then just a change of that variable.
 
-import { u } from './url';
+import { u, withSlash } from './url';
 
 const SITE = import.meta.env.SITE;
 
@@ -19,24 +19,38 @@ export function abs(path: string): string {
 // <path>/index.html and GH Pages 301s the slashless form to the slashed
 // one, and @astrojs/sitemap lists the slashed form, so canonicals match.
 export function canonicalFor(pathname: string): string {
-  const p = /\/$|\.[a-z0-9]+$/i.test(pathname) ? pathname : `${pathname}/`;
-  return new URL(p, SITE).href;
+  return new URL(withSlash(pathname), SITE).href;
 }
 
 export const SITE_NAME = 'Birgerpedia';
 export const DEFAULT_OG_IMAGE = '/og/home.png';
 
+// sameAs ties these to the entities search engines already know, so every
+// review's author and publisher resolve to the real Birger Vestmo and NRK.
 export const BIRGER = {
   '@type': 'Person',
   name: 'Birger Vestmo',
+  jobTitle: 'Filmanmelder',
   url: 'https://www.nrk.no/forfatter/birger-vestmo-18.264',
+  sameAs: [
+    'https://no.wikipedia.org/wiki/Birger_Vestmo',
+    'https://www.wikidata.org/wiki/Q3657124',
+  ],
 } as const;
 
 export const NRK = {
   '@type': 'Organization',
   name: 'NRK',
   url: 'https://www.nrk.no/',
+  sameAs: ['https://www.wikidata.org/wiki/Q190238'],
 } as const;
+
+// BCP 47 tag for a review's language. The data uses ISO 639-3 `sme` for
+// Northern Sami, whose shortest tag is `se`; unset means bokmål.
+export function langTag(language: string | null | undefined): string {
+  if (language === 'sme') return 'se';
+  return language || 'nb';
+}
 
 // schema.org type for the reviewed work. Unknown types fall back to the
 // generic CreativeWork rather than guessing.
@@ -54,7 +68,7 @@ export function breadcrumbs(items: Array<{ name: string; path: string }>) {
       '@type': 'ListItem',
       position: i + 1,
       name: it.name,
-      item: canonicalFor(u(it.path)),
+      item: abs(it.path),
     })),
   };
 }

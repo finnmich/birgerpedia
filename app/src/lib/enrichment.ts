@@ -8,6 +8,8 @@
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { isConfidentMatch } from './tmdb-match.mjs';
+import type { ReviewIndexEntry } from './types';
 
 // Resolve relative to the project working directory, not import.meta.url —
 // Astro bundles lib files into the build output, which changes the
@@ -118,4 +120,22 @@ export function tmdbUrl(e: Enrichment): string | null {
 
 export function imdbUrl(e: Enrichment): string | null {
   return e.external?.imdb ? `https://www.imdb.com/title/${e.external.imdb}/` : null;
+}
+
+export function wikidataUrl(e: Enrichment): string | null {
+  return e.external?.wikidata ? `https://www.wikidata.org/wiki/${e.external.wikidata}` : null;
+}
+
+// The work's original release date (ISO), from TMDB only when the match is
+// one we trust: a wrong date in a title or in schema.org is worse than none.
+export function releaseDateFor(reviewId: string): string | null {
+  const e = enrichmentFor(reviewId);
+  return e && isConfidentMatch(e) ? e.releaseDate || null : null;
+}
+
+// The year shown beside a title, e.g. "Dragetreneren (2025)". Falls back to
+// the Norwegian premiere NRK lists when TMDB has no trusted date.
+export function releaseYear(r: ReviewIndexEntry): number | null {
+  const date = releaseDateFor(r.id) ?? r.factbox?.norgespremiere ?? null;
+  return date ? Number(date.slice(0, 4)) || null : null;
 }

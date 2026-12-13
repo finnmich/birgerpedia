@@ -2,8 +2,7 @@
 import type { APIRoute } from 'astro';
 import { reviewIndex } from '../lib/data';
 import { sanitizeQuotes } from '../lib/format';
-
-const SITE = (import.meta.env.SITE ?? 'https://birgerpedia.local').replace(/\/$/, '');
+import { abs } from '../lib/seo';
 
 function escape(s: string): string {
   return s
@@ -20,16 +19,16 @@ export const GET: APIRoute = () => {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Birgerpedia — siste anmeldelser</title>
-    <link>${SITE}/</link>
-    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
+    <link>${abs('/')}</link>
+    <atom:link href="${abs('/feed.xml')}" rel="self" type="application/rss+xml" />
     <description>De nyeste anmeldelsene fra Birger Vestmo.</description>
     <language>nb-NO</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     ${items.map((r) => `
     <item>
       <title>${escape(sanitizeQuotes(r.name))} — terningkast ${r.rating ?? '—'}</title>
-      <link>${SITE}/reviews/${r.slug}</link>
-      <guid isPermaLink="true">${SITE}/reviews/${r.slug}</guid>
+      <link>${abs(`/reviews/${r.slug}`)}</link>
+      <guid isPermaLink="true">${abs(`/reviews/${r.slug}`)}</guid>
       <pubDate>${r.publishedAt ? new Date(r.publishedAt).toUTCString() : ''}</pubDate>
       <dc:creator>Birger Vestmo</dc:creator>
       ${r.headline ? `<description>«${escape(sanitizeQuotes(r.headline))}»${r.factbox?.regi ? ` — av ${escape(r.factbox.regi)}` : ''}</description>` : ''}

@@ -7,7 +7,7 @@ import { reviewIndex } from '../../lib/data';
 import { reviewSlug, slugify } from '../../lib/slug';
 import { formatNorwegianDate, formatRuntime, languageName, ratingLabel, sanitizeQuotes } from '../../lib/format';
 import type { ReviewIndexEntry } from '../../lib/types';
-import { enrichmentFor, tmdbUrl, imdbUrl } from '../../lib/enrichment';
+import { enrichmentFor, tmdbUrl, imdbUrl, wikidataUrl, releaseDateFor, releaseYear } from '../../lib/enrichment';
 import { readFileSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 
@@ -24,7 +24,7 @@ function externalFor(reviewId: string) {
 import { eligibleSlugs } from '../../lib/people';
 import { u } from '../../lib/url';
 import { countryName } from '../../lib/countries.mjs';
-import { BIRGER, NRK, breadcrumbs, workType } from '../../lib/seo';
+import { BIRGER, NRK, breadcrumbs, langTag, workType } from '../../lib/seo';
 import { isConfidentMatch } from '../../lib/tmdb-match.mjs';
 
 // Whether a name has a person page worth linking to. Splits joint credits
@@ -42,14 +42,33 @@ function personLinks(name: string | null | undefined) {
 }
 
 export async function getStaticPaths() {
-  return reviewIndex.map((r) => ({
-    params: { slug: r.slug },
-    props: { review: r },
-  }));
+  // Search-result titles: "Dragetreneren (2025): anmeldelse, terningkast 4".
+  // The film's year keeps remakes apart. A film Birger reviewed twice
+  // (cinema, then DVD) also names when the review ran: the year, or the
+  // date if both ran the same year.
+  const tally = (keys: string[]) =>
+    keys.reduce((m, k) => m.set(k, (m.get(k) ?? 0) + 1), new Map<string, number>());
+  const works = reviewIndex.map((r) => {
+    const year = releaseYear(r);
+    return `${sanitizeQuotes(r.name)}${year ? ` (${year})` : ''}`;
+  });
+  const inYear = reviewIndex.map((r, i) => `${works[i]} fra ${r.year}`);
+  const workUses = tally(works);
+  const yearUses = tally(inYear);
+  return reviewIndex.map((r, i) => {
+    const when = workUses.get(works[i]) === 1 ? ''
+      : yearUses.get(inYear[i]) === 1 ? ` fra ${r.year}`
+      : ` fra ${formatNorwegianDate(r.publishedAt)}`;
+    const kast = r.rating != null ? `, terningkast ${r.rating}` : '';
+    return {
+      params: { slug: r.slug },
+      props: { review: r, title: `${works[i]}: anmeldelse${when}${kast} — Birgerpedia` },
+    };
+  });
 }
 
-interface Props { review: ReviewIndexEntry; }
-const { review: r } = Astro.props;
+interface Props { review: ReviewIndexEntry; title: string; }
+const { review: r, title } = Astro.props;
 // Pre-2007 reviews recovered from the Wayback Machine whose nrk.no page is gone.
 const archivedOnly = r.url.startsWith('https://web.archive.org/');
 
@@ -126,13 +145,18 @@ function verdict(score: number | null | undefined, kind: 'r6' | 'r10' | 'r100'):
 // schema.org: Birger's review (published by NRK, so `url` is the NRK
 // article) of the work, plus the breadcrumb trail shown in the page head.
 const fb = r.factbox ?? ({} as Partial<typeof r.factbox>);
+// TMDB facts go into schema.org only from matches we trust (tmdb-match.mjs).
+const confident = tmdb && isConfidentMatch(tmdb) ? tmdb : null;
+const released = releaseDateFor(r.id);
+const runtime = fb.lengdeMinutes ?? confident?.runtime ?? null;
 const people = (names: string | null | undefined) =>
   personLinks(names).map((n) => ({ '@type': 'Person', name: n.name }));
 const work: Record<string, unknown> = {
   '@type': workType(r.type),
   name: sanitizeQuotes(r.name),
   ...(r.originalTitle && r.originalTitle !== r.name && { alternateName: r.originalTitle }),
-  ...(fb.produksjonsAr && { dateCreated: fb.produksjonsAr }),
+  ...(released && { dateCreated: released }),
+  ...(runtime && { duration: `PT${runtime}M` }),
   ...(fb.sjanger?.length && { genre: fb.sjanger }),
   ...(heroImage && { image: heroImage }),
   ...(fb.regi && { director: people(fb.regi) }),
@@ -140,15 +164,24 @@ const work: Record<string, unknown> = {
   ...(fb.skuespillere?.length && {
     actor: fb.skuespillere.slice(0, 8).map((name) => ({ '@type': 'Person', name })),
   }),
-  // sameAs asserts identity, so only for matches we trust (see tmdb-match.mjs).
-  ...(tmdb && isConfidentMatch(tmdb) && { sameAs: [tmdbUrl(tmdb), imdbUrl(tmdb)].filter(Boolean) }),
+  ...(confident && {
+    sameAs: [tmdbUrl(confident), imdbUrl(confident), wikidataUrl(confident)].filter(Boolean),
+  }),
 };
+// NRK's headline and abstract often just repeat the title: the headline
+// "Forza Motorsport 6", the abstract "ANMELDELSE: «Couture»" (most of the
+// recent ones). Those say nothing a search result doesn't already show,
+// so they count as missing.
+const bare = (t: string) => t.toLowerCase().replace(/^anmeldelse\s*:?/, '').replace(/[^\p{L}\p{N}]/gu, '');
+const headline = r.headline && bare(r.headline) !== bare(r.name) ? sanitizeQuotes(r.headline) : null;
+const abstract = r.abstract && ![r.name, r.headline].some((t) => t && bare(t) === bare(r.abstract!))
+  ? r.abstract : null;
 const reviewLd = {
   '@type': 'Review',
   ...(r.headline && { name: r.headline }),
-  ...(r.abstract && { description: r.abstract }),
+  ...(abstract && { description: abstract }),
   url: r.url,
-  inLanguage: 'nb',
+  inLanguage: langTag(r.language),
   ...(r.publishedAt && { datePublished: r.publishedAt }),
   author: BIRGER,
   publisher: NRK,
@@ -157,12 +190,27 @@ const reviewLd = {
     reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 6, worstRating: 1 },
   }),
 };
-// Many pre-2007 reviews have no headline; their opening paragraph still
-// beats the generic site blurb as a search snippet.
+// Search snippet: the verdict first, in the words people search with
+// ("terningkast", "NRK"), then what else the page offers. Many pre-2007
+// reviews have no headline; their opening paragraph fills in instead.
 const clip = (t: string, n = 155) => t.length <= n ? t : `${t.slice(0, t.lastIndexOf(' ', n - 1))} …`;
-const metaDescription = r.headline
-  ? `«${r.headline}» — Birger Vestmos anmeldelse av ${sanitizeQuotes(r.name)}`
-  : r.abstract ? clip(r.abstract) : undefined;
+const year = releaseYear(r);
+const maker = fb.regi ? `regi ${fb.regi}` : fb.serieskaper ? `skapt av ${fb.serieskaper}` : null;
+const about = [year, maker].filter(Boolean).join(', ');
+const reviewed = `${sanitizeQuotes(r.name)}${about ? ` (${about})` : ''}`;
+const lead = r.rating != null
+  ? `Birger Vestmo ga ${reviewed} terningkast ${r.rating} i NRK Filmpolitiet`
+  : `Birger Vestmos anmeldelse av ${reviewed} i NRK Filmpolitiet`;
+const scores = [tmdb?.voteAverage != null && tmdb.voteCount && 'TMDB', ext?.imdb != null && 'IMDb'].filter(Boolean);
+const extras = [
+  scores.length > 0 && `sammenlign med ${scores.join(' og ')}`,
+  watchStream.length > 0 ? 'se hvor den strømmes'
+    : watchRentBuy.length > 0 ? 'se hvor du kan leie eller kjøpe den' : null,
+].filter(Boolean).join(', og ');
+const offers = extras && `${extras[0].toUpperCase()}${extras.slice(1)}.`;
+const metaDescription = clip(
+  [headline ? `${lead}: «${headline}».` : `${lead}.`, (!headline && abstract) || offers].filter(Boolean).join(' '),
+);
 
 const crumbsLd = breadcrumbs([
   { name: 'Birgerpedia', path: '/' },
@@ -173,7 +221,7 @@ const crumbsLd = breadcrumbs([
 
 <Page
   current="reviews"
-  title={`${sanitizeQuotes(r.name)} — terningkast ${r.rating ?? '—'} — Birgerpedia`}
+  title={title}
   description={metaDescription}
   ogImage={heroImage}
   ogType="article"
@@ -196,7 +244,7 @@ const crumbsLd = breadcrumbs([
           <div class="r-kicker h-kicker">
             {r.reviewType ?? 'Anmeldelse'}
             {r.platform && (<><span class="sep">·</span><span>{r.platform}</span></>)}
-            {r.language && r.language !== 'nb' && (<><span class="sep">·</span><span lang={r.language}>{languageName(r.language)}</span></>)}
+            {r.language && r.language !== 'nb' && (<><span class="sep">·</span><span lang={langTag(r.language)}>{languageName(r.language)}</span></>)}
           </div>
 
           <h1 class="r-title h-display">{sanitizeQuotes(r.name)}</h1>
@@ -206,7 +254,7 @@ const crumbsLd = breadcrumbs([
           )}
 
           {r.headline && (
-            <p class="r-headline italic" lang={r.language ?? undefined}>«{sanitizeQuotes(r.headline)}»</p>
+            <p class="r-headline italic" lang={langTag(r.language)}>«{sanitizeQuotes(r.headline)}»</p>
           )}
 
           <ul class="r-credits t-mono">
@@ -472,9 +520,7 @@ const crumbsLd = breadcrumbs([
           <div class="tmdb-links" aria-label="Eksterne lenker">
             {tmdbUrl(tmdb) && <a class="btn" href={tmdbUrl(tmdb)} target="_blank" rel="noopener">TMDB ↗</a>}
             {imdbUrl(tmdb) && <a class="btn" href={imdbUrl(tmdb)} target="_blank" rel="noopener">IMDb ↗</a>}
-            {tmdb.external.wikidata && (
-              <a class="btn" href={`https://www.wikidata.org/wiki/${tmdb.external.wikidata}`} target="_blank" rel="noopener">Wikidata ↗</a>
-            )}
+            {wikidataUrl(tmdb) && <a class="btn" href={wikidataUrl(tmdb)} target="_blank" rel="noopener">Wikidata ↗</a>}
           </div>
         </header>
 
@@ -665,6 +711,7 @@ const crumbsLd = breadcrumbs([
   </article>
 
   <script>
+    import { u } from '../../lib/url';
     // Per-page keyboard nav: n = next (newer), p = previous (older), r = random.
     document.addEventListener('keydown', (e) => {
       const t = e.target as HTMLElement;
@@ -679,8 +726,7 @@ const crumbsLd = breadcrumbs([
         if (a) { e.preventDefault(); location.href = a.href; }
       } else if (e.key === 'r') {
         e.preventDefault();
-        // BASE_URL is injected by Vite/Astro at build time.
-        location.href = import.meta.env.BASE_URL + 'random';
+        location.href = u('/random');
       }
     });
   </script>

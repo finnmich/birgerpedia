@@ -14,6 +14,7 @@ import { mkdir, copyFile, readdir, readFile, writeFile, rm } from 'node:fs/promi
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isConfidentMatch, heldTmdbId } from '../src/lib/tmdb-match.mjs';
+import { hasPersonPage } from '../src/lib/people-policy.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC  = resolve(ROOT, '..', 'data', 'processed');
@@ -929,9 +930,16 @@ function computePeopleIndex(reviews, enrichment) {
   }
   const lookup = (name) => profileExact.get(name) ?? profileFold.get(fold(name)) ?? null;
 
-  function bump(name, role, rating) {
+  // One count per person per review per role, as lib/people.ts counts: NRK's
+  // factbox and TMDB's cast often both list the same actor, and counting
+  // both made one film look like two — listing people with no page.
+  const seen = new Set();
+  function bump(name, role, r) {
     if (!name || name.length < 2) return;
     const slug = personSlug(name);
+    const key = `${slug}::${r.id}::${role}`;
+    if (seen.has(key)) return;
+    seen.add(key);
     let p = map.get(slug);
     if (!p) {
       p = { slug, name, profile: lookup(name),
@@ -948,31 +956,29 @@ function computePeopleIndex(reviews, enrichment) {
     else if (role === 'editor') p.asEditor++;
     else p.asActor++;
     p.n++;
-    if (rating != null) { p.sum += rating; p.rated++; }
+    if (r.rating != null) { p.sum += r.rating; p.rated++; }
   }
   function splitNames(s) {
     return (s ?? '').split(/\s+og\s+|,\s*/i).map((x) => x.trim()).filter((x) => x.length >= 2);
   }
   for (const r of reviews) {
-    for (const n of splitNames(r.factbox?.regi)) bump(n, 'director', r.rating);
-    for (const n of splitNames(r.factbox?.serieskaper)) bump(n, 'creator', r.rating);
-    for (const n of splitNames(r.factbox?.manus)) bump(n, 'writer', r.rating);
-    for (const n of (r.factbox?.skuespillere ?? [])) bump((n ?? '').trim(), 'actor', r.rating);
+    for (const n of splitNames(r.factbox?.regi)) bump(n, 'director', r);
+    for (const n of splitNames(r.factbox?.serieskaper)) bump(n, 'creator', r);
+    for (const n of splitNames(r.factbox?.manus)) bump(n, 'writer', r);
+    for (const n of (r.factbox?.skuespillere ?? [])) bump((n ?? '').trim(), 'actor', r);
     const e = enrichment[r.id];
     if (e && !e.miss) {
-      for (const c of e.cast ?? []) bump(c.name, 'actor', r.rating);
-      for (const n of splitNames(e.crew?.dop))      bump(n, 'cinematographer', r.rating);
-      for (const n of splitNames(e.crew?.composer)) bump(n, 'composer', r.rating);
-      for (const n of splitNames(e.crew?.editor))   bump(n, 'editor', r.rating);
+      for (const c of e.cast ?? []) bump(c.name, 'actor', r);
+      for (const n of splitNames(e.crew?.dop))      bump(n, 'cinematographer', r);
+      for (const n of splitNames(e.crew?.composer)) bump(n, 'composer', r);
+      for (const n of splitNames(e.crew?.editor))   bump(n, 'editor', r);
     }
   }
 
   const out = [];
   for (const p of map.values()) {
-    // Same eligibility as people.ts — keep search results aligned with the
-    // pages that actually exist.
-    const eligible = p.n >= 2 || ((p.asDirector + p.asCreator) >= 1 && p.profile);
-    if (!eligible) continue;
+    // Only people with a page, or search results would lead to a 404.
+    if (!hasPersonPage({ total: p.n, directed: p.asDirector + p.asCreator, hasProfile: !!p.profile })) continue;
     out.push({
       slug: p.slug,
       name: p.name,
