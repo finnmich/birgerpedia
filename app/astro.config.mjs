@@ -37,9 +37,10 @@ if (!SITE && process.env.CI === 'true') {
   );
 }
 
-// Derive `base` from the site URL's pathname. GH Pages project sites live
-// at /<repo>/, so deploys to https://finnmich.github.io/birgerpedia/ produce
-// base = '/birgerpedia/'. Custom-domain root deploys keep base = '/'.
+// Derive `base` from the site URL's pathname. Production is served from the
+// custom domain root (ASTRO_SITE=https://birgerpedia.no/), so base = '/'. A
+// GH Pages project URL (https://<user>.github.io/<repo>/) would give
+// base = '/<repo>/'.
 // Astro auto-prefixes its own emitted assets with this; for our own absolute
 // paths in templates (href="/reviews/…"), use the `u()` helper in src/lib/url.ts.
 let BASE = '/';
