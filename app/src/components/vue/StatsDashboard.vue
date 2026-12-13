@@ -430,7 +430,7 @@ const wordsByRating = computed(() => {
           <Die :value="i + 1" :size="32" />
           <span class="rb-bar-wrap">
             <a class="rb-bar"
-               :href="u(`/reviews?r=${i + 1}`)"
+               :href="u(`/terningkast/${i + 1}`)"
                :style="{
                  width: `${(n / Math.max(...stats.ratingHist)) * 100}%`,
                  background: i + 1 === 6 ? '#E8B946' : i + 1 === 1 ? '#D43E2D' : '#F4EFE6'

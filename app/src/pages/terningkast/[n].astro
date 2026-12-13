@@ -1,0 +1,39 @@
+---
+// Every review with one terningkast, by year: "filmer med terningkast 6".
+import Page from '../../layouts/Page.astro';
+import ReviewHub from '../../components/ReviewHub.astro';
+import { reviewIndex, SUMMARY } from '../../lib/data';
+import { clip, sanitizeQuotes } from '../../lib/format';
+import { u } from '../../lib/url';
+import { breadcrumbs } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return [1, 2, 3, 4, 5, 6].map((n) => ({ params: { n: String(n) } }));
+}
+
+const n = Number(Astro.params.n);
+const items = reviewIndex.filter((r) => r.rating === n);   // newest first
+const years = [...new Set(items.map((r) => r.year))].sort((a, b) => b - a);
+const plural = ['enere', 'toere', 'treere', 'firere', 'femmere', 'seksere'][n - 1];
+const share = Math.round((items.length / SUMMARY.rated) * 100);
+const latest = items[0];
+const count = items.length.toLocaleString('nb-NO');
+---
+
+<Page
+  current=""
+  title={`Alle filmer med terningkast ${n} fra Birger Vestmo — Birgerpedia`}
+  description={clip(`Alle ${count} filmene, seriene og spillene Birger Vestmo har gitt terningkast ${n} i NRK Filmpolitiet, år for år. Sist ute: ${sanitizeQuotes(latest.name)} (${latest.year}).`)}
+  jsonLd={[breadcrumbs([
+    { name: 'Birgerpedia', path: '/' },
+    { name: `Terningkast ${n}`, path: `/terningkast/${n}` },
+  ])]}
+>
+  <ReviewHub
+    eyebrow="Terningkastene"
+    lede={`Birger Vestmo har delt ut ${count} ${plural} siden ${years.at(-1)}, ${share} prosent av alle terningkastene hans. Her er alle, år for år, nyeste først.`}
+    siblingsLabel="Andre terningkast"
+    siblings={[1, 2, 3, 4, 5, 6].map((k) => ({ href: u(`/terningkast/${k}`), label: `Terningkast ${k}`, current: k === n }))}
+    groups={years.map((y) => ({ heading: String(y), items: items.filter((r) => r.year === y) }))}
+  >Terningkast <em>{n}</em></ReviewHub>
+</Page>

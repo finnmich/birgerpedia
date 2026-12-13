@@ -1,0 +1,45 @@
+---
+// One year of reviews, best first: "beste filmer 2025".
+import Page from '../../layouts/Page.astro';
+import ReviewHub from '../../components/ReviewHub.astro';
+import { avgRatingFor, reviewIndex, reviewYears, SUMMARY } from '../../lib/data';
+import { clip, sanitizeQuotes } from '../../lib/format';
+import { u } from '../../lib/url';
+import { breadcrumbs } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return reviewYears.map((y) => ({ params: { year: String(y) } }));
+}
+
+const year = Number(Astro.params.year);
+const items = reviewIndex.filter((r) => r.year === year);
+const groups = [
+  ...[6, 5, 4, 3, 2, 1].map((k) => ({ heading: `Terningkast ${k}`, items: items.filter((r) => r.rating === k) })),
+  { heading: 'Uten terningkast', items: items.filter((r) => r.rating == null) },
+];
+const top = groups.flatMap((g) => g.items).slice(0, 3).map((r) => sanitizeQuotes(r.name));
+const avg = avgRatingFor(items);
+const sixes = items.filter((r) => r.rating === 6).length;
+const intro = `Alle ${items.length.toLocaleString('nb-NO')} filmene, seriene og spillene Birger Vestmo anmeldte i ${year}${year === SUMMARY.yearMax ? ' så langt' : ''}`;
+const avgText = avg != null ? `, med snittkast ${avg.toFixed(2).replace('.', ',')}` : '';
+const sixText = sixes > 0 ? `${sixes} fikk terningkast 6.` : 'Ingen fikk terningkast 6.';
+---
+
+<Page
+  current="timeline"
+  title={`Beste filmer ${year} ifølge Birger Vestmo — Birgerpedia`}
+  description={clip(`${intro}, fra terningkast 6 og nedover. Øverst: ${top.join(', ')}.`)}
+  jsonLd={[breadcrumbs([
+    { name: 'Birgerpedia', path: '/' },
+    { name: 'Tidslinjen', path: '/timeline' },
+    { name: String(year), path: `/timeline/${year}` },
+  ])]}
+>
+  <ReviewHub
+    eyebrow="Tidslinjen"
+    lede={`${intro}, fra beste til svakeste${avgText}. ${sixText}`}
+    siblingsLabel="Andre år"
+    siblings={reviewYears.map((y) => ({ href: u(`/timeline/${y}`), label: String(y), current: y === year }))}
+    groups={groups}
+  >Beste filmer <em>{year}</em></ReviewHub>
+</Page>

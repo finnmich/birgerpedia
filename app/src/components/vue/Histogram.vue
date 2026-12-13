@@ -6,14 +6,13 @@ interface Props {
   bins: number[];       // length 6, indexed 0..5 = ratings 1..6
   height?: number;
   /** Where each bar links. `null` makes the bars non-interactive (display
-   * only). The default sends visitors to /reviews filtered by that
-   * rating, matching the lede on the homepage. */
+   * only). The default links each bar to that terningkast's page. */
   hrefBuilder?: (rating: number) => string | null;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   height: 220,
-  hrefBuilder: (r: number) => u(`/reviews?r=${r}`),
+  hrefBuilder: (r: number) => u(`/terningkast/${r}`),
 });
 
 const max = computed(() => Math.max(1, ...props.bins));

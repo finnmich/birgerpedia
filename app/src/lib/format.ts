@@ -47,6 +47,11 @@ export function pluralize(n: number, one: string, many: string): string {
   return `${n.toLocaleString('nb-NO')} ${n === 1 ? one : many}`;
 }
 
+// Shorten to a search snippet's length at a word boundary.
+export function clip(text: string, max = 155): string {
+  return text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))} …`;
+}
+
 export function sanitizeQuotes(s: string | null | undefined): string {
   return (s ?? '').replace(/[«»“”]/g, '').trim();
 }

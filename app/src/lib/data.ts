@@ -217,6 +217,10 @@ export function avgRatingFor(items: ReviewIndexEntry[]): number | null {
   return rated.reduce((s, r) => s + (r.rating ?? 0), 0) / rated.length;
 }
 
+// Every year with a review, newest first. Reviews without a date (year 0)
+// belong to no year.
+export const reviewYears = [...new Set(reviewIndex.map((r) => r.year))].filter(Boolean).sort((a, b) => b - a);
+
 const yearMin = Math.min(...reviewIndex.map((r) => r.year || 9999));
 const yearMax = Math.max(...reviewIndex.map((r) => r.year || 0));
 

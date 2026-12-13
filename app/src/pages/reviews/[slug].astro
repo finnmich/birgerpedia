@@ -5,7 +5,7 @@ import Stamp from '../../components/Stamp.astro';
 import Card from '../../components/Card.astro';
 import { reviewIndex } from '../../lib/data';
 import { reviewSlug, slugify } from '../../lib/slug';
-import { formatNorwegianDate, formatRuntime, languageName, ratingLabel, sanitizeQuotes } from '../../lib/format';
+import { clip, formatNorwegianDate, formatRuntime, languageName, ratingLabel, sanitizeQuotes } from '../../lib/format';
 import type { ReviewIndexEntry } from '../../lib/types';
 import { enrichmentFor, tmdbUrl, imdbUrl, wikidataUrl, releaseDateFor, releaseYear } from '../../lib/enrichment';
 import { readFileSync } from 'node:fs';
@@ -105,6 +105,8 @@ const dirRelated = refDirector
   : [];
 
 const isMasterpiece = r.rating === 6;
+// The verdict word links to every review with the same terningkast.
+const RatingWord = r.rating != null ? 'a' : 'div';
 const isWorst = r.rating === 1;
 
 const tmdb = enrichmentFor(r.id);
@@ -193,7 +195,6 @@ const reviewLd = {
 // Search snippet: the verdict first, in the words people search with
 // ("terningkast", "NRK"), then what else the page offers. Many pre-2007
 // reviews have no headline; their opening paragraph fills in instead.
-const clip = (t: string, n = 155) => t.length <= n ? t : `${t.slice(0, t.lastIndexOf(' ', n - 1))} …`;
 const year = releaseYear(r);
 const maker = fb.regi ? `regi ${fb.regi}` : fb.serieskaper ? `skapt av ${fb.serieskaper}` : null;
 const about = [year, maker].filter(Boolean).join(', ');
@@ -325,7 +326,7 @@ const crumbsLd = breadcrumbs([
             </div>
             <div class="rating-text">
               <div class="rating-num t-mono">{r.rating ?? '—'} av {r.ratingMax}</div>
-              <div class="rating-word italic">{ratingLabel(r.rating)}</div>
+              <RatingWord class="rating-word italic" href={r.rating != null ? u(`/terningkast/${r.rating}`) : undefined}>{ratingLabel(r.rating)}</RatingWord>
             </div>
             {isMasterpiece && (
               <div class="badge"><Stamp text="MESTERVERK" rotate={-9} /></div>
@@ -336,7 +337,7 @@ const crumbsLd = breadcrumbs([
           </div>
 
           <div class="meta-line t-meta">
-            <span>Publisert {formatNorwegianDate(r.publishedAt)}</span>
+            <span>Publisert {r.year ? <a href={u(`/timeline/${r.year}`)}>{formatNorwegianDate(r.publishedAt)}</a> : formatNorwegianDate(r.publishedAt)}</span>
             {r.modifiedAt && r.modifiedAt !== r.publishedAt && (
               <span> · oppdatert {formatNorwegianDate(r.modifiedAt)}</span>
             )}
@@ -882,6 +883,9 @@ const crumbsLd = breadcrumbs([
 }
 
 .meta-line { color: var(--fg-mute); }
+a.rating-word, .meta-line a { text-decoration: none; }
+.meta-line a { color: inherit; }
+a.rating-word:hover, .meta-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ----- VERDICTS ("Hva sier verden") ----- */
 .verdicts {

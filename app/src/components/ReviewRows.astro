@@ -1,0 +1,100 @@
+---
+// One line per review: die, title, date and director, in two columns on
+// wide screens. Shared by the timeline and the terningkast/year pages.
+import Die from './Die.astro';
+import { sanitizeQuotes } from '../lib/format';
+import { u } from '../lib/url';
+import type { ReviewIndexEntry } from '../lib/types';
+
+interface Props {
+  items: ReviewIndexEntry[];
+  // Leave out the die where the grouping already says the rating (the
+  // margin marker still shows it): ~1 KB and a dozen nodes per row.
+  die?: boolean;
+}
+const { items, die = true } = Astro.props;
+---
+
+<ol class:list={['rows', !die && 'no-die']}>
+  {items.map((r) => (
+    <li class="entry">
+      <a href={u(`/reviews/${r.slug}`)} class="entry-link" data-rating={r.rating ?? 'none'}>
+        {die && <Die value={r.rating} size={28} rotate={-2} />}
+        <span class="entry-title">{sanitizeQuotes(r.name)}</span>
+        <span class="entry-meta t-mono">
+          <span>{(r.publishedAt ?? '').slice(5, 10)}</span>
+          {r.factbox?.regi && <span class="dot">·</span>}
+          {r.factbox?.regi && <span>{r.factbox.regi}</span>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+.rows {
+  list-style: none; margin: 1.2rem 0; padding: 0;
+  column-count: 2;
+  column-gap: 1.5rem;
+}
+.entry { break-inside: avoid; padding-block: 0.4rem; }
+.entry-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+}
+.no-die .entry-link { grid-template-columns: 1fr auto; }
+.entry-link {
+  gap: 0.6rem;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.4rem 0.5rem;
+  transition: background .2s ease;
+  min-width: 0;
+  position: relative;
+}
+.entry-link::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 3px;
+  height: 60%;
+  transform: translateY(-50%);
+  background: var(--marker, transparent);
+  opacity: .9;
+}
+.entry-link[data-rating="6"] { --marker: var(--color-spark); }
+.entry-link[data-rating="5"] { --marker: color-mix(in srgb, var(--color-spark) 60%, var(--color-paper)); }
+.entry-link[data-rating="4"] { --marker: var(--color-paper); }
+.entry-link[data-rating="3"] { --marker: color-mix(in srgb, var(--color-stamp) 25%, var(--color-paper)); }
+.entry-link[data-rating="2"] { --marker: color-mix(in srgb, var(--color-stamp) 60%, var(--color-paper)); }
+.entry-link[data-rating="1"] { --marker: var(--color-stamp); }
+
+.entry-link:hover { background: var(--color-leader-2); color: inherit; }
+.entry-link:hover .entry-title { color: var(--color-spark); }
+.entry-title {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96, "SOFT" 30, "WONK" 1;
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color .2s ease;
+}
+.entry-meta {
+  font-size: 0.7rem;
+  color: var(--fg-mute);
+  display: inline-flex; gap: 0.3rem;
+  white-space: nowrap;
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.entry-meta .dot { opacity: 0.5; }
+
+@media (max-width: 980px) {
+  .rows { column-count: 1; }
+}
+</style>

@@ -1,0 +1,79 @@
+---
+// A page of reviews in groups, e.g. every terningkast 6 by year, or one
+// year by terningkast. Crawlable lists for the searches the client-side
+// index can't answer ("filmer med terningkast 6", "beste filmer 2025").
+import ReviewRows from './ReviewRows.astro';
+import type { ReviewIndexEntry } from '../lib/types';
+
+interface Props {
+  eyebrow: string;
+  lede: string;
+  // The other pages of the same kind (1–6, or every year), current marked.
+  siblings: Array<{ href: string; label: string; current: boolean }>;
+  siblingsLabel: string;
+  groups: Array<{ heading: string; items: ReviewIndexEntry[] }>;
+}
+const { eyebrow, lede, siblings, siblingsLabel, groups } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="h-eyebrow">{eyebrow}</div>
+  <h1 class="page-title h-display"><slot /></h1>
+  <p class="page-lede">{lede}</p>
+</header>
+
+<nav class="chips scroll-x" aria-label={siblingsLabel}>
+  {siblings.map((s) => (
+    <a href={s.href} class="hub-chip t-mono" aria-current={s.current ? 'page' : undefined}>{s.label}</a>
+  ))}
+</nav>
+
+{groups.filter((g) => g.items.length > 0).map((g) => (
+  <section class="group">
+    <h2 class="group-head h-display">
+      {g.heading} <span class="group-count t-meta">{g.items.length.toLocaleString('nb-NO')}</span>
+    </h2>
+    <ReviewRows items={g.items} die={false} />
+  </section>
+))}
+
+<style>
+.page-head {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 2vw, 2rem);
+  display: flex; flex-direction: column; gap: 1rem;
+  max-width: 65ch;
+}
+.page-title {
+  font-size: clamp(3rem, 9vw, 7rem);
+  margin: 0;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+}
+.page-title :global(em) {
+  color: var(--color-stamp);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+}
+.page-lede { font-size: 1.1rem; color: var(--color-paper-2); max-width: 56ch; }
+
+.chips { display: flex; gap: 0.4rem; padding-block: 0.6rem 1.4rem; }
+.hub-chip {
+  flex: none;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-line-dark);
+  color: var(--fg-mute);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.hub-chip:hover { border-color: var(--color-paper); color: var(--color-paper); }
+.hub-chip[aria-current="page"] { border-color: var(--color-spark); color: var(--color-spark); }
+
+.group { border-top: 1px solid var(--color-line-dark); padding-top: 1.2rem; }
+.group-head {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0;
+  letter-spacing: -0.02em;
+  display: flex; align-items: baseline; gap: 0.8rem;
+}
+.group-count { color: var(--fg-mute); }
+</style>
