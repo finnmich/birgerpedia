@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-11T20:16:19.322Z",
+  "fetchedAt": "2026-12-15T23:56:06.694Z",
   "pageCount": 2,
-  "pluggCount": 2993,
+  "pluggCount": 2994,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "avengers-doomsday-storrelsen-er-et-problem-1536129",
+      "title": "Størrelsen er et problem",
+      "description": "«Avengers: Doomsday» med Robert Downey Jr., Chris Evans, Chris Hemsworth og Florence Pugh holder liv i MCU-universet en stund til.",
+      "url": "https://www.nrk.no/artikkel/avengers-doomsday-storrelsen-er-et-problem-1536129",
+      "image": null,
+      "published": "2026-12-15T23:01:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "i-play-rocky-ein-far-lyst-til-a-juble-1535584",
       "title": "Ein får lyst til å juble",

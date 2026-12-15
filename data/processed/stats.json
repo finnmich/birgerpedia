@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-12-14T20:11:07.085Z",
-  "total": 3268,
+  "builtAt": "2026-12-15T23:56:32.131Z",
+  "total": 3269,
   "droppedNonBirgerOrInvalid": 2,
   "byType": {
-    "Movie": 3210,
+    "Movie": 3211,
     "TVSeries": 32,
     "Game": 26
   },
@@ -11,7 +11,7 @@
     "1": 28,
     "2": 136,
     "3": 528,
-    "4": 1343,
+    "4": 1344,
     "5": 1046,
     "6": 163,
     "∅": 24
@@ -20,7 +20,7 @@
     "2008": 2,
     "∅": 703,
     "United International Pictures": 216,
-    "Kino": 157,
+    "Kino": 158,
     "SF Studios": 148,
     "Norsk Filmdistribusjon": 116,
     "Arthaus": 99,
