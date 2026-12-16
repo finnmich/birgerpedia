@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, h, defineComponent } from 'vue';
 import Die from './Die.vue';
+import StripPlot from './StripPlot.vue';
 import { u, dataUrl } from '../../lib/url';
 import { countryName, countryFlag } from '../../lib/countries.mjs';
 import { languageName, formatDecimal } from '../../lib/format';
@@ -160,15 +161,6 @@ function pipsFor(r: number): { x: number; y: number }[] {
   return (layouts[r] ?? []).map(([x, y]) => ({ x, y }));
 }
 
-// Scatter
-const SC_W = 720, SC_H = 380;
-const SC_PADL = 36, SC_PADR = 16, SC_PADT = 16, SC_PADB = 30;
-function scX(t: number) { return SC_PADL + (t / 10) * (SC_W - SC_PADL - SC_PADR); }
-// Scatter dots more than this many pips off the diagonal get coloured.
-const SC_OUTLIER = 0.75;
-const scFill = (d: number) => d > SC_OUTLIER ? '#E8B946' : d < -SC_OUTLIER ? '#D43E2D' : '#F4EFE6';
-function scY(b: number) { return SC_H - SC_PADB - ((b - 1) / 5) * (SC_H - SC_PADT - SC_PADB); }
-
 const scatterSummary = computed(() => {
   if (!stats.value) return null;
   const xs = stats.value.scatter;
@@ -177,6 +169,15 @@ const scatterSummary = computed(() => {
   const harsh    = [...xs].sort((a, b) => a.diff - b.diff).slice(0, 5);
   return { n: xs.length, generous, harsh };
 });
+// Strip plots: each review placed by one outside score.
+const tmdbStrip = computed(() => stats.value?.scatter.map((p) => ({ ...p, x: p.tmdb })) ?? []);
+const imdbStrip = computed(() => stats.value?.scatterImdb.map((p) => ({ ...p, x: p.imdb })) ?? []);
+const rtStrip = computed(() => stats.value?.scatterRt.map((p) => ({ ...p, x: p.rt })) ?? []);
+const fmtPct = (v: number) => `${Math.round(v)} %`;
+const scatterHighlights = computed(() => scatterSummary.value ? [
+  ...scatterSummary.value.generous.map((p) => ({ id: p.id, tone: 'mild' as const })),
+  ...scatterSummary.value.harsh.map((p) => ({ id: p.id, tone: 'strict' as const })),
+] : []);
 
 // Word cloud sizing
 const cloudMax = computed(() => Math.max(1, ...(stats.value?.words.map((w) => w.count) ?? [1])));
@@ -601,49 +602,18 @@ const wordsByRating = computed(() => {
         <div class="h-eyebrow">Verden mot Birger</div>
         <h2 class="card-title">Hva mener Birger som ingen andre mener?</h2>
         <p class="card-lede italic">
-          {{ stats.scatter.length.toLocaleString('nb-NO') }} verker plottet mot TMDBs publikumssnitt.
-          Diagonalen er der de er enige. Over: Birger er mildere. Under: strengere.
+          {{ stats.scatter.length.toLocaleString('nb-NO') }} verk, sortert etter Birgers terningkast og plassert etter
+          TMDBs publikumssnitt. Boksen viser den midterste halvdelen, den gule streken medianen. Jo høyere kast,
+          jo høyere publikumssnitt: Birger og publikum rangerer filmene likt, men publikum bruker en mye smalere skala.
+          De markerte prikkene er filmene i listene under.
         </p>
       </header>
-      <div class="scatter-wrap">
-        <svg :viewBox="`0 0 ${SC_W} ${SC_H}`" preserveAspectRatio="none" class="scatter">
-          <line :x1="scX(1)" :y1="scY(1)" :x2="scX(10)" :y2="scY(6)"
-                stroke="#E8B946" stroke-width="1" stroke-dasharray="3 5" opacity=".7" />
-          <g v-for="b in [1,2,3,4,5,6]" :key="`y${b}`">
-            <line :x1="SC_PADL" :x2="SC_W - SC_PADR" :y1="scY(b)" :y2="scY(b)"
-                  stroke="#3A3330" stroke-dasharray="2 4" opacity=".6" />
-            <text :x="SC_PADL - 6" :y="scY(b) + 3" text-anchor="end"
-                  font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ b }}</text>
-          </g>
-          <g v-for="t in [0,2,4,6,8,10]" :key="`x${t}`">
-            <line :x1="scX(t)" :x2="scX(t)" :y1="SC_PADT" :y2="SC_H - SC_PADB"
-                  stroke="#3A3330" stroke-dasharray="2 4" opacity=".5" />
-            <text :x="scX(t)" :y="SC_H - 8" text-anchor="middle"
-                  font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ t }}</text>
-          </g>
-          <!-- Ratings are whole numbers, so the half-rows are always free of dots. -->
-          <text :x="scX(0.5)" :y="scY(5.5) + 3" font-family="JetBrains Mono" font-size="9"
-                fill="#7A6F62" letter-spacing="2">BIRGER MILDERE</text>
-          <text :x="scX(10)" :y="scY(1.5) + 3" text-anchor="end" font-family="JetBrains Mono" font-size="9"
-                fill="#7A6F62" letter-spacing="2">BIRGER STRENGERE</text>
-
-          <a v-for="p in stats.scatter" :key="p.id" :href="u(`/reviews/${p.slug}`)">
-            <circle
-              :cx="scX(p.tmdb)" :cy="scY(p.birger)"
-              :r="3.5"
-              :fill="scFill(p.diff)"
-              :opacity="0.55"
-              class="pt"
-            >
-              <title>{{ p.name }} — Birger {{ p.birger }}/6, TMDB {{ p.tmdb.toFixed(1).replace('.', ',') }}</title>
-            </circle>
-          </a>
-        </svg>
-      </div>
+      <StripPlot :points="tmdbStrip" source="TMDB"
+                 :highlights="scatterHighlights" />
 
       <div class="scatter-grid" v-if="scatterSummary">
         <div>
-          <div class="h-eyebrow">Birger var mildere enn verden</div>
+          <div class="h-eyebrow"><i class="sw" style="background:#E8B946"></i>Birger var mildere enn verden</div>
           <ol class="diff-list">
             <li v-for="p in scatterSummary.generous" :key="p.id">
               <a :href="u(`/reviews/${p.slug}`)">
@@ -655,7 +625,7 @@ const wordsByRating = computed(() => {
           </ol>
         </div>
         <div>
-          <div class="h-eyebrow">Birger var strengere enn verden</div>
+          <div class="h-eyebrow"><i class="sw" style="background:#D43E2D"></i>Birger var strengere enn verden</div>
           <ol class="diff-list">
             <li v-for="p in scatterSummary.harsh" :key="p.id">
               <a :href="u(`/reviews/${p.slug}`)">
@@ -1120,39 +1090,11 @@ const wordsByRating = computed(() => {
         <div class="h-eyebrow">IMDb-snittet</div>
         <h2 class="card-title">Birger versus 250 000 IMDb-stemmer</h2>
         <p class="card-lede italic">
-          {{ stats.scatterImdb.length.toLocaleString('nb-NO') }} verker krysset med IMDbs publikumssnitt.
-          Diagonal = enighet. Gult = Birger er mildere, rødt = strengere.
+          {{ stats.scatterImdb.length.toLocaleString('nb-NO') }} verk mot IMDbs publikumssnitt. Samme mønster som hos
+          TMDB: medianen stiger for hvert øye på terningen.
         </p>
       </header>
-      <div class="scatter-wrap">
-        <svg :viewBox="`0 0 ${SC_W} ${SC_H}`" preserveAspectRatio="none" class="scatter">
-          <line :x1="scX(1)" :y1="scY(1)" :x2="scX(10)" :y2="scY(6)"
-                stroke="#E8B946" stroke-width="1" stroke-dasharray="3 5" opacity=".7" />
-          <g v-for="b in [1,2,3,4,5,6]" :key="`yi${b}`">
-            <line :x1="SC_PADL" :x2="SC_W - SC_PADR" :y1="scY(b)" :y2="scY(b)"
-                  stroke="#3A3330" stroke-dasharray="2 4" opacity=".6" />
-            <text :x="SC_PADL - 6" :y="scY(b) + 3" text-anchor="end"
-                  font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ b }}</text>
-          </g>
-          <g v-for="t in [0,2,4,6,8,10]" :key="`xi${t}`">
-            <line :x1="scX(t)" :x2="scX(t)" :y1="SC_PADT" :y2="SC_H - SC_PADB"
-                  stroke="#3A3330" stroke-dasharray="2 4" opacity=".5" />
-            <text :x="scX(t)" :y="SC_H - 8" text-anchor="middle"
-                  font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ t }}</text>
-          </g>
-          <a v-for="p in stats.scatterImdb" :key="p.id" :href="u(`/reviews/${p.slug}`)">
-            <circle
-              :cx="scX(p.imdb)" :cy="scY(p.birger)"
-              :r="3.5"
-              :fill="scFill(p.diff)"
-              :opacity="0.55"
-              class="pt"
-            >
-              <title>{{ p.name }} — Birger {{ p.birger }}/6, IMDb {{ p.imdb.toFixed(1).replace('.', ',') }}</title>
-            </circle>
-          </a>
-        </svg>
-      </div>
+      <StripPlot :points="imdbStrip" source="IMDb" />
     </section>
 
     <!-- ============== Birger × Rotten Tomatoes scatter (only when populated) ============== -->
@@ -1161,38 +1103,12 @@ const wordsByRating = computed(() => {
         <div class="h-eyebrow">Tomatometer</div>
         <h2 class="card-title">Birger versus Rotten Tomatoes</h2>
         <p class="card-lede italic">
-          {{ stats.scatterRt.length.toLocaleString('nb-NO') }} verker krysset med RT-tomatometer (kritiker-konsensus).
+          {{ stats.scatterRt.length.toLocaleString('nb-NO') }} verk mot tomatometeret, andelen kritikere som likte filmen.
+          Her er sprikene størst i midten: en treer kan like gjerne være en film kritikerne hatet som en de likte.
         </p>
       </header>
-      <div class="scatter-wrap">
-        <svg :viewBox="`0 0 ${SC_W} ${SC_H}`" preserveAspectRatio="none" class="scatter">
-          <line :x1="scX(0)" :y1="scY(1)" :x2="scX(10)" :y2="scY(6)"
-                stroke="#E8B946" stroke-width="1" stroke-dasharray="3 5" opacity=".7" />
-          <g v-for="b in [1,2,3,4,5,6]" :key="`yr${b}`">
-            <line :x1="SC_PADL" :x2="SC_W - SC_PADR" :y1="scY(b)" :y2="scY(b)"
-                  stroke="#3A3330" stroke-dasharray="2 4" opacity=".6" />
-            <text :x="SC_PADL - 6" :y="scY(b) + 3" text-anchor="end"
-                  font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ b }}</text>
-          </g>
-          <g v-for="t in [0,20,40,60,80,100]" :key="`xr${t}`">
-            <line :x1="scX(t/10)" :x2="scX(t/10)" :y1="SC_PADT" :y2="SC_H - SC_PADB"
-                  stroke="#3A3330" stroke-dasharray="2 4" opacity=".5" />
-            <text :x="scX(t/10)" :y="SC_H - 8" text-anchor="middle"
-                  font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ t }}%</text>
-          </g>
-          <a v-for="p in stats.scatterRt" :key="p.id" :href="u(`/reviews/${p.slug}`)">
-            <circle
-              :cx="scX(p.rt/10)" :cy="scY(p.birger)"
-              :r="3.5"
-              :fill="p.diff > 15 ? '#E8B946' : p.diff < -15 ? '#D43E2D' : '#F4EFE6'"
-              :opacity="0.55"
-              class="pt"
-            >
-              <title>{{ p.name }} — Birger {{ p.birger }}/6, RT {{ p.rt }}%</title>
-            </circle>
-          </a>
-        </svg>
-      </div>
+      <StripPlot :points="rtStrip" source="RT"
+                 :domain="[0, 100]" :ticks="[0, 20, 40, 60, 80, 100]" :fmt="fmtPct" />
     </section>
 
     <!-- ============== Year favourites ============== -->
@@ -1388,11 +1304,7 @@ const wordsByRating = computed(() => {
 .rb-n { font-size: 0.78rem; letter-spacing: 0.06em; font-weight: 600; }
 .rb-pct { color: var(--fg-mute); font-size: 0.78rem; text-align: right; }
 
-/* Scatter */
-.scatter-wrap { position: relative; }
-.scatter { width: 100%; height: 380px; display: block; }
-.scatter .pt { cursor: pointer; transition: r .15s ease, opacity .15s ease; }
-.scatter a:hover .pt { r: 6; opacity: 1; }
+/* Scatter lists */
 
 .scatter-grid {
   margin-top: 1.4rem;
