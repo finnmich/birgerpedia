@@ -92,3 +92,11 @@ export interface ActiveFilters {
   actor: string;
   sort: SortKey;
 }
+
+/** Birger's average vs. consensus over the same films, on the 1–6 die. */
+export interface ConsensusRow {
+  n: number;
+  birger: number;
+  consensus: number;
+  diff: number;
+}

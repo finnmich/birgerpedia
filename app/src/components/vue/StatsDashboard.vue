@@ -3,7 +3,9 @@ import { computed, onMounted, ref, h, defineComponent } from 'vue';
 import Die from './Die.vue';
 import { u, dataUrl } from '../../lib/url';
 import { countryName, countryFlag } from '../../lib/countries.mjs';
-import { languageName } from '../../lib/format';
+import { languageName, formatDecimal } from '../../lib/format';
+import { EVEN, MIN_YEAR_N, verdict } from '../../lib/consensus.mjs';
+import type { ConsensusRow } from '../../lib/types';
 
 // Tiny inline avatar helper to keep the template tidy (no separate file).
 const PersonAvatar = defineComponent({
@@ -91,9 +93,15 @@ interface Stats {
   // External rating scatter datasets (Birger × IMDb / RT / Metacritic)
   scatterImdb: { id: string; slug: string; name: string; birger: number; imdb: number; votes: number | null; diff: number }[];
   scatterRt:   { id: string; slug: string; name: string; birger: number; rt: number; diff: number }[];
-  scatterMc:   { id: string; slug: string; name: string; birger: number; mc: number; diff: number }[];
+  scatterMc:   { id: string; slug: string; name: string; birger: number; mc: number }[];
   ratingBuckets: Record<string, { n: number; tmdb: number | null; imdb: number | null; rt: number | null; mc: number | null; tmdbN: number; imdbN: number; rtN: number; mcN: number }>;
   coverage: { imdb: number; rt: number; mc: number };
+  consensus?: {
+    overall: ConsensusRow | null;
+    bySource: Record<'mc' | 'imdb' | 'tmdb', ConsensusRow | null>;
+    perYear: (ConsensusRow & { year: number })[];
+    rt: { n: number; birgerPositive: number; rtAvg: number } | null;
+  };
 }
 
 const stats = ref<Stats | null>(null);
@@ -156,6 +164,9 @@ function pipsFor(r: number): { x: number; y: number }[] {
 const SC_W = 720, SC_H = 380;
 const SC_PADL = 36, SC_PADR = 16, SC_PADT = 16, SC_PADB = 30;
 function scX(t: number) { return SC_PADL + (t / 10) * (SC_W - SC_PADL - SC_PADR); }
+// Scatter dots more than this many pips off the diagonal get coloured.
+const SC_OUTLIER = 0.75;
+const scFill = (d: number) => d > SC_OUTLIER ? '#E8B946' : d < -SC_OUTLIER ? '#D43E2D' : '#F4EFE6';
 function scY(b: number) { return SC_H - SC_PADB - ((b - 1) / 5) * (SC_H - SC_PADT - SC_PADB); }
 
 const scatterSummary = computed(() => {
@@ -227,8 +238,51 @@ function histSegments(hist: number[]) {
   return hist.map((n, i) => ({ rating: i + 1, n, pct: (n / total) * 100, color: DIE_COLORS[i] }))
     .filter((s) => s.n > 0);
 }
-function fmtAvg(x: number | null) { return x == null ? '—' : x.toFixed(2).replace('.', ','); }
+function fmtAvg(x: number | null) { return x == null ? '—' : formatDecimal(x); }
 function pct(n: number, of: number) { return String(of ? Math.round((n / of) * 1000) / 10 : 0).replace('.', ','); }
+
+// ---------- Birger vs. konsensus ----------
+const CS_W = 720, CS_H = 220, CS_PADL = 38, CS_PADR = 12, CS_PADT = 16, CS_PADB = 22;
+const CS_SOURCES = [
+  { key: 'mc', label: 'Metacritic', sub: 'kritikere' },
+  { key: 'imdb', label: 'IMDb', sub: 'publikum' },
+  { key: 'tmdb', label: 'TMDB', sub: 'publikum' },
+] as const;
+const CS_COPY = {
+  strict: { lede: 'Litt streng.', cmp: 'strengere', color: '#D43E2D' },
+  mild: { lede: 'Litt mild.', cmp: 'mildere', color: '#E8B946' },
+  even: { lede: 'Ingen av delene.', cmp: 'omtrent likt', color: '#7A6F62' },
+} as const;
+const showConsensusTable = ref(false);
+const csOverall = computed(() => stats.value?.consensus?.overall ?? null);
+const csVerdict = computed(() => verdict(csOverall.value?.diff ?? 0));
+const csSourceTiles = computed(() => CS_SOURCES.flatMap((s) => {
+  const row = stats.value?.consensus?.bySource[s.key];
+  return row ? [{ ...s, ...row }] : [];
+}));
+const csYears = computed(() => stats.value?.consensus?.perYear ?? []);
+const csYearsDesc = computed(() => csYears.value.toReversed());
+// Label every fifth year, plus the last one unless it would crowd the previous label.
+const csLabelYear = (year: number) =>
+  year % 5 === 0 || (year === csYears.value.at(-1)?.year && year % 5 >= 2);
+const csCount = (v: 'strict' | 'mild') => csYears.value.filter((y) => verdict(y.diff) === v).length;
+// Symmetric around zero, at least ±0.2 so small gaps don't look dramatic.
+const csMax = computed(() => Math.max(0.2, ...csYears.value.map((y) => Math.abs(y.diff))));
+const csTicks = computed(() => {
+  const m = Math.floor(csMax.value * 10) / 10;
+  return [-m, -m / 2, m / 2, m];
+});
+const csY = (d: number) =>
+  CS_PADT + ((csMax.value - d) / (2 * csMax.value)) * (CS_H - CS_PADT - CS_PADB);
+// Bars sit at their year, so a year dropped for too few matches shows as a gap.
+const csFirstYear = computed(() => csYears.value[0]?.year ?? 0);
+const csSlot = computed(() =>
+  (CS_W - CS_PADL - CS_PADR) / Math.max(1, (csYears.value.at(-1)?.year ?? 0) - csFirstYear.value + 1));
+const csX = (year: number) => CS_PADL + (year - csFirstYear.value) * csSlot.value;
+function fmtDiff(d: number) {
+  const s = formatDecimal(Math.abs(d));
+  return d > 0 ? `+${s}` : d < 0 ? `−${s}` : s;
+}
 
 // Norway vs the rest, yearly average. Years where either side has fewer
 // than NV_MIN rated reviews are left out — a three-film year is noise.
@@ -294,6 +348,104 @@ const wordsByRating = computed(() => {
         <span class="num">{{ stats.types.TVSeries }}<span class="sub"> serier</span></span>
         <span class="num">{{ stats.types.Game }}<span class="sub"> spill</span></span>
       </div>
+    </section>
+
+    <!-- ============== Birger vs. konsensus ============== -->
+    <section v-if="stats.consensus && csOverall" class="card wide">
+      <header class="card-head">
+        <div class="h-eyebrow">Birger mot konsensus</div>
+        <h2 class="card-title">Er Birger mild eller streng?</h2>
+        <p class="card-lede italic">
+          {{ CS_COPY[csVerdict].lede }}
+          På de {{ csOverall.n.toLocaleString('nb-NO') }} verkene som også har karakter hos
+          Metacritic, IMDb eller TMDB ga Birger i snitt {{ fmtAvg(csOverall.birger) }},
+          mens konsensus tilsvarer {{ fmtAvg(csOverall.consensus) }} på terningen.
+          <template v-if="csYears.length">
+            Han var strengere enn konsensus i {{ csCount('strict') }} av {{ csYears.length }} år,
+            og mildere i {{ csCount('mild') }}.
+          </template>
+        </p>
+      </header>
+
+      <div class="cs-tiles">
+        <div class="nv-tile cs-main">
+          <span class="nv-label h-eyebrow">Alle tre samlet</span>
+          <span class="nv-num">
+            {{ fmtDiff(csOverall.diff) }}
+          </span>
+          <span class="nv-sub t-mono">terningøyne, {{ CS_COPY[csVerdict].cmp }}</span>
+        </div>
+        <div v-for="t in csSourceTiles" :key="t.key" class="nv-tile">
+          <span class="nv-label h-eyebrow">{{ t.label }}</span>
+          <span class="nv-num cs-small">{{ fmtDiff(t.diff) }}</span>
+          <span class="nv-sub t-mono">Birger {{ fmtAvg(t.birger) }} mot {{ fmtAvg(t.consensus) }}</span>
+          <span class="nv-sub t-mono">{{ t.sub }} · {{ t.n.toLocaleString('nb-NO') }} verk</span>
+        </div>
+        <div v-if="stats.consensus.rt" class="nv-tile">
+          <span class="nv-label h-eyebrow">Rotten Tomatoes</span>
+          <span class="nv-num cs-small">{{ stats.consensus.rt.birgerPositive }}<span class="nv-unit"> %</span></span>
+          <span class="nv-sub t-mono">av Birgers kast er 4+, mot {{ stats.consensus.rt.rtAvg }} % positive hos kritikerne</span>
+          <span class="nv-sub t-mono">{{ stats.consensus.rt.n.toLocaleString('nb-NO') }} verk</span>
+        </div>
+      </div>
+
+      <figure v-if="csYears.length >= 3" class="nv-chart">
+        <figcaption class="nv-legend t-mono">
+          <span><i class="sw" :style="{ background: CS_COPY.strict.color }"></i>Strengere enn konsensus</span>
+          <span><i class="sw" :style="{ background: CS_COPY.mild.color }"></i>Mildere</span>
+          <span><i class="sw" :style="{ background: CS_COPY.even.color }"></i>Omtrent likt</span>
+          <span class="muted">differanse i terningøyne per år</span>
+        </figcaption>
+        <svg :viewBox="`0 0 ${CS_W} ${CS_H}`" class="chart cs-svg"
+             role="img" aria-label="Differansen mellom Birgers snittkast og konsensus, per år">
+          <g v-for="t in csTicks" :key="`cst${t}`">
+            <line :x1="CS_PADL" :x2="CS_W - CS_PADR" :y1="csY(t)" :y2="csY(t)"
+                  stroke="#3A3330" stroke-dasharray="2 4" />
+            <text :x="CS_PADL - 6" :y="csY(t) + 3" text-anchor="end"
+                  font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ fmtDiff(t) }}</text>
+          </g>
+          <g v-for="y in csYears" :key="`cs${y.year}`" class="cs-col">
+            <rect :x="csX(y.year) + 2" :width="Math.max(2, csSlot - 4)"
+                  :y="Math.min(csY(0), csY(y.diff))"
+                  :height="Math.max(1, Math.abs(csY(y.diff) - csY(0)))"
+                  rx="2" :fill="CS_COPY[verdict(y.diff)].color" class="cs-bar" />
+            <rect :x="csX(y.year)" :y="CS_PADT" :width="csSlot" :height="CS_H - CS_PADT - CS_PADB"
+                  fill="transparent" class="nv-hit">
+              <title>{{ y.year }}: Birger {{ fmtAvg(y.birger) }}, konsensus {{ fmtAvg(y.consensus) }} ({{ fmtDiff(y.diff) }}, {{ y.n }} verk)</title>
+            </rect>
+            <text v-if="csLabelYear(y.year)" :x="csX(y.year) + csSlot / 2" :y="CS_H - 6"
+                  text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#7A6F62">{{ y.year }}</text>
+          </g>
+          <line :x1="CS_PADL" :x2="CS_W - CS_PADR" :y1="csY(0)" :y2="csY(0)" stroke="#7A6F62" stroke-width="1" />
+        </svg>
+      </figure>
+
+      <button v-if="csYears.length" type="button" class="more-btn" :aria-expanded="showConsensusTable"
+              @click="showConsensusTable = !showConsensusTable">
+        {{ showConsensusTable ? 'Skjul tabellen' : 'Vis år for år som tabell' }}
+      </button>
+      <table v-if="showConsensusTable" class="bucket-table t-mono cs-table">
+        <thead>
+          <tr><th>År</th><th class="b-n">Verk</th><th>Birger</th><th>Konsensus</th><th>Differanse</th></tr>
+        </thead>
+        <tbody>
+          <tr v-for="y in csYearsDesc" :key="`cst-${y.year}`">
+            <td>{{ y.year }}</td>
+            <td class="b-n">{{ y.n }}</td>
+            <td class="b-val">{{ fmtAvg(y.birger) }}</td>
+            <td>{{ fmtAvg(y.consensus) }}</td>
+            <td>{{ fmtDiff(y.diff) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="caption italic">
+        Kildene er regnet om til terningskala ved å legge endepunktene oppå hverandre
+        (Metacritic 0–100 og IMDb/TMDB 1–10 blir 1–6). Konsensus for et verk er snittet av kildene
+        det finnes tall for. Rotten Tomatoes måler andel positive anmeldelser, ikke et snitt, og
+        sammenlignes derfor med andelen av Birgers kast som er 4 eller mer. Avvik under {{ formatDecimal(EVEN) }} regnes
+        som likt. År med færre enn {{ MIN_YEAR_N }} treff er utelatt.
+      </p>
     </section>
 
     <!-- ============== Reviews per year ============== -->
@@ -455,7 +607,7 @@ const wordsByRating = computed(() => {
       </header>
       <div class="scatter-wrap">
         <svg :viewBox="`0 0 ${SC_W} ${SC_H}`" preserveAspectRatio="none" class="scatter">
-          <line :x1="scX(0)" :y1="scY(1)" :x2="scX(10)" :y2="scY(6)"
+          <line :x1="scX(1)" :y1="scY(1)" :x2="scX(10)" :y2="scY(6)"
                 stroke="#E8B946" stroke-width="1" stroke-dasharray="3 5" opacity=".7" />
           <g v-for="b in [1,2,3,4,5,6]" :key="`y${b}`">
             <line :x1="SC_PADL" :x2="SC_W - SC_PADR" :y1="scY(b)" :y2="scY(b)"
@@ -479,7 +631,7 @@ const wordsByRating = computed(() => {
             <circle
               :cx="scX(p.tmdb)" :cy="scY(p.birger)"
               :r="3.5"
-              :fill="p.diff > 1.5 ? '#E8B946' : p.diff < -1.5 ? '#D43E2D' : '#F4EFE6'"
+              :fill="scFill(p.diff)"
               :opacity="0.55"
               class="pt"
             >
@@ -974,7 +1126,7 @@ const wordsByRating = computed(() => {
       </header>
       <div class="scatter-wrap">
         <svg :viewBox="`0 0 ${SC_W} ${SC_H}`" preserveAspectRatio="none" class="scatter">
-          <line :x1="scX(0)" :y1="scY(1)" :x2="scX(10)" :y2="scY(6)"
+          <line :x1="scX(1)" :y1="scY(1)" :x2="scX(10)" :y2="scY(6)"
                 stroke="#E8B946" stroke-width="1" stroke-dasharray="3 5" opacity=".7" />
           <g v-for="b in [1,2,3,4,5,6]" :key="`yi${b}`">
             <line :x1="SC_PADL" :x2="SC_W - SC_PADR" :y1="scY(b)" :y2="scY(b)"
@@ -992,7 +1144,7 @@ const wordsByRating = computed(() => {
             <circle
               :cx="scX(p.imdb)" :cy="scY(p.birger)"
               :r="3.5"
-              :fill="p.diff > 1.5 ? '#E8B946' : p.diff < -1.5 ? '#D43E2D' : '#F4EFE6'"
+              :fill="scFill(p.diff)"
               :opacity="0.55"
               class="pt"
             >
@@ -1506,6 +1658,23 @@ a.rank-name:hover { color: var(--color-spark); border-bottom-color: var(--color-
 .rank-list .n, .country-list .n { color: var(--fg-mute); font-size: 0.72rem; min-width: 24px; text-align: right; }
 
 .h-eyebrow.gold { color: var(--color-spark); }
+
+/* ----- Birger vs. konsensus ----- */
+.cs-tiles {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block: 0.6rem 0.2rem;
+  border-top: 1px solid var(--color-line-dark);
+}
+.cs-small { font-size: clamp(1.2rem, 2.4vw, 1.6rem); }
+.cs-svg { height: auto; }
+.cs-col:hover .cs-bar { filter: brightness(1.15); }
+.cs-table { margin-top: 0.6rem; }
+@media (max-width: 760px) {
+  .cs-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-main { grid-column: 1 / -1; }
+}
 
 /* ----- Countries ----- */
 .nv-tiles {

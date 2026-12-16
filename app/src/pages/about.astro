@@ -1,6 +1,19 @@
 ---
 import Page from '../layouts/Page.astro';
-import { SUMMARY } from '../lib/data';
+import { SUMMARY, CONSENSUS } from '../lib/data';
+import { u } from '../lib/url';
+import { verdict } from '../lib/consensus.mjs';
+import { formatDecimal } from '../lib/format';
+
+// Birger vs. Metacritic/IMDb/TMDB (see lib/consensus.mjs), worded to match.
+const birgerAvg = formatDecimal(CONSENSUS.birger);
+const consensusAvg = formatDecimal(CONSENSUS.consensus);
+const NOT_SOFT = 'Og nei, han er ikke så snill med terningen som ryktet vil ha det.';
+const aboutLine = {
+  even: `${NOT_SOFT} Han er en rettferdig dommer: snittet hans, ${birgerAvg}, er nesten nøyaktig det samme som konsensus blant kritikere og publikum (${consensusAvg}).`,
+  strict: `${NOT_SOFT} Med et snitt på ${birgerAvg} mot konsensus på ${consensusAvg} er han faktisk litt strengere enn kritikere og publikum flest.`,
+  mild: `Og ja, han er litt snill med terningen: snittet hans, ${birgerAvg}, ligger over konsensus blant kritikere og publikum (${consensusAvg}).`,
+}[verdict(CONSENSUS.diff)];
 
 // Read the major off Astro itself rather than hardcoding it — this line
 // said "Astro 5" for a while after the site had moved to 7. `Astro.generator`
@@ -35,7 +48,7 @@ const astroMajor = Astro.generator.match(/\d+/)?.[0] ?? '';
         Birger har anmeldt film for NRK siden slutten av 90-tallet, og få i
         Norge har skrevet mer om film. Anmeldelsene er spredt over mange år
         med nrk.no, og de eldste er ikke lette å finne. Her ligger alle samlet.
-        (Og ja, tallene bekrefter det mange har mistenkt: han er snill med terningen.)
+        ({aboutLine} <a href={u('/stats/')}>Se tallene</a>.)
       </p>
     </section>
 

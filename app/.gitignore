@@ -8,6 +8,7 @@ public/data/tmdb-ratings.json
 public/data/external-ratings.json
 public/data/people.json
 src/_data/enrichment.json
+src/_data/consensus.json
 .DS_Store
 
 # Single source of truth for the dep tree is package-lock.json (CI runs `npm ci`).

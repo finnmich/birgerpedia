@@ -15,6 +15,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isConfidentMatch, heldTmdbId } from '../src/lib/tmdb-match.mjs';
 import { hasPersonPage } from '../src/lib/people-policy.mjs';
+import { fromTen, fromHundred, MIN_YEAR_N } from '../src/lib/consensus.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC  = resolve(ROOT, '..', 'data', 'processed');
@@ -425,6 +426,11 @@ console.log(`[sync] external-ratings.json — ${Object.keys(externalRatings).len
 // ----- 4. Pre-computed stats aggregate for /stats -----
 const stats = computeStats(slim, tmdbRatings, enrichment, externalRatings);
 await writeFile(resolve(PUB, 'stats.json'), JSON.stringify(stats));
+// The front and about pages only need the gap and its per-year rows; give
+// them a tiny file instead of making every build parse the full aggregate. Their copy
+// depends on it, so no matched ratings at all means the inputs are broken.
+if (!stats.consensus.overall) throw new Error('[sync] no konsensus rows — are the TMDB/IMDb/OMDb ratings missing?');
+await writeFile(resolve(INTERNAL, 'consensus.json'), JSON.stringify({ overall: stats.consensus.overall, perYear: stats.consensus.perYear }));
 console.log(`[sync] stats.json (full aggregate) — ${kb(JSON.stringify(stats).length)}`);
 
 // ----- 5. people.json — slim person index for the global search palette -----
@@ -435,6 +441,8 @@ console.log(`[sync] people.json — ${people.length} entries, ${kb(JSON.stringif
 function computeStats(reviews, tmdb, enrichment, externalRatings) {
   const yearOf = (r) => Number(r.publishedAt?.slice(0, 4)) || 0;
   const slugOf = (r) => slugify(r);
+  const meanOf = (xs) => xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null;
+  const r2 = (x) => Math.round(x * 100) / 100;
 
   const total = reviews.length;
   const rated = reviews.filter((r) => r.rating != null);
@@ -517,14 +525,14 @@ function computeStats(reviews, tmdb, enrichment, externalRatings) {
     if (r.rating == null) continue;
     const t = tmdb[r.id];
     if (!t) continue;
-    const birgerNorm = ((r.rating - 1) / 5) * 10;
     scatter.push({
       id: r.id,
       slug: slugOf(r),
       name: r.name,
       birger: r.rating,
       tmdb: Math.round(t.v * 100) / 100,
-      diff: Math.round((birgerNorm - t.v) * 100) / 100,
+      // Gap in pips, on the same scale as the konsensus section.
+      diff: r2(r.rating - fromTen(t.v)),
     });
   }
 
@@ -534,7 +542,6 @@ function computeStats(reviews, tmdb, enrichment, externalRatings) {
     if (r.rating == null) continue;
     const e = externalRatings?.[r.id];
     if (!e || e.imdb == null) continue;
-    const birgerNorm = ((r.rating - 1) / 5) * 10;
     scatterImdb.push({
       id: r.id,
       slug: slugOf(r),
@@ -542,11 +549,13 @@ function computeStats(reviews, tmdb, enrichment, externalRatings) {
       birger: r.rating,
       imdb: Math.round(e.imdb * 100) / 100,
       votes: e.imdbVotes ?? null,
-      diff: Math.round((birgerNorm - e.imdb) * 100) / 100,
+      diff: r2(r.rating - fromTen(e.imdb)),
     });
   }
 
   // scatter (Birger × Rotten Tomatoes) — RT is 0..100, normalize Birger to same.
+  // Stays in percent on purpose: RT is a share of positive reviews, not a
+  // grade, so it doesn't go through lib/consensus.mjs like the others.
   const scatterRt = [];
   for (const r of reviews) {
     if (r.rating == null) continue;
@@ -569,15 +578,7 @@ function computeStats(reviews, tmdb, enrichment, externalRatings) {
     if (r.rating == null) continue;
     const e = externalRatings?.[r.id];
     if (!e || e.mc == null) continue;
-    const birgerPct = ((r.rating - 1) / 5) * 100;
-    scatterMc.push({
-      id: r.id,
-      slug: slugOf(r),
-      name: r.name,
-      birger: r.rating,
-      mc: e.mc,
-      diff: Math.round((birgerPct - e.mc) * 100) / 100,
-    });
+    scatterMc.push({ id: r.id, slug: slugOf(r), name: r.name, birger: r.rating, mc: e.mc });
   }
 
   // Cross-source averages by Birger rating bucket — "when Birger gives a 6,
@@ -589,19 +590,58 @@ function computeStats(reviews, tmdb, enrichment, externalRatings) {
     const imdbVals = subset.map((r) => externalRatings?.[r.id]?.imdb).filter((x) => x != null);
     const rtVals = subset.map((r) => externalRatings?.[r.id]?.rt).filter((x) => x != null);
     const mcVals = subset.map((r) => externalRatings?.[r.id]?.mc).filter((x) => x != null);
-    const avg = (xs) => xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null;
     ratingBuckets[b] = {
       n: subset.length,
-      tmdb: tmdbVals.length ? Math.round(avg(tmdbVals) * 100) / 100 : null,
-      imdb: imdbVals.length ? Math.round(avg(imdbVals) * 100) / 100 : null,
-      rt: rtVals.length ? Math.round(avg(rtVals)) : null,
-      mc: mcVals.length ? Math.round(avg(mcVals)) : null,
+      tmdb: tmdbVals.length ? Math.round(meanOf(tmdbVals) * 100) / 100 : null,
+      imdb: imdbVals.length ? Math.round(meanOf(imdbVals) * 100) / 100 : null,
+      rt: rtVals.length ? Math.round(meanOf(rtVals)) : null,
+      mc: mcVals.length ? Math.round(meanOf(mcVals)) : null,
       tmdbN: tmdbVals.length,
       imdbN: imdbVals.length,
       rtN: rtVals.length,
       mcN: mcVals.length,
     };
   }
+
+  // Birger vs. "konsensus" (scaling and rationale in src/lib/consensus.mjs).
+  // A film's consensus is the mean of whichever of Metacritic, IMDb and TMDB
+  // it has; Birger's average is taken over the same films.
+  const gap = (rows) => {
+    if (!rows.length) return null;
+    const b = meanOf(rows.map((x) => x.b)), c = meanOf(rows.map((x) => x.c));
+    // Diff from the rounded averages, so the shown numbers always add up.
+    return { n: rows.length, birger: r2(b), consensus: r2(c), diff: r2(r2(b) - r2(c)) };
+  };
+  const consRows = [];
+  for (const r of rated) {
+    const e = externalRatings?.[r.id] ?? {};
+    const die = [
+      e.mc != null ? fromHundred(e.mc) : null,
+      e.imdb != null ? fromTen(e.imdb) : null,
+      tmdb[r.id] ? fromTen(tmdb[r.id].v) : null,
+    ].filter((x) => x != null);
+    if (die.length) consRows.push({ b: r.rating, c: meanOf(die), y: yearOf(r) });
+  }
+  const consensus = {
+    overall: gap(consRows),
+    // The scatter arrays above already hold each source's matched films.
+    bySource: {
+      mc: gap(scatterMc.map((p) => ({ b: p.birger, c: fromHundred(p.mc) }))),
+      imdb: gap(scatterImdb.map((p) => ({ b: p.birger, c: fromTen(p.imdb) }))),
+      tmdb: gap(scatter.map((p) => ({ b: p.birger, c: fromTen(p.tmdb) }))),
+    },
+    perYear: [...Map.groupBy(consRows.filter((x) => x.y), (x) => x.y)]
+      .sort((a, b) => a[0] - b[0])
+      .filter(([, rows]) => rows.length >= MIN_YEAR_N)
+      .map(([year, rows]) => ({ year, ...gap(rows) })),
+    // RT is "share of critics positive", so compare it with Birger's own
+    // share of positive (4+) reviews on the same films instead.
+    rt: scatterRt.length ? {
+      n: scatterRt.length,
+      birgerPositive: Math.round((scatterRt.filter((p) => p.birger >= 4).length / scatterRt.length) * 100),
+      rtAvg: Math.round(meanOf(scatterRt.map((p) => p.rt))),
+    } : null,
+  };
 
   // year × rating heatmap
   const heatmapYears = reviewsPerYear.map((x) => x.year);
@@ -895,6 +935,7 @@ function computeStats(reviews, tmdb, enrichment, externalRatings) {
     scatterRt,
     scatterMc,
     ratingBuckets,
+    consensus,
     coverage: {
       imdb: scatterImdb.length,
       rt: scatterRt.length,

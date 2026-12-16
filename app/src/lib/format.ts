@@ -101,3 +101,8 @@ export function dieDots(n: number): { x: number; y: number }[] {
   };
   return (layouts[n] ?? []).map(([x,y]) => ({ x, y }));
 }
+
+/** Norwegian decimal: 4.137 → "4,14". */
+export function formatDecimal(x: number, digits = 2): string {
+  return x.toFixed(digits).replace('.', ',');
+}

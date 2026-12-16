@@ -13,11 +13,14 @@ import {
   topGenres,
   topCredit,
   SUMMARY,
+  CONSENSUS,
+  CONSENSUS_YEARS,
 } from '../lib/data';
 import { reviewSlug, slugify } from '../lib/slug';
-import { formatNorwegianDate, sanitizeQuotes } from '../lib/format';
+import { formatNorwegianDate, pluralize, sanitizeQuotes } from '../lib/format';
 import { eligibleSlugs } from '../lib/people';
 import { u } from '../lib/url';
+import { verdict } from '../lib/consensus.mjs';
 
 const recent = reviewIndex.slice(0, 8);
 
@@ -36,6 +39,22 @@ const latestPlug = {
   no: newest.no,
 };
 const histogram = ratingHistogram(reviewIndex);
+// Share of rated reviews that got a 4 or 5, as a whole percent.
+const fourFivePct = Math.round(((histogram[3] + histogram[4]) / Math.max(1, SUMMARY.rated)) * 100);
+// How Birger's average compares with Metacritic/IMDb/TMDB (see lib/consensus.mjs).
+const SRC = 'konsensus hos Metacritic, IMDb og TMDB';
+const consensusCopy = {
+  even: { judge: 'rettferdig', line: `Snittet hans ligger nesten nøyaktig på ${SRC}` },
+  strict: { judge: 'rettferdig', line: `Han er likevel litt strengere enn ${SRC}` },
+  mild: { judge: 'mild', line: `Snittet hans ligger litt over ${SRC}` },
+}[verdict(CONSENSUS.diff)];
+// Call out the current year when it leans strict — "enn noen gang" only if
+// it really is the record.
+const thisYear = CONSENSUS_YEARS.at(-1);
+const yearNote = thisYear?.year === SUMMARY.yearMax && verdict(thisYear.diff) === 'strict'
+  ? `${verdict(CONSENSUS.diff) === 'strict' ? ', og' : ', men'} i ${thisYear.year} er han ${
+      thisYear.diff <= Math.min(...CONSENSUS_YEARS.map((y) => y.diff)) ? 'strengere enn noen gang' : 'strengere enn vanlig'}`
+  : '';
 const perfectSix = reviewIndex.filter((r) => r.rating === 6);
 const sixSpotlight = perfectSix.slice(0, 3);
 
@@ -161,10 +180,11 @@ const initialIdx = Math.floor(Math.random() * Math.max(1, heroPool.length));
     <header class="section-head">
       <div class="h-eyebrow">Fordelingen av kast</div>
       <h2 class="section-title h-headline">
-        Birger er <em>en mild dommer</em>.
+        Birger er <em>en {consensusCopy.judge} dommer</em>.
       </h2>
       <p class="section-lede">
-        Halvparten av filmene får en firer eller femmer. Bare {SUMMARY.worst1} {SUMMARY.worst1 === 1 ? 'film' : 'filmer'} har fått en ener på {SUMMARY.years} år; {SUMMARY.perfect6} har fått toppkarakter.
+        {fourFivePct} prosent av anmeldelsene får en firer eller femmer. Bare {pluralize(SUMMARY.worst1, 'anmeldelse', 'anmeldelser')} har fått en ener på {SUMMARY.years} år; {SUMMARY.perfect6} har fått toppkarakter.
+        {consensusCopy.line}{yearNote} (<a href={u('/stats/')}>se år for år</a>).
         Trykk på en søyle for å filtrere indeksen.
       </p>
     </header>

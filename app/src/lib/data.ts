@@ -12,7 +12,7 @@
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { Review, ReviewIndexEntry } from './types';
+import type { ConsensusRow, Review, ReviewIndexEntry } from './types';
 import { reviewSlug } from './slug';
 import { decodeEntities } from './format';
 import { enrichmentFor } from './enrichment';
@@ -236,3 +236,10 @@ export const SUMMARY = {
   tv: reviewIndex.filter((r) => r.type === 'TVSeries').length,
   games: reviewIndex.filter((r) => r.type === 'Game').length,
 };
+
+// Birger vs. konsensus, written (and checked) by sync-data.mjs on predev/prebuild.
+const _consensus: { overall: ConsensusRow; perYear: (ConsensusRow & { year: number })[] } = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'src', '_data', 'consensus.json'), 'utf8'),
+);
+export const CONSENSUS = _consensus.overall;
+export const CONSENSUS_YEARS = _consensus.perYear;
