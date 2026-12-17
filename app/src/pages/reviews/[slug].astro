@@ -5,7 +5,7 @@ import Stamp from '../../components/Stamp.astro';
 import Card from '../../components/Card.astro';
 import { reviewIndex } from '../../lib/data';
 import { reviewSlug, slugify } from '../../lib/slug';
-import { clip, formatNorwegianDate, formatRuntime, languageName, ratingLabel, sanitizeQuotes } from '../../lib/format';
+import { clip, formatNorwegianDate, formatRuntime, languageName, ratingLabel, reviewText, sanitizeQuotes } from '../../lib/format';
 import type { ReviewIndexEntry } from '../../lib/types';
 import { enrichmentFor, tmdbUrl, imdbUrl, wikidataUrl, releaseDateFor, releaseYear } from '../../lib/enrichment';
 import { readFileSync } from 'node:fs';
@@ -170,14 +170,7 @@ const work: Record<string, unknown> = {
     sameAs: [tmdbUrl(confident), imdbUrl(confident), wikidataUrl(confident)].filter(Boolean),
   }),
 };
-// NRK's headline and abstract often just repeat the title: the headline
-// "Forza Motorsport 6", the abstract "ANMELDELSE: «Couture»" (most of the
-// recent ones). Those say nothing a search result doesn't already show,
-// so they count as missing.
-const bare = (t: string) => t.toLowerCase().replace(/^anmeldelse\s*:?/, '').replace(/[^\p{L}\p{N}]/gu, '');
-const headline = r.headline && bare(r.headline) !== bare(r.name) ? sanitizeQuotes(r.headline) : null;
-const abstract = r.abstract && ![r.name, r.headline].some((t) => t && bare(t) === bare(r.abstract!))
-  ? r.abstract : null;
+const { headline, abstract } = reviewText(r);
 const reviewLd = {
   '@type': 'Review',
   ...(r.headline && { name: r.headline }),
@@ -254,8 +247,8 @@ const crumbsLd = breadcrumbs([
             <div class="r-orig italic">«{r.originalTitle}»</div>
           )}
 
-          {r.headline && (
-            <p class="r-headline italic" lang={langTag(r.language)}>«{sanitizeQuotes(r.headline)}»</p>
+          {headline && (
+            <p class="r-headline italic" lang={langTag(r.language)}>«{headline}»</p>
           )}
 
           <ul class="r-credits t-mono">

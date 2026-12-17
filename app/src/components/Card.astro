@@ -2,7 +2,7 @@
 import Die from './Die.astro';
 import { reviewSlug } from '../lib/slug';
 import { u } from '../lib/url';
-import { formatNorwegianDate, formatRuntime, sanitizeQuotes } from '../lib/format';
+import { formatNorwegianDate, formatRuntime, reviewText, sanitizeQuotes } from '../lib/format';
 import type { ReviewIndexEntry } from '../lib/types';
 
 interface Props {
@@ -15,7 +15,8 @@ const { r, variant = 'compact', showImage = true } = Astro.props;
 const slug = r.slug ?? reviewSlug(r.name, r.id);
 const cls = `card card--${variant}`;
 const dirOrCreator = r.factbox?.regi ?? r.factbox?.serieskaper ?? null;
-const subtitle = r.headline ? sanitizeQuotes(r.headline) : (r.abstract ?? '');
+const { headline, abstract } = reviewText(r);
+const subtitle = headline ?? abstract ?? '';
 const tail = r.factbox?.skuespillere?.slice(0, 3).join(', ') ?? '';
 ---
 

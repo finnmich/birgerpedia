@@ -3,7 +3,8 @@ import Page from '../../layouts/Page.astro';
 import Card from '../../components/Card.astro';
 import Die from '../../components/Die.astro';
 import { eligiblePeople, findPerson, type PersonRole } from '../../lib/people';
-import { sanitizeQuotes, ratingLabel } from '../../lib/format';
+import { clip, formatDecimal, ratingLabel, reviewText, sanitizeQuotes } from '../../lib/format';
+import { avgRatingFor, reviewIndex } from '../../lib/data';
 import { u } from '../../lib/url';
 import { breadcrumbs } from '../../lib/seo';
 import { isIndexedPerson } from '../../lib/people-policy.mjs';
@@ -90,6 +91,22 @@ const description = [
   best && `Høyest: ${sanitizeQuotes(best.name)} (${releaseYear(best) ?? best.year}), terningkast ${best.rating}.`,
 ].filter(Boolean).join(' ');
 
+// A few sentences of prose up top. Without them the page is only labels
+// and lists, which search engines treat as a thin template page.
+const allAvg = avgRatingFor(reviewIndex);
+const span = p.yearRange && p.yearRange.min !== p.yearRange.max
+  ? ` mellom ${p.yearRange.min} og ${p.yearRange.max}` : p.yearRange ? ` i ${p.yearRange.min}` : '';
+const vsAll = p.avgRating === null || allAvg === null || p.totalRated < 2 ? null
+  : Math.abs(p.avgRating - allAvg) < 0.1 ? 'omtrent som'
+  : p.avgRating > allAvg ? 'over' : 'under';
+const titled = (r: { name: string }) => `«${sanitizeQuotes(r.name)}»`;
+const intro = [
+  `Birger Vestmo har anmeldt ${reviewed === 1 ? `én ${one}` : `${reviewed} ${many}`} ${by} ${p.name}${span}.`,
+  vsAll && `Snittkastet er ${formatDecimal(p.avgRating!)}, ${vsAll} Birgers snitt for alle anmeldelser (${formatDecimal(allAvg!)}).`,
+  p.best && p.worst && p.best.review.id !== p.worst.review.id &&
+    `Høyest ga han ${titled(p.best.review)} (terningkast ${p.best.review.rating}), lavest ${titled(p.worst.review)} (terningkast ${p.worst.review.rating}).`,
+].filter(Boolean).join(' ');
+
 const crumbsLd = breadcrumbs([
   { name: 'Birgerpedia', path: '/' },
   { name: 'Personer', path: '/people' },
@@ -125,6 +142,7 @@ const crumbsLd = breadcrumbs([
         <div class="h-kicker">{ROLE_LABELS[primaryRole].single}</div>
         <h1 class="p-name h-display">{p.name}</h1>
         <p class="p-tagline italic">{subtitleRoles.join(' · ')}</p>
+        <p class="p-intro">{intro}</p>
 
         <ul class="p-stats t-mono">
           <li>
@@ -252,6 +270,10 @@ const crumbsLd = breadcrumbs([
         <ol class="acting-list">
           {acting.map((r) => {
             const a = p.appearances.find((x) => x.review.id === r.id && x.role === 'actor');
+            const { headline, abstract } = reviewText(r);
+            // The abstract is the lede of Birger's review; old headlines are
+            // often just the page title ("DVD: Sin City 2-disc special edition").
+            const said = abstract ? clip(abstract, 140) : headline;
             return (
               <li>
                 <a href={u(`/reviews/${r.slug}`)} class="al-row">
@@ -259,6 +281,7 @@ const crumbsLd = breadcrumbs([
                   <div class="al-text">
                     <span class="al-title">{sanitizeQuotes(r.name)}</span>
                     {a?.character && <span class="al-char italic">som «{a.character}»</span>}
+                    {said && <span class="al-said">Birger: «{sanitizeQuotes(said)}»</span>}
                   </div>
                   <span class="t-meta al-year">{r.year}</span>
                 </a>
@@ -330,6 +353,14 @@ const crumbsLd = breadcrumbs([
   letter-spacing: -0.04em;
   line-height: 0.92;
   color: var(--color-paper);
+}
+.p-intro {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--color-paper-2);
+  max-width: 62ch;
+  margin: 0.8rem 0 0;
 }
 .p-tagline {
   font-family: var(--font-body);
@@ -464,6 +495,12 @@ const crumbsLd = breadcrumbs([
   font-style: italic;
   font-size: 0.78rem;
   color: var(--fg-mute);
+}
+.al-said {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-paper-2);
+  line-height: 1.4;
 }
 .al-year {
   color: var(--fg-mute);

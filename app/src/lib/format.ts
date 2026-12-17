@@ -56,6 +56,29 @@ export function sanitizeQuotes(s: string | null | undefined): string {
   return (s ?? '').replace(/[«»“”]/g, '').trim();
 }
 
+// NRK's headline and abstract often just repeat the title: the headline
+// "Forza Motorsport 6" or "Talladega Nights (DVD)", the abstract
+// "ANMELDELSE: «Couture»" (most of the 2015–2025 ones). Those say nothing
+// the title doesn't, so they count as missing.
+const bare = (t: string) => t.toLowerCase().replace(/^anmeldelse\s*:?/, '').replace(/[^\p{L}\p{N}]/gu, '');
+
+/** Birger's own words for a review, if NRK has any beyond the title. */
+export function reviewText(r: { name: string; headline: string | null; abstract: string | null }) {
+  const name = bare(r.name);
+  // Still the title: plus a short tag ("… (DVD)") or the old site's rating
+  // ("Dumpet av Sarah Marshall (5)"), or shortened before a colon
+  // ("PotC: At Worlds End").
+  const echoes = (t: string | null) => {
+    if (!t) return true;
+    const b = bare(t), tail = bare(t.split(':').at(-1)!);
+    return (b.startsWith(name) && b.length - name.length <= 6)
+      || (t.length < 60 && t.includes(':') && tail.length >= 4 && name.includes(tail));
+  };
+  const headline = echoes(r.headline) ? null : sanitizeQuotes(r.headline);
+  const abstract = echoes(r.abstract) || (r.headline && bare(r.headline) === bare(r.abstract!)) ? null : r.abstract;
+  return { headline, abstract };
+}
+
 const NAMED_ENTITIES: Record<string, string> = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
 };
