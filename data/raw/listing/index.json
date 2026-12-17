@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-15T23:56:06.694Z",
+  "fetchedAt": "2026-12-17T10:40:52.666Z",
   "pageCount": 2,
-  "pluggCount": 2994,
+  "pluggCount": 2995,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
+      "title": "Gøy å se Harry i levende live",
+      "description": "Det var gøy å se Harry i levende live. Les NRKs arkivanmeldelse fra premieren på «Harry Potter og de vises stein» i november 2001.",
+      "url": "https://www.nrk.no/artikkel/harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
+      "image": null,
+      "published": "2026-12-16T23:01:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "avengers-doomsday-storrelsen-er-et-problem-1536129",
       "title": "Størrelsen er et problem",

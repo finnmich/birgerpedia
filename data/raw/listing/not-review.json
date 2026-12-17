@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T14:58:37.611Z",
+  "updatedAt": "2026-12-17T10:41:17.237Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
@@ -224,47 +224,47 @@
     },
     "1.17229189": {
       "url": "https://www.nrk.no/filmpolitiet/8-emmy-serier-du-bor-sjekke-ut-1.17229189",
-      "checkedAt": "2026-12-03T03:16:35.202Z"
+      "checkedAt": "2026-12-17T10:40:53.611Z"
     },
     "1.17229202": {
       "url": "https://www.nrk.no/filmpolitiet/14-serier-vi-gleder-oss-til-i-host-1.17229202",
-      "checkedAt": "2026-12-03T03:16:35.868Z"
+      "checkedAt": "2026-12-17T10:40:54.187Z"
     },
     "1.15072455": {
       "url": "https://www.nrk.no/kultur/anbefaling_-15-tips-til-serier-og-filmer-om-skoleliv-1.15072455",
-      "checkedAt": "2026-12-03T03:16:37.103Z"
+      "checkedAt": "2026-12-17T10:40:55.232Z"
     },
     "1.15073802": {
       "url": "https://www.nrk.no/kultur/anbefaling_-9-tips-til-boker_-filmar-og-spel-som-gir-feriestemning-1.15073802",
-      "checkedAt": "2026-12-05T12:46:22.910Z"
+      "checkedAt": "2026-12-17T10:40:56.192Z"
     },
     "1.15058825": {
       "url": "https://www.nrk.no/kultur/anbefaling_-13-tips-til-filmsommeren-1.15058825",
-      "checkedAt": "2026-12-05T12:46:23.794Z"
+      "checkedAt": "2026-12-17T10:40:57.184Z"
     },
     "1.17229285": {
       "url": "https://www.nrk.no/filmpolitiet/_-vil-vise-mitt-sanne-jeg-1.17229285",
-      "checkedAt": "2026-12-05T12:46:25.019Z"
+      "checkedAt": "2026-12-17T10:40:58.239Z"
     },
     "1.14965955": {
       "url": "https://www.nrk.no/kultur/underholdning-for-enhver-smak-_-over-200-anbefalinger-1.14965955",
-      "checkedAt": "2026-12-05T12:46:25.817Z"
+      "checkedAt": "2026-12-17T10:40:59.204Z"
     },
     "1.17229295": {
       "url": "https://www.nrk.no/filmpolitiet/9-filmtips-til-deg-som-savner-hytta-1.17229295",
-      "checkedAt": "2026-12-05T12:46:27.007Z"
+      "checkedAt": "2026-12-17T10:41:00.188Z"
     },
     "1.17229297": {
       "url": "https://www.nrk.no/filmpolitiet/filmpolitiets-store-paskeguide-1.17229297",
-      "checkedAt": "2026-12-05T12:46:27.789Z"
+      "checkedAt": "2026-12-17T10:41:01.848Z"
     },
     "1.17229339": {
       "url": "https://www.nrk.no/filmpolitiet/fullforte-sin-avdode-venns-film-1.17229339",
-      "checkedAt": "2026-12-05T12:46:29.082Z"
+      "checkedAt": "2026-12-17T10:41:02.549Z"
     },
     "1.17229340": {
       "url": "https://www.nrk.no/filmpolitiet/best-pa-berlinalen-sa-langt-1.17229340",
-      "checkedAt": "2026-12-05T12:46:29.822Z"
+      "checkedAt": "2026-12-17T10:41:03.491Z"
     },
     "1.17229342": {
       "url": "https://www.nrk.no/filmpolitiet/kan-dette-bli-en-ny-_parasitt_-suksess_-1.17229342",
@@ -1316,59 +1316,59 @@
     },
     "1.6179590": {
       "url": "https://www.nrk.no/kultur/klart-for-amanda_-1.6179590",
-      "checkedAt": "2026-12-03T03:16:38.119Z"
+      "checkedAt": "2026-12-17T10:41:04.469Z"
     },
     "1.5290201": {
       "url": "https://www.nrk.no/kultur/gran-turismo-5-prologue-for-fansen-1.5290201",
-      "checkedAt": "2026-12-03T03:16:38.934Z"
+      "checkedAt": "2026-12-17T10:41:05.408Z"
     },
     "1.4225940": {
       "url": "https://www.nrk.no/kultur/lavt-gir-for-prostreet-1.4225940",
-      "checkedAt": "2026-12-03T03:16:39.891Z"
+      "checkedAt": "2026-12-17T10:41:06.391Z"
     },
     "1.3706304": {
       "url": "https://www.nrk.no/kultur/project-gotham-racing-4-1.3706304",
-      "checkedAt": "2026-12-03T03:16:40.896Z"
+      "checkedAt": "2026-12-17T10:41:07.501Z"
     },
     "1.3625791": {
       "url": "https://www.nrk.no/kultur/medal-of-honor_-airborne-1.3625791",
-      "checkedAt": "2026-12-03T03:16:42.115Z"
+      "checkedAt": "2026-12-17T10:41:08.374Z"
     },
     "1.3240804": {
       "url": "https://www.nrk.no/kultur/filmregissorer-krever-opprydding-1.3240804",
-      "checkedAt": "2026-12-03T03:16:43.070Z"
+      "checkedAt": "2026-12-17T10:41:09.449Z"
     },
     "1.2626505": {
       "url": "https://www.nrk.no/kultur/graw-2-1.2626505",
-      "checkedAt": "2026-12-03T03:16:43.927Z"
+      "checkedAt": "2026-12-17T10:41:10.417Z"
     },
     "1.2624052": {
       "url": "https://www.nrk.no/kultur/gears-of-war-1.2624052",
-      "checkedAt": "2026-12-03T03:16:45.129Z"
+      "checkedAt": "2026-12-17T10:41:11.215Z"
     },
     "1.2402607": {
       "url": "https://www.nrk.no/kultur/crackdown-1.2402607",
-      "checkedAt": "2026-12-03T03:16:45.876Z"
+      "checkedAt": "2026-12-17T10:41:12.410Z"
     },
     "1.2361410": {
       "url": "https://www.nrk.no/kultur/harry-potter-og-fangen-fra-azkaban-1.2361410",
-      "checkedAt": "2026-12-03T03:16:46.885Z"
+      "checkedAt": "2026-12-17T10:41:13.190Z"
     },
     "1.2361638": {
       "url": "https://www.nrk.no/kultur/harry-potter-og-ildbegeret-1.2361638",
-      "checkedAt": "2026-12-03T03:16:48.077Z"
+      "checkedAt": "2026-12-17T10:41:14.386Z"
     },
     "1.2360447": {
       "url": "https://www.nrk.no/kultur/harry-potter-og-mysteriekammeret-1.2360447",
-      "checkedAt": "2026-12-03T03:16:48.902Z"
+      "checkedAt": "2026-12-17T10:41:15.225Z"
     },
     "1.2360842": {
       "url": "https://www.nrk.no/kultur/harry-potter-og-de-vises-stein-1.2360842",
-      "checkedAt": "2026-12-03T03:16:49.877Z"
+      "checkedAt": "2026-12-17T10:41:16.187Z"
     },
     "1.1509267": {
       "url": "https://www.nrk.no/kultur/call-of-duty-3-1.1509267",
-      "checkedAt": "2026-12-03T03:16:50.884Z"
+      "checkedAt": "2026-12-17T10:41:17.234Z"
     }
   }
 }

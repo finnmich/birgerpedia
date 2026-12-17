@@ -1,5 +1,57 @@
 [
   {
+    "id": "harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
+    "url": "https://www.nrk.no/artikkel/harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
+    "type": "Movie",
+    "name": "Harry Potter og de vises stein",
+    "originalTitle": null,
+    "headline": "Gøy å se Harry i levende live",
+    "abstract": "Det var gøy å se Harry i levende live. Les NRKs arkivanmeldelse fra premieren på «Harry Potter og de vises stein» i november 2001.",
+    "rating": 5,
+    "ratingMax": 6,
+    "publishedAt": "2026-12-16T23:01:00.000Z",
+    "modifiedAt": "2026-12-16T23:01:00.000Z",
+    "author": {
+      "id": null,
+      "name": "Birger Vestmo",
+      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
+      "email": "birger.vestmo@nrk.no"
+    },
+    "image": "https://bilder.nrk.no/Z0Y_btP4NlR1XcTBbAZXAg?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.2675)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.4645))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829033967~hmac=01288082eb07e00a42b2211967d34507fa4c6d513877a898ed89ea169ea962f6",
+    "section": null,
+    "platform": "Prime Video og HBO Max",
+    "reviewType": "Film",
+    "language": "nb",
+    "factbox": {
+      "tittel": null,
+      "originaltittel": null,
+      "regi": null,
+      "serieskaper": null,
+      "manus": null,
+      "skuespillere": null,
+      "distributor": null,
+      "sjanger": [
+        "Eventyr"
+      ],
+      "lengde": null,
+      "lengdeMinutes": null,
+      "aldersgrense": "9 år",
+      "norgespremiere": "2001-11-23",
+      "norgespremiereRaw": "23. november 2001",
+      "produksjonsAr": null,
+      "land": null,
+      "sprak": null,
+      "produsent": null,
+      "foto": null,
+      "musikk": null,
+      "klipp": null,
+      "basertPa": null,
+      "utgiver": null,
+      "spillselskap": null
+    },
+    "wordCount": 392
+  },
+  {
     "id": "avengers-doomsday-storrelsen-er-et-problem-1536129",
     "url": "https://www.nrk.no/artikkel/avengers-doomsday-storrelsen-er-et-problem-1536129",
     "type": "Movie",

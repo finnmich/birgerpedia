@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-12-16T14:58:37.929Z",
-  "total": 3269,
+  "builtAt": "2026-12-17T10:41:17.582Z",
+  "total": 3270,
   "droppedNonBirgerOrInvalid": 2,
   "byType": {
-    "Movie": 3211,
+    "Movie": 3212,
     "TVSeries": 32,
     "Game": 26
   },
@@ -12,7 +12,7 @@
     "2": 136,
     "3": 528,
     "4": 1344,
-    "5": 1046,
+    "5": 1047,
     "6": 163,
     "∅": 24
   },
@@ -137,6 +137,7 @@
     "Paramount Vantage": 2,
     "Columbia Pictures Corporation": 2,
     "United Pictures International": 2,
+    "Prime Video og HBO Max": 1,
     "Kino / Netflix": 1,
     "Festivalpremiere: 19. mai. Norgespremiere: 11. sept.": 1,
     "Filmfestivalen i Cannes: 18. mai": 1,
