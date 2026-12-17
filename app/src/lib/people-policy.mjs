@@ -16,11 +16,13 @@ export function hasPersonPage({ total, directed, hasProfile }) {
   return total >= 2 || (directed >= 1 && hasProfile);
 }
 
-// One or two reviews make a page that says little the review pages don't,
+// A page with only a handful of reviews says little the review pages don't,
 // and there are thousands of them. They stay for readers who click through,
 // but out of search results and the sitemap, so the index holds the pages
-// worth finding.
+// worth finding. Raised from 3 to 5 on 2026-12-17: at 3, people pages
+// (mostly actors) outnumbered reviews in the sitemap, and a new domain's
+// crawl budget is better spent on the reviews.
 /** @param {number} total */
 export function isIndexedPerson(total) {
-  return total >= 3;
+  return total >= 5;
 }

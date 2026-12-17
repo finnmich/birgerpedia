@@ -37,6 +37,32 @@ function unindexedPeople() {
   }
 }
 
+// <lastmod> per sitemap path, so search engines can tell new and changed
+// pages from the thousands that haven't moved. Reviews use NRK's modified
+// date (published date for Wayback-recovered ones, which have none); hubs
+// use their newest review. People pages get none rather than a guess.
+function lastmods() {
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  try {
+    const slim = JSON.parse(readFileSync(new URL('./public/data/reviews.json', import.meta.url), 'utf8'));
+    const full = JSON.parse(readFileSync(new URL('../data/processed/reviews.json', import.meta.url), 'utf8'));
+    const modified = new Map(full.map((/** @type {any} */ r) => [r.id, r.modifiedAt]));
+    /** @param {string} path @param {string} date */
+    const bump = (path, date) => { if (!out.has(path) || out.get(path) < date) out.set(path, date); };
+    for (const r of slim) {
+      const date = modified.get(r.id) ?? r.publishedAt;
+      if (!date) continue;
+      out.set(`/reviews/${r.slug}/`, date);
+      bump(`/timeline/${r.publishedAt.slice(0, 4)}/`, date);
+      if (r.rating) bump(`/terningkast/${r.rating}/`, date);
+      for (const hub of ['/', '/timeline/', '/stats/']) bump(hub, date);
+    }
+  } catch { /* no data yet — sitemap just goes without lastmod */ }
+  return out;
+}
+const LASTMOD = lastmods();
+
 // Resolve the canonical site URL. In CI we *must* know it — otherwise every
 // link inside sitemap.xml, feed.xml and the OG meta tags resolves against the
 // development placeholder. Local dev falls back to a placeholder; CI fails
@@ -80,7 +106,13 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     vue({ jsx: false }),
-    sitemap({ filter: (page) => !NOT_IN_SITEMAP.has(new URL(page).pathname.slice(BASE.length - 1)) }),
+    sitemap({
+      filter: (page) => !NOT_IN_SITEMAP.has(new URL(page).pathname.slice(BASE.length - 1)),
+      serialize(item) {
+        const date = LASTMOD.get(new URL(item.url).pathname.slice(BASE.length - 1));
+        return date ? { ...item, lastmod: date } : item;
+      },
+    }),
   ],
 
   vite: {
