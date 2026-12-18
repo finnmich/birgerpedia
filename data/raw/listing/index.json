@@ -1,10 +1,28 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-17T10:40:52.666Z",
+  "fetchedAt": "2026-12-18T10:10:16.729Z",
   "pageCount": 2,
-  "pluggCount": 2995,
+  "pluggCount": 2997,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
+      "title": "Mørkere og dystrere historie",
+      "description": "Den tredje Harry Potter-filmen byr på fantastiske effekter, skumle desperanter og en mørkere tone. Les hva Filmpolitiet mente om filmen.",
+      "url": "https://www.nrk.no/artikkel/harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
+      "image": null,
+      "published": "2026-12-17T23:01:00.000Z",
+      "source": "newcms"
+    },
+    {
+      "id": "harry-potter-og-mysteriekammeret-2002-tilbake-og-toff-som-bare-det-1535455",
+      "title": "Tilbake og tøff som bare det",
+      "description": "Filmpolitiet anmelder den andre filmen om Harry Potter. Regissør Chris Columbus holder spenningen ved like, selv om han tar få sjanser.",
+      "url": "https://www.nrk.no/artikkel/harry-potter-og-mysteriekammeret-2002-tilbake-og-toff-som-bare-det-1535455",
+      "image": null,
+      "published": "2026-12-17T23:00:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
       "title": "Gøy å se Harry i levende live",

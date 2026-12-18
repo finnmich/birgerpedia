@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-12-17T10:41:17.582Z",
-  "total": 3270,
+  "builtAt": "2026-12-18T10:10:41.584Z",
+  "total": 3272,
   "droppedNonBirgerOrInvalid": 2,
   "byType": {
-    "Movie": 3212,
+    "Movie": 3214,
     "TVSeries": 32,
     "Game": 26
   },
@@ -12,7 +12,7 @@
     "2": 136,
     "3": 528,
     "4": 1344,
-    "5": 1047,
+    "5": 1049,
     "6": 163,
     "∅": 24
   },
@@ -83,6 +83,7 @@
     "Nordisk Film AS": 4,
     "Overture Films": 4,
     "DreamWorks Animation": 4,
+    "Prime Video og HBO Max": 3,
     "Warner Bros. Discovery": 3,
     "Amazon Studios": 3,
     "Amazon Prime Video": 3,
@@ -137,7 +138,6 @@
     "Paramount Vantage": 2,
     "Columbia Pictures Corporation": 2,
     "United Pictures International": 2,
-    "Prime Video og HBO Max": 1,
     "Kino / Netflix": 1,
     "Festivalpremiere: 19. mai. Norgespremiere: 11. sept.": 1,
     "Filmfestivalen i Cannes: 18. mai": 1,
