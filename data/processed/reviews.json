@@ -1,5 +1,57 @@
 [
   {
+    "id": "harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
+    "url": "https://www.nrk.no/artikkel/harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
+    "type": "Movie",
+    "name": "Harry Potter og ildbegeret",
+    "originalTitle": null,
+    "headline": "Den beste i serien så langt",
+    "abstract": "«Harry Potter og ildbegeret» (2005) har en flott miks av action, spenning, humor og en dæsj romantikk.",
+    "rating": 5,
+    "ratingMax": 6,
+    "publishedAt": "2026-12-18T23:01:00.000Z",
+    "modifiedAt": "2026-12-18T23:01:00.000Z",
+    "author": {
+      "id": null,
+      "name": "Birger Vestmo",
+      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
+      "email": "birger.vestmo@nrk.no"
+    },
+    "image": "https://bilder.nrk.no/AjsBTkHl-8_L5WLedtNOnA?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.0872)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.8452))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829176834~hmac=53eda8a86802f2606fe9c1313419bee999e9f9faddee3ba00c2ce6d810210786",
+    "section": null,
+    "platform": "Prime Video og HBO Max",
+    "reviewType": "Film",
+    "language": "nb",
+    "factbox": {
+      "tittel": null,
+      "originaltittel": null,
+      "regi": null,
+      "serieskaper": null,
+      "manus": null,
+      "skuespillere": null,
+      "distributor": null,
+      "sjanger": [
+        "Eventyr"
+      ],
+      "lengde": null,
+      "lengdeMinutes": null,
+      "aldersgrense": "12 år",
+      "norgespremiere": "2025-11-18",
+      "norgespremiereRaw": "18. november 2025",
+      "produksjonsAr": null,
+      "land": null,
+      "sprak": null,
+      "produsent": null,
+      "foto": null,
+      "musikk": null,
+      "klipp": null,
+      "basertPa": null,
+      "utgiver": null,
+      "spillselskap": null
+    },
+    "wordCount": 391
+  },
+  {
     "id": "harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
     "url": "https://www.nrk.no/artikkel/harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
     "type": "Movie",

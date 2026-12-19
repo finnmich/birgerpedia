@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-18T10:10:16.729Z",
+  "fetchedAt": "2026-12-19T09:44:28.227Z",
   "pageCount": 2,
-  "pluggCount": 2997,
+  "pluggCount": 2998,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
+      "title": "Den beste i serien så langt",
+      "description": "«Harry Potter og ildbegeret» (2005) har en flott miks av action, spenning, humor og en dæsj romantikk.",
+      "url": "https://www.nrk.no/artikkel/harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
+      "image": null,
+      "published": "2026-12-18T23:01:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
       "title": "Mørkere og dystrere historie",

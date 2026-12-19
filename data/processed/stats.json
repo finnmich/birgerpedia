@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-12-18T10:10:41.584Z",
-  "total": 3272,
+  "builtAt": "2026-12-19T09:44:53.638Z",
+  "total": 3273,
   "droppedNonBirgerOrInvalid": 2,
   "byType": {
-    "Movie": 3214,
+    "Movie": 3215,
     "TVSeries": 32,
     "Game": 26
   },
@@ -12,7 +12,7 @@
     "2": 136,
     "3": 528,
     "4": 1344,
-    "5": 1049,
+    "5": 1050,
     "6": 163,
     "∅": 24
   },
@@ -78,12 +78,12 @@
     "Oro Film": 5,
     "Fox Searchlight Pictures": 5,
     "Focus Features": 5,
+    "Prime Video og HBO Max": 4,
     "Ymer Media AS": 4,
     "Warner Bros Pictures": 4,
     "Nordisk Film AS": 4,
     "Overture Films": 4,
     "DreamWorks Animation": 4,
-    "Prime Video og HBO Max": 3,
     "Warner Bros. Discovery": 3,
     "Amazon Studios": 3,
     "Amazon Prime Video": 3,
