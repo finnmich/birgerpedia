@@ -1,5 +1,58 @@
 [
   {
+    "id": "harry-potter-og-dodstalismanene-del-1-1536074",
+    "url": "https://www.nrk.no/artikkel/harry-potter-og-dodstalismanene-del-1-1536074",
+    "type": "Movie",
+    "name": "Harry Potter og Dødstalismanene - Del 1",
+    "originalTitle": null,
+    "headline": "Harry Potter og Dødstalismanene - Del 1",
+    "abstract": "Fra arkivet: Slik ble den syvende Harry Potter-filmen anmeldt av Filmpolitiet.",
+    "rating": 4,
+    "ratingMax": 6,
+    "publishedAt": "2026-12-19T23:01:00.000Z",
+    "modifiedAt": "2026-12-19T23:01:00.000Z",
+    "author": {
+      "id": null,
+      "name": "Birger Vestmo",
+      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
+      "email": "birger.vestmo@nrk.no"
+    },
+    "image": "https://bilder.nrk.no/9Cc4HECi3-He5dcUC00pbA?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.1205)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.7529))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829283850~hmac=7605fc2b11be299c8d2b44b13ffab4c765cd98af45ac1dde2216c63698466844",
+    "section": null,
+    "platform": "Prime Video og HBO Max",
+    "reviewType": "Film",
+    "language": "nb",
+    "factbox": {
+      "tittel": null,
+      "originaltittel": null,
+      "regi": null,
+      "serieskaper": null,
+      "manus": null,
+      "skuespillere": null,
+      "distributor": null,
+      "sjanger": [
+        "Drama",
+        "eventyr"
+      ],
+      "lengde": null,
+      "lengdeMinutes": null,
+      "aldersgrense": "12 år",
+      "norgespremiere": "2010-11-19",
+      "norgespremiereRaw": "19. november 2010",
+      "produksjonsAr": null,
+      "land": null,
+      "sprak": null,
+      "produsent": null,
+      "foto": null,
+      "musikk": null,
+      "klipp": null,
+      "basertPa": null,
+      "utgiver": null,
+      "spillselskap": null
+    },
+    "wordCount": 425
+  },
+  {
     "id": "harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
     "url": "https://www.nrk.no/artikkel/harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
     "type": "Movie",

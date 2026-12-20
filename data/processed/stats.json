@@ -1,9 +1,9 @@
 {
-  "builtAt": "2026-12-19T09:44:53.638Z",
-  "total": 3273,
+  "builtAt": "2026-12-20T09:49:18.147Z",
+  "total": 3274,
   "droppedNonBirgerOrInvalid": 2,
   "byType": {
-    "Movie": 3215,
+    "Movie": 3216,
     "TVSeries": 32,
     "Game": 26
   },
@@ -11,7 +11,7 @@
     "1": 28,
     "2": 136,
     "3": 528,
-    "4": 1344,
+    "4": 1345,
     "5": 1050,
     "6": 163,
     "∅": 24
@@ -74,11 +74,11 @@
     "Scanbox Entertainment AS": 6,
     "Touchstone Pictures": 6,
     "BBC Films": 6,
+    "Prime Video og HBO Max": 5,
     "Twentieth Century Fox Film Corporation": 5,
     "Oro Film": 5,
     "Fox Searchlight Pictures": 5,
     "Focus Features": 5,
-    "Prime Video og HBO Max": 4,
     "Ymer Media AS": 4,
     "Warner Bros Pictures": 4,
     "Nordisk Film AS": 4,

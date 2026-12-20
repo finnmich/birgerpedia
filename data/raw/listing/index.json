@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-19T09:44:28.227Z",
+  "fetchedAt": "2026-12-20T09:48:52.959Z",
   "pageCount": 2,
-  "pluggCount": 2998,
+  "pluggCount": 2999,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "harry-potter-og-dodstalismanene-del-1-1536074",
+      "title": "Harry Potter og Dødstalismanene - Del 1",
+      "description": "Fra arkivet: Slik ble den syvende Harry Potter-filmen anmeldt av Filmpolitiet.",
+      "url": "https://www.nrk.no/artikkel/harry-potter-og-dodstalismanene-del-1-1536074",
+      "image": null,
+      "published": "2026-12-19T23:01:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
       "title": "Den beste i serien så langt",
