@@ -84,13 +84,15 @@ jobs:
         run: npm ci
 
       # ---------- static checks ----------
-      # `astro check` type-checks .astro, .vue and .ts together. Plain `tsc`
-      # can't see .astro files at all, which is how two real errors in
+      # `npm run check` is `astro sync` + `tsc --runExternalCode`: TS 7.1
+      # content mappers (@astrojs/ts-content-mapper, @vue/content-mapper)
+      # let tsc type-check .astro, .vue and .ts together. Plain `tsc` without
+      # them can't see .astro files at all, which is how two real errors in
       # src/lib/enrichment.ts went unnoticed indefinitely. Needs nothing but
-      # the checkout — it runs `astro sync` itself — so it's safe on every
-      # event, and it runs before the crawl so a code regression fails fast
-      # instead of after we've hit four external APIs.
-      # ASTRO_SITE is required here, not just for the build: `astro check`
+      # the checkout, so it's safe on every event, and it runs before the
+      # crawl so a code regression fails fast instead of after we've hit
+      # four external APIs.
+      # ASTRO_SITE is required here, not just for the build: `astro sync`
       # loads astro.config.mjs, which throws by design when CI=true and the
       # variable is unset.
       - name: Typecheck
