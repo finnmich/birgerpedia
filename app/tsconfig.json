@@ -10,5 +10,15 @@
     "types": ["astro/client"],
     "verbatimModuleSyntax": true
   },
+  // TS 7.1 content mappers let plain `tsc` type-check .astro and .vue files
+  // (replacing `astro check`, which only supports TS <= 6). Requires
+  // `--runExternalCode` on the command line (see `npm run check`).
+  // package.json pins @emnapi/runtime under @astrojs/astro2tsx: with the
+  // hoisted 1.x runtime its wasm module loads but exports nothing, and every
+  // .astro file fails with "convertToTsx is not a function".
+  "contentMappers": [
+    { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] },
+    { "package": "@vue/content-mapper", "extensions": [".vue"] }
+  ],
   "include": ["src/**/*", "scripts/**/*"]
 }

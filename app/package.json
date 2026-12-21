@@ -7,7 +7,7 @@
     "prebuild": "node scripts/sync-data.mjs",
     "predev": "node scripts/sync-data.mjs",
     "dev": "astro dev",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
@@ -22,11 +22,17 @@
     "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@types/node": "^26.6.12",
-    "typescript": "^6.0.3"
+    "@vue/content-mapper": "4.0.0-alpha.0",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=22.23.4"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": {
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
   }
 }

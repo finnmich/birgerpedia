@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, h, defineComponent } from 'vue';
+import { computed, onMounted, ref, h, defineComponent, type PropType } from 'vue';
 import Die from './Die.vue';
 import StripPlot from './StripPlot.vue';
 import { u, dataUrl } from '../../lib/url';
@@ -12,7 +12,7 @@ import type { ConsensusRow } from '../../lib/types';
 const PersonAvatar = defineComponent({
   props: {
     name: { type: String, required: true },
-    profile: { type: String, default: null },
+    profile: { type: String as PropType<string | null>, default: null },
     size: { type: Number, default: 36 },
   },
   setup(props) {
@@ -47,6 +47,8 @@ interface NamedRow {
   profile?: string | null;
 }
 interface DirectorRow extends NamedRow { slug: string; profile?: string | null; }
+// sync-data.mjs emits topDirectors with `name`, not `key`.
+interface TopDirectorRow { name: string; slug: string; n: number; avg: number | null; }
 interface YearFav {
   year: number; id: string; slug: string; name: string; rating: number; regi: string | null;
 }
@@ -64,7 +66,7 @@ interface Stats {
   ratingHist: number[];
   reviewsPerYear: { year: number; n: number; rated: number; avg: number | null; byRating: number[] }[];
   decades: { decade: number; n: number; avg: number | null; sixes: number; ones: number }[];
-  topDirectors: DirectorRow[];
+  topDirectors: TopDirectorRow[];
   topGenres: NamedRow[];
   scatter: { id: string; slug: string; name: string; birger: number; tmdb: number; diff: number }[];
   heatmap: { years: number[]; byRating: number[][] };

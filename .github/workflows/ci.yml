@@ -42,7 +42,7 @@ jobs:
         working-directory: app
         run: npm ci
 
-      # ASTRO_SITE is required here too: `astro check` loads astro.config.mjs,
+      # ASTRO_SITE is required here too: `astro sync` loads astro.config.mjs,
       # which throws by design when CI=true and the variable is unset.
       - name: Typecheck
         working-directory: app
