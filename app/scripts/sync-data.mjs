@@ -99,6 +99,19 @@ if (dedupeResult.droppedIds.size) {
 // duplicate review-detail pages even though /reviews omits them.
 await writeFile(resolve(INTERNAL, 'dropped-ids.json'), JSON.stringify([...dedupeResult.droppedIds]));
 
+// NRK republishes folded into their original by build-dataset.mjs had pages
+// of their own until then; astro.config.mjs turns this into redirects so
+// those URLs land on the original. A republish with no original in the dex
+// is its own record (entry id = record id) and needs none.
+const redirects = {};
+for (const r of dedupeResult.kept) {
+  for (const e of r.republished ?? []) {
+    if (e.id !== r.id) redirects[`/reviews/${slugify(e)}`] = `/reviews/${slugify(r)}/`;
+  }
+}
+await writeFile(resolve(INTERNAL, 'redirects.json'), JSON.stringify(redirects, null, 2));
+console.log(`[sync] redirects.json — ${Object.keys(redirects).length} folded NRK republishes`);
+
 // Read enrichment from per-review files for the TMDB lookup the dedupe needs.
 // This is the same source aggregated below; we read it once early.
 async function dedupeSameDay(reviews) {
@@ -138,8 +151,11 @@ async function dedupeSameDay(reviews) {
   const audit = [];
   for (const [key, group] of groups) {
     if (group.length < 2) continue;
-    // Pick canonical: non-placeholder headline wins, then lowest id (stable).
+    // Pick canonical: the one carrying NRK republish notes (its page shows
+    // them and their old URLs redirect to it), then non-placeholder
+    // headline, then lowest id (stable).
     const ranked = [...group].sort((a, b) => {
+      if (!a.republished !== !b.republished) return a.republished ? -1 : 1;
       const aPh = isPlaceholderHeadline(a) ? 1 : 0;
       const bPh = isPlaceholderHeadline(b) ? 1 : 0;
       if (aPh !== bPh) return aPh - bPh;            // non-placeholder first

@@ -1,15 +1,16 @@
 // Tiny presentation helpers. Norwegian conventions where applicable.
 
-const NB_MONTHS = [
-  'januar','februar','mars','april','mai','juni',
-  'juli','august','september','oktober','november','desember',
-];
+// The calendar day in Oslo, whatever the build machine's zone: CI runs in
+// UTC, and NRK's new CMS stamps midnight publications as 23:00Z the day before.
+const OSLO_DATE = new Intl.DateTimeFormat('nb-NO', {
+  timeZone: 'Europe/Oslo', day: 'numeric', month: 'long', year: 'numeric',
+});
 
 export function formatNorwegianDate(iso: string | null | undefined): string {
   if (!iso) return '';
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso.slice(0, 10);
-  return `${d.getDate()}. ${NB_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  return OSLO_DATE.format(d);
 }
 
 export function formatYear(iso: string | null | undefined): string {

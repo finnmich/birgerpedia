@@ -47,6 +47,15 @@ export interface LegacySource {
   ratingFrom: string[];                  // which rating strips/suffixes agreed
 }
 
+// An NRK rerun of the review as a new article (PLAN.md § 4). `id` and `name`
+// rebuild the republish's old slug, which redirects here.
+export interface Republish {
+  id: string;
+  url: string;
+  name: string;
+  publishedAt: string;                   // when NRK republished it
+}
+
 export interface Review {
   id: string;
   url: string;
@@ -68,6 +77,7 @@ export interface Review {
   factbox: Factbox;
   wordCount: number;
   legacy?: LegacySource;
+  republished?: Republish[];             // oldest first
   countries?: string[];                  // ISO 3166-1, confident TMDB matches only (lib/data.ts)
 }
 

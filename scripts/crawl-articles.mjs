@@ -59,7 +59,8 @@ async function main() {
   let knownIdsInDigest = new Set();
   try {
     const slim = JSON.parse(await readFile(PROCESSED_REVIEWS, 'utf8'));
-    knownIdsInDigest = new Set(slim.map((r) => r.id));
+    // Folded NRK republishes live on as entries on their original.
+    knownIdsInDigest = new Set(slim.flatMap((r) => [r.id, ...(r.republished ?? []).map((e) => e.id)]));
   } catch { /* no prior digest — fresh project, fetch everything */ }
 
   // Every plug is a candidate. NRK's slugs have shifted repeatedly across

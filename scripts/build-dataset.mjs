@@ -20,7 +20,8 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { atomicWrite, atomicWriteJson, ensureDir } from './util.mjs';
+import { atomicWrite, atomicWriteJson, ensureDir, idFromUrl } from './util.mjs';
+import { DUP_WINDOW_DAYS, days, normTitle } from './same-review.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ARTICLES_DIR = resolve(ROOT, 'data/raw/articles');
@@ -81,9 +82,16 @@ async function main() {
     baselineCount = byId.size;
   } catch { /* no prior digest; first build ever */ }
 
+  // Republish notes already folded into originals. Every pass below can
+  // replace a record wholesale, so they are put back afterwards — on a CI
+  // cold start the digest is the only place they still exist.
+  const carried = new Map();
+  for (const r of byId.values()) if (r.republished) carried.set(r.id, r.republished);
+
   // Merge in fresh per-article JSONs. These exist for any article that the
   // current run actually fetched (or had cached locally as raw HTML).
   let merged = 0, droppedNotBirger = 0, droppedInvalid = 0;
+  const republishes = [];
   let articleFiles = [];
   try { articleFiles = (await readdir(ARTICLES_DIR)).filter((f) => f.endsWith('.json') && !f.startsWith('_')); }
   catch { /* empty cache on CI cold start — that's fine */ }
@@ -94,8 +102,9 @@ async function main() {
     catch { droppedInvalid++; continue; }
     if (!r || !r.id) { droppedInvalid++; continue; }
     if (r.author?.id && r.author.id !== BIRGER_ID) { droppedNotBirger++; continue; }
-    byId.set(r.id, slim(r));
     merged++;
+    if (r.firstPublished) { byId.delete(r.id); republishes.push(r); continue; }
+    byId.set(r.id, slim(r));
   }
 
   // Legacy records replace their previous selves wholesale and any that
@@ -107,6 +116,22 @@ async function main() {
     for (const id of [...byId.keys()]) if (String(id).startsWith('wb.')) byId.delete(id);
     for (const r of records) { byId.set(r.id, r); legacy++; }
   } catch { /* no legacy import on this checkout */ }
+
+  // This run's republishes are re-folded from their raw records, so their
+  // carried entries go — a republish that no longer matches must not linger.
+  const fresh = new Set(republishes.map((r) => r.id));
+  for (const [id, entries] of carried) {
+    const r = byId.get(id);
+    if (!r) {
+      if (fresh.has(id)) continue;   // a standalone republish, re-created below
+      console.warn(`[build] warning: ${id} is gone, dropping its republish notes ${entries.map((e) => e.id)}`);
+      continue;
+    }
+    const keep = entries.filter((e) => !fresh.has(e.id));
+    if (keep.length) r.republished = keep;
+    else delete r.republished;
+  }
+  const folded = republishes.filter((rp) => foldRepublish(rp, byId)).length;
 
   // Apply the verified type overrides last, so they land on records from
   // either source (freshly parsed or carried over from the digest).
@@ -123,6 +148,11 @@ async function main() {
     }
   } catch { /* no override file — every type comes from the markup */ }
 
+  // A Wayback-only review that NRK has republished is live again.
+  for (const r of byId.values()) {
+    if (r.republished && r.url?.startsWith('https://web.archive.org/')) r.url = r.republished[0].url;
+  }
+
   const records = [...byId.values()]
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 
@@ -131,6 +161,8 @@ async function main() {
 
   console.log(
     `[build] baseline ${baselineCount} + merged ${merged} + legacy ${legacy} ` +
+    `(${folded} NRK republishes folded into their originals, ` +
+    `${republishes.length - folded} with no original kept) ` +
     `(dropped ${droppedNotBirger} non-Birger, ${droppedInvalid} invalid, ` +
     `${overridden} types from verified overrides) ` +
     `→ ${records.length} reviews.`,
@@ -156,6 +188,71 @@ async function main() {
   console.log(`[build] type:`, byType);
   console.log(`[build] rating:`, byRating);
   console.log(`[build] year range:`, stats.yearRange);
+}
+
+// ---- NRK republishes (PLAN.md § 4) ---------------------------------------
+//
+// A republish folds into its original as a `republished` entry; one with no
+// original in the dex is kept, dated to when it first ran.
+
+// The note gives a day, not a time; noon UTC is that same day in Oslo.
+const firstRan = (rp) => `${rp.firstPublished.date}T12:00:00Z`;
+
+// Returns whether the republish found its original.
+function foldRepublish(rp, byId) {
+  const entry = { id: rp.id, url: rp.url, name: rp.name, publishedAt: rp.publishedAt };
+  const original = findOriginal(rp, byId);
+  if (!original) {
+    // modifiedAt is NRK's rerun, which the republished note already shows.
+    byId.set(rp.id, { ...slim(rp), publishedAt: firstRan(rp), modifiedAt: null, republished: [entry] });
+    return false;
+  }
+  if (original.rating != null && original.rating !== rp.rating) {
+    throw new Error(
+      `[build] republish ${rp.id} (${rp.name}, terningkast ${rp.rating}) matched ` +
+      `${original.id} (${original.name}, terningkast ${original.rating}) — ratings differ. ` +
+      `Check both by hand before folding.`,
+    );
+  }
+  addRepublished(original, [entry]);
+  return true;
+}
+
+// The same film, and either the record the note links to (still on nrk.no)
+// or the closest within the window. Ties go to the lowest id, so a pair of
+// same-day duplicates resolves the same way every run.
+function findOriginal(rp, byId) {
+  const linked = new Set(rp.firstPublished.urls.map(idFromUrl).filter(Boolean));
+  const first = firstRan(rp);
+  const rpNames = titles(rp);
+  const films = [...byId.values()]
+    .filter((r) => r.id !== rp.id && r.publishedAt && sameWork(titles(r), rpNames));
+  return films.find((r) => linked.has(r.id) || linked.has(idFromUrl(r.url)))
+    ?? films
+      .filter((r) => days(r.publishedAt, first) <= DUP_WINDOW_DAYS)
+      .sort((a, b) => days(a.publishedAt, first) - days(b.publishedAt, first) || a.id.localeCompare(b.id))[0]
+    ?? null;
+}
+
+const titles = (r) => [r.name, r.originalTitle].map(normTitle).filter(Boolean);
+
+// Wayback-era names can drop a series prefix («Fangen fra Azkaban» vs
+// «Harry Potter og fangen fra Azkaban»), so one ending the other counts —
+// from two words up, and never a prefix: «Harry Potter» is every film.
+function sameWork(as, bs) {
+  const ends = (long, short) => long === short || (short.includes(' ') && long.endsWith(` ${short}`));
+  return as.some((x) => bs.some((y) => ends(x, y) || ends(y, x)));
+}
+
+// Keyed on the article number: NRK renames /artikkel/ slugs, and a renamed
+// URL found again arrives under a second id. The first-seen entry stays,
+// since its id is the one whose old page redirects.
+const articleKey = (id) => /-(\d+)$/.exec(id)?.[1] ?? id;
+
+function addRepublished(r, entries) {
+  const list = [...(r.republished ?? [])];
+  for (const e of entries) if (!list.some((x) => articleKey(x.id) === articleKey(e.id))) list.push(e);
+  if (list.length) r.republished = list.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
 }
 
 function tally(items, keyFn) {

@@ -17,6 +17,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { atomicWriteJson, readJsonIfExists } from '../util.mjs';
 import { decodeLegacy, parseLegacy, resolveRating } from './parse-legacy.mjs';
+import { DUP_WINDOW_DAYS, days, normTitle as norm } from '../same-review.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEGACY = resolve(ROOT, 'data/raw/legacy');
@@ -34,16 +35,6 @@ const BIRGER = {
   email: 'birger.vestmo@nrk.no',
 };
 
-// Same film, same critic, weeks apart → same review. The old sections
-// cross-published, and the ~50 that were hand-migrated to p3.no were
-// sometimes re-dated by a fortnight («Mulholland Drive»: 18.03 vs 04.04).
-// A cinema review and its DVD review sit months apart, so they survive.
-const DUP_WINDOW_DAYS = 45;
-
-const norm = (s) => (s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
-  .replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a')
-  .replace(/&[a-z#0-9]+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-const days = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
 
 async function main() {
   const manifest = await readJsonIfExists(resolve(LEGACY, 'wayback-manifest.json'));

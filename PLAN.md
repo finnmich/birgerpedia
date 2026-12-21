@@ -174,6 +174,34 @@ is the one place we touch ids we weren't linked to — HEAD-only, 1 req/s,
 identifying UA, bounded radius around a predicted id. Reviews with no live
 page link to the Internet Archive, and the review page says so.
 
+### 4. NRK republishes — archive reviews rerun as new articles
+
+For the Harry Potter films' 20th anniversary (December 2026) NRK reran five
+of Birger's old reviews as new `/artikkel/` pages. They come in through the
+new-CMS crawl like any review, but they are the same review and must not
+count twice. Each opens with a note that says so:
+
+> *Denne anmeldelsen ble først publisert [på radio] 22. november 2001
+> [– og på nett [4. mai 2007](https://www.nrk.no/kultur/…-1.2360842)].*
+
+`parse-article.mjs` reads it into `firstPublished: { date, urls }` (a bare
+year, like «Sjel»'s «opprinnelig publisert i 2020», is too vague and yields
+null). `build-dataset.mjs` then folds the republish into the original: no
+record of its own, an entry in the original's `republished` list instead.
+The original is the same film (equal names, or one ending the other from
+two words up) that the note links to, else the closest within 45 days
+(`scripts/same-review.mjs`, shared with build-legacy). A different rating
+fails the build: check by hand. An unrated original folds. A Wayback-only original takes the republish
+as its live `url`. A republish with no original in the dex is kept, dated to
+when it first ran. The review page notes «republisert av NRK <date>», and
+`sync-data.mjs` writes `src/_data/redirects.json` so the republish's old
+URL redirects to the original.
+
+The note's «på nett» links point at a second block of migrated reviews,
+`/kultur/<slug>-1.236xxxx` dated 4 May 2007, still live and outside the
+id range `resolve-live.mjs` searches — a source of live links for more
+Wayback-only reviews, not yet used.
+
 ---
 
 ## Data model (target)

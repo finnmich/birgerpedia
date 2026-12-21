@@ -63,6 +63,17 @@ function lastmods() {
 }
 const LASTMOD = lastmods();
 
+// Old URLs of NRK republishes folded into the original review (written by
+// sync-data, like the files above). Static output: a meta-refresh page with
+// noindex and a canonical link, which Google treats as a permanent redirect.
+function republishRedirects() {
+  try {
+    return JSON.parse(readFileSync(new URL('./src/_data/redirects.json', import.meta.url), 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
 // Resolve the canonical site URL. In CI we *must* know it — otherwise every
 // link inside sitemap.xml, feed.xml and the OG meta tags resolves against the
 // development placeholder. Local dev falls back to a placeholder; CI fails
@@ -104,6 +115,7 @@ export default defineConfig({
   // form, so make dev behave the same: a link that misses the slash shows
   // up locally instead of as a redirect in production. `u()` adds it.
   trailingSlash: 'always',
+  redirects: republishRedirects(),
   integrations: [
     vue({ jsx: false }),
     sitemap({

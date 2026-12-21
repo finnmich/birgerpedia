@@ -334,6 +334,9 @@ const crumbsLd = breadcrumbs([
             {r.modifiedAt && r.modifiedAt !== r.publishedAt && (
               <span> · oppdatert {formatNorwegianDate(r.modifiedAt)}</span>
             )}
+            {r.republished?.map((e) => (
+              <span> · republisert av NRK <a href={e.url} target="_blank" rel="noopener">{formatNorwegianDate(e.publishedAt)}</a></span>
+            ))}
           </div>
         </div>
 

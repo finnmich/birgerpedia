@@ -1,266 +1,5 @@
 [
   {
-    "id": "harry-potter-og-dodstalismanene-del-1-1536074",
-    "url": "https://www.nrk.no/artikkel/harry-potter-og-dodstalismanene-del-1-1536074",
-    "type": "Movie",
-    "name": "Harry Potter og Dødstalismanene - Del 1",
-    "originalTitle": null,
-    "headline": "Harry Potter og Dødstalismanene - Del 1",
-    "abstract": "Fra arkivet: Slik ble den syvende Harry Potter-filmen anmeldt av Filmpolitiet.",
-    "rating": 4,
-    "ratingMax": 6,
-    "publishedAt": "2026-12-19T23:01:00.000Z",
-    "modifiedAt": "2026-12-19T23:01:00.000Z",
-    "author": {
-      "id": null,
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://bilder.nrk.no/9Cc4HECi3-He5dcUC00pbA?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.1205)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.7529))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829283850~hmac=7605fc2b11be299c8d2b44b13ffab4c765cd98af45ac1dde2216c63698466844",
-    "section": null,
-    "platform": "Prime Video og HBO Max",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": null,
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Drama",
-        "eventyr"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": "12 år",
-      "norgespremiere": "2010-11-19",
-      "norgespremiereRaw": "19. november 2010",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 425
-  },
-  {
-    "id": "harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
-    "url": "https://www.nrk.no/artikkel/harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
-    "type": "Movie",
-    "name": "Harry Potter og ildbegeret",
-    "originalTitle": null,
-    "headline": "Den beste i serien så langt",
-    "abstract": "«Harry Potter og ildbegeret» (2005) har en flott miks av action, spenning, humor og en dæsj romantikk.",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2026-12-18T23:01:00.000Z",
-    "modifiedAt": "2026-12-18T23:01:00.000Z",
-    "author": {
-      "id": null,
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://bilder.nrk.no/AjsBTkHl-8_L5WLedtNOnA?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.0872)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.8452))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829176834~hmac=53eda8a86802f2606fe9c1313419bee999e9f9faddee3ba00c2ce6d810210786",
-    "section": null,
-    "platform": "Prime Video og HBO Max",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": null,
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Eventyr"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": "12 år",
-      "norgespremiere": "2025-11-18",
-      "norgespremiereRaw": "18. november 2025",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 391
-  },
-  {
-    "id": "harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
-    "url": "https://www.nrk.no/artikkel/harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
-    "type": "Movie",
-    "name": "Harry Potter og fangen fra Azkaban",
-    "originalTitle": null,
-    "headline": "Mørkere og dystrere historie",
-    "abstract": "Den tredje Harry Potter-filmen byr på fantastiske effekter, skumle desperanter og en mørkere tone. Les hva Filmpolitiet mente om filmen.",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2026-12-17T23:01:00.000Z",
-    "modifiedAt": "2026-12-18T09:59:45.094Z",
-    "author": {
-      "id": null,
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://bilder.nrk.no/ww3eJ2mRfPPbrSQahKy4jg?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.0027)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.8041))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829124004~hmac=523a8dd2d641eb045d88e7ab9a090013de06184df080e126fd0e2dffd40bc850",
-    "section": null,
-    "platform": "Prime Video og HBO Max",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": null,
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Eventyr"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": "9 år",
-      "norgespremiere": "2004-06-11",
-      "norgespremiereRaw": "11. juni 2004",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 467
-  },
-  {
-    "id": "harry-potter-og-mysteriekammeret-2002-tilbake-og-toff-som-bare-det-1535455",
-    "url": "https://www.nrk.no/artikkel/harry-potter-og-mysteriekammeret-2002-tilbake-og-toff-som-bare-det-1535455",
-    "type": "Movie",
-    "name": "Harry Potter og mysteriekammeret",
-    "originalTitle": null,
-    "headline": "Tilbake og tøff som bare det",
-    "abstract": "Filmpolitiet anmelder den andre filmen om Harry Potter. Regissør Chris Columbus holder spenningen ved like, selv om han tar få sjanser.",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2026-12-17T23:00:00.000Z",
-    "modifiedAt": "2026-12-18T09:59:22.821Z",
-    "author": {
-      "id": null,
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://bilder.nrk.no/2Bs8RIu8W3vQxexZfF23ug?im=Crop%2Crect%3D(0%2C0%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.7164))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829124043~hmac=d416c3cdd7a6d3c967fa4abbf647b066f5c8507dc44390d5010c1dd7e8204d49",
-    "section": null,
-    "platform": "Prime Video og HBO Max",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": null,
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Eventyr"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": "9 år",
-      "norgespremiere": "2022-11-22",
-      "norgespremiereRaw": "22. november 2022",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 401
-  },
-  {
-    "id": "harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
-    "url": "https://www.nrk.no/artikkel/harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
-    "type": "Movie",
-    "name": "Harry Potter og de vises stein",
-    "originalTitle": null,
-    "headline": "Gøy å se Harry i levende live",
-    "abstract": "Det var gøy å se Harry i levende live. Les NRKs arkivanmeldelse fra premieren på «Harry Potter og de vises stein» i november 2001.",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2026-12-16T23:01:00.000Z",
-    "modifiedAt": "2026-12-16T23:01:00.000Z",
-    "author": {
-      "id": null,
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://bilder.nrk.no/Z0Y_btP4NlR1XcTBbAZXAg?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.2675)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.4645))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829033967~hmac=01288082eb07e00a42b2211967d34507fa4c6d513877a898ed89ea169ea962f6",
-    "section": null,
-    "platform": "Prime Video og HBO Max",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": null,
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Eventyr"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": "9 år",
-      "norgespremiere": "2001-11-23",
-      "norgespremiereRaw": "23. november 2001",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 392
-  },
-  {
     "id": "avengers-doomsday-storrelsen-er-et-problem-1536129",
     "url": "https://www.nrk.no/artikkel/avengers-doomsday-storrelsen-er-et-problem-1536129",
     "type": "Movie",
@@ -107624,7 +107363,15 @@
       "utgiver": null,
       "spillselskap": null
     },
-    "wordCount": 417
+    "wordCount": 417,
+    "republished": [
+      {
+        "id": "harry-potter-og-dodstalismanene-del-1-1536074",
+        "url": "https://www.nrk.no/artikkel/harry-potter-og-dodstalismanene-del-1-2010-akkurat-passe-eventyrlig-1536074",
+        "name": "Harry Potter og Dødstalismanene - Del 1",
+        "publishedAt": "2026-12-19T23:01:00.000Z"
+      }
+    ]
   },
   {
     "id": "1.17236646",
@@ -145800,7 +145547,7 @@
   },
   {
     "id": "wb.5242419",
-    "url": "https://web.archive.org/web/20060630094955/http://www.nrk.no/programmer/radio/filmpolitiet/5242419.html",
+    "url": "https://www.nrk.no/artikkel/harry-potter-og-ildbegeret-2005-den-beste-i-serien-sa-langt-1535486",
     "type": "Movie",
     "name": "Harry Potter og Ildbegeret",
     "originalTitle": null,
@@ -145856,7 +145603,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "harry-potter-og-ildbegeret-den-beste-i-serien-sa-langt-1535486",
+        "url": "https://www.nrk.no/artikkel/harry-potter-og-ildbegeret-2005-den-beste-i-serien-sa-langt-1535486",
+        "name": "Harry Potter og ildbegeret",
+        "publishedAt": "2026-12-18T23:01:00.000Z"
+      }
+    ]
   },
   {
     "id": "wb.5223851",
@@ -157310,7 +157065,7 @@
   },
   {
     "id": "wb.3846121",
-    "url": "https://web.archive.org/web/20040621205605/http://www.nrk.no/film/filmanmeldelser/3846121.html",
+    "url": "https://www.nrk.no/artikkel/harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
     "type": "Movie",
     "name": "Fangen fra Azkaban",
     "originalTitle": null,
@@ -157375,7 +157130,15 @@
       "ratingFrom": [
         "star"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
+        "url": "https://www.nrk.no/artikkel/harry-potter-og-fangen-fra-azkaban-2004-morkere-og-dystrere-historie-1535461",
+        "name": "Harry Potter og fangen fra Azkaban",
+        "publishedAt": "2026-12-17T23:01:00.000Z"
+      }
+    ]
   },
   {
     "id": "wb.3834398",
@@ -167663,7 +167426,15 @@
       "ratingFrom": [
         "star"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "harry-potter-og-mysteriekammeret-2002-tilbake-og-toff-som-bare-det-1535455",
+        "url": "https://www.nrk.no/artikkel/harry-potter-og-mysteriekammeret-2002-tilbake-og-toff-som-bare-det-1535455",
+        "name": "Harry Potter og mysteriekammeret",
+        "publishedAt": "2026-12-17T23:00:00.000Z"
+      }
+    ]
   },
   {
     "id": "wb.2304566",
@@ -175202,7 +174973,7 @@
   },
   {
     "id": "wb.1455514",
-    "url": "https://web.archive.org/web/20030210121810/http://www.nrk.no/programmer/radio/filmpolitiet/1455514.html",
+    "url": "https://www.nrk.no/artikkel/harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
     "type": "Movie",
     "name": "Harry Potter og de vises stein",
     "originalTitle": null,
@@ -175257,7 +175028,15 @@
       "ratingFrom": [
         "meter"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
+        "url": "https://www.nrk.no/artikkel/harry-potter-og-de-vises-stein-2001-goy-a-se-harry-i-levende-live-1535417",
+        "name": "Harry Potter og de vises stein",
+        "publishedAt": "2026-12-16T23:01:00.000Z"
+      }
+    ]
   },
   {
     "id": "wb.1456336",

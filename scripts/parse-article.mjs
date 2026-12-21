@@ -133,6 +133,7 @@ export function parseArticle(html, { url, id } = {}) {
 
     bodyText: body.text,
     wordCount: body.wordCount,
+    firstPublished: extractFirstPublished(html),   // { date, urls } on NRK republishes, else null
 
     raw: {
       ld,
@@ -494,6 +495,23 @@ function parseDate(s) {
   // Already-ISO
   m = /(\d{4})-(\d{2})-(\d{2})/.exec(t);
   if (m) return m[0];
+  return null;
+}
+
+// NRK republishes (PLAN.md § 4) open with «Denne anmeldelsen ble først
+// publisert [på radio] 22. november 2001 [– og på nett <a …>4. mai 2007</a>]».
+// Returns the first date, which must follow directly, and the note's nrk.no
+// links. A bare year («opprinnelig publisert i 2020») is too vague: null.
+function extractFirstPublished(html) {
+  if (!/anmeldelsen ble (?:først|opprinnelig) publisert/i.test(html)) return null;
+  for (const [, inner] of html.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi)) {
+    const m = /^Denne anmeldelsen ble (?:først|opprinnelig) publisert\s+(?:på .{1,30}?\s+)?(\d{1,2}\.\s*[a-zæøå]+\s+\d{4}|\d{1,2}\.\d{1,2}\.\d{4})/i
+      .exec(decodeEntities(stripTags(inner)).trim());
+    const date = m && parseDate(m[1]);
+    if (!date) continue;
+    const urls = [...inner.matchAll(/href="(https:\/\/www\.nrk\.no\/[^"]+)"/g)].map(([, u]) => decodeEntities(u));
+    return { date, urls };
+  }
   return null;
 }
 
