@@ -99,18 +99,26 @@ if (dedupeResult.droppedIds.size) {
 // duplicate review-detail pages even though /reviews omits them.
 await writeFile(resolve(INTERNAL, 'dropped-ids.json'), JSON.stringify([...dedupeResult.droppedIds]));
 
-// NRK republishes folded into their original by build-dataset.mjs had pages
-// of their own until then; astro.config.mjs turns this into redirects so
-// those URLs land on the original. A republish with no original in the dex
-// is its own record (entry id = record id) and needs none.
+// NRK republishes and verified reprints folded into their original by
+// build-dataset.mjs had pages of their own until then, and so did same-day
+// duplicates until the dedupe above dropped them; astro.config.mjs turns
+// this into redirects so those URLs land on the copy that stays. A republish
+// with no original in the dex is its own record (entry id = record id) and
+// needs none.
 const redirects = {};
 for (const r of dedupeResult.kept) {
   for (const e of r.republished ?? []) {
     if (e.id !== r.id) redirects[`/reviews/${slugify(e)}`] = `/reviews/${slugify(r)}/`;
   }
 }
+const folded = Object.keys(redirects).length;
+const byIdRaw = new Map(reviewsRaw.map((r) => [r.id, r]));
+for (const { kept, dropped } of dedupeResult.audit) {
+  const keep = byIdRaw.get(kept.id);
+  for (const d of dropped) redirects[`/reviews/${slugify(byIdRaw.get(d.id))}`] = `/reviews/${slugify(keep)}/`;
+}
 await writeFile(resolve(INTERNAL, 'redirects.json'), JSON.stringify(redirects, null, 2));
-console.log(`[sync] redirects.json — ${Object.keys(redirects).length} folded NRK republishes`);
+console.log(`[sync] redirects.json — ${folded} folded republishes/reprints, ${Object.keys(redirects).length - folded} same-day duplicates`);
 
 // Read enrichment from per-review files for the TMDB lookup the dedupe needs.
 // This is the same source aggregated below; we read it once early.
@@ -152,10 +160,12 @@ async function dedupeSameDay(reviews) {
   for (const [key, group] of groups) {
     if (group.length < 2) continue;
     // Pick canonical: the one carrying NRK republish notes (its page shows
-    // them and their old URLs redirect to it), then non-placeholder
-    // headline, then lowest id (stable).
+    // them and their old URLs redirect to it), then a rated one (one copy
+    // of «Nord» lost its terningkast), then non-placeholder headline, then
+    // lowest id (stable).
     const ranked = [...group].sort((a, b) => {
       if (!a.republished !== !b.republished) return a.republished ? -1 : 1;
+      if ((a.rating == null) !== (b.rating == null)) return a.rating == null ? 1 : -1;
       const aPh = isPlaceholderHeadline(a) ? 1 : 0;
       const bPh = isPlaceholderHeadline(b) ? 1 : 0;
       if (aPh !== bPh) return aPh - bPh;            // non-placeholder first

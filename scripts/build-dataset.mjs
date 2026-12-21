@@ -31,6 +31,7 @@ const REVIEWS_OUT = resolve(OUT_DIR, 'reviews.json');
 // the wrong one (2010–2014 films tagged MusicEvent). See the note in the
 // file itself — entries are added only after reading the review.
 const TYPE_OVERRIDES = resolve(ROOT, 'data/type-overrides.json');
+const REPRINT_OVERRIDES = resolve(ROOT, 'data/reprint-overrides.json');
 // Birger's 2000–2006 reviews, recovered from the Wayback Machine by
 // scripts/legacy/. They predate the author API and most are gone from
 // nrk.no entirely, so this committed file is their only source.
@@ -132,6 +133,7 @@ async function main() {
     else delete r.republished;
   }
   const folded = republishes.filter((rp) => foldRepublish(rp, byId)).length;
+  const reprints = await foldReprints(byId);
 
   // Apply the verified type overrides last, so they land on records from
   // either source (freshly parsed or carried over from the digest).
@@ -162,7 +164,7 @@ async function main() {
   console.log(
     `[build] baseline ${baselineCount} + merged ${merged} + legacy ${legacy} ` +
     `(${folded} NRK republishes folded into their originals, ` +
-    `${republishes.length - folded} with no original kept) ` +
+    `${republishes.length - folded} with no original kept, ${reprints} verified reprints folded) ` +
     `(dropped ${droppedNotBirger} non-Birger, ${droppedInvalid} invalid, ` +
     `${overridden} types from verified overrides) ` +
     `→ ${records.length} reviews.`,
@@ -216,6 +218,36 @@ function foldRepublish(rp, byId) {
   }
   addRepublished(original, [entry]);
   return true;
+}
+
+// Reprints with no «først publisert» note, hand-verified in
+// data/reprint-overrides.json, fold the same way. On a cold start the copy
+// is already gone from the digest and its entry was carried; on a warm one
+// it came back from its raw JSON and is folded again (addRepublished dedupes).
+async function foldReprints(byId) {
+  let reprints;
+  try { ({ reprints } = JSON.parse(await readFile(REPRINT_OVERRIDES, 'utf8'))); }
+  catch { return 0; }
+  let n = 0;
+  for (const [id, { original: originalId }] of Object.entries(reprints ?? {})) {
+    const copy = byId.get(id);
+    if (!copy) continue;
+    const original = byId.get(originalId);
+    if (!original) {
+      console.warn(`[build] warning: reprint ${id} (${copy.name}) — original ${originalId} not in the dex, kept as is`);
+      continue;
+    }
+    if (original.rating != null && copy.rating != null && original.rating !== copy.rating) {
+      throw new Error(
+        `[build] reprint ${id} (${copy.name}, terningkast ${copy.rating}) and its original ` +
+        `${originalId} (terningkast ${original.rating}) disagree. Check both by hand.`,
+      );
+    }
+    byId.delete(id);
+    addRepublished(original, [{ id: copy.id, url: copy.url, name: copy.name, publishedAt: copy.publishedAt }]);
+    n++;
+  }
+  return n;
 }
 
 // The same film, and either the record the note links to (still on nrk.no)

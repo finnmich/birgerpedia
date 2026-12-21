@@ -334,7 +334,9 @@ const crumbsLd = breadcrumbs([
             {r.modifiedAt && r.modifiedAt !== r.publishedAt && (
               <span> · oppdatert {formatNorwegianDate(r.modifiedAt)}</span>
             )}
-            {r.republished?.map((e) => (
+            {/* A blog copy dated before the review itself has a wrong date
+                 (PLAN.md § 4, reprints); its old URL still redirects here. */}
+            {r.republished?.filter((e) => !r.publishedAt || Date.parse(e.publishedAt) >= Date.parse(r.publishedAt)).map((e) => (
               <span> · republisert av NRK <a href={e.url} target="_blank" rel="noopener">{formatNorwegianDate(e.publishedAt)}</a></span>
             ))}
           </div>

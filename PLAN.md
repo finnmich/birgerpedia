@@ -197,6 +197,24 @@ when it first ran. The review page notes «republisert av NRK <date>», and
 `sync-data.mjs` writes `src/_data/redirects.json` so the republish's old
 URL redirects to the original.
 
+**Reprints without a note.** Some copies say nothing: the 2008 `/kultur/`
+articles (`1.5`/`1.6xxxxxx`) reappear as migrated Filmpolitiet blog posts
+(`1.1723xxxx`) days later, 2009 blog posts were double-posted, and the 2010
+*Moulin Rouge!* Blu-ray piece reprints the 2001 review under a new intro.
+Found December 2026 by comparing the body text of every same-title pair
+(6-word shingles, share of the shorter one): 46 pairs at 93–100 %, then a gap
+down to *The Captive* (77 %, the Cannes review reworked for release, same
+terningkast, folded) and *Kikis budservice* (31 %, a real 2018 re-review, kept).
+They are hand-listed in `data/reprint-overrides.json` and fold exactly like a
+republish (redirect, `republished` entry); differing ratings fail the build.
+The `/kultur/` article wins where there is one, because the blog copies' dates
+are unreliable (*W.* dated 2007 for a 2008 release, *Planet Terror* with day
+and month swapped). The page hides a fold note dated before the review itself.
+Same-day pairs with one TMDB match were already dropped by `sync-data.mjs`,
+which now also redirects their URLs and keeps the rated copy (*Nord* had kept
+the unrated one). 35 same-title pairs have no raw text (Wayback-only) and are
+unchecked.
+
 The note's «på nett» links point at `/kultur/<slug>-1.236xxxx` pages dated
 4 May 2007. They are not a migrated section, only the four Harry Potter
 reviews an editor copied that day — not worth resolving, since all four

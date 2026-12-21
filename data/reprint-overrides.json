@@ -1,0 +1,288 @@
+{
+  "note": "NRK articles that reprint another of Birger's reviews with no «først publisert» note, so the republish fold (PLAN.md § 4) can't see them. Each copy folds into its original exactly like a republish: no record of its own, an entry in the original's `republished` list, and its old URL redirects. The original is the NRK /kultur/ article where there is one (the blog copies' dates are unreliable), else the earliest, rated where one copy isn't. `overlap` is the share of the shorter review's 6-word shingles found in the other (body paragraphs only). Same-day pairs with one TMDB match are already handled by sync-data.mjs's dedupe. Only add a pair after reading both articles. Applied by build-dataset.mjs.",
+  "verifiedAt": "2026-12-21",
+  "reprints": {
+    "1.17236703": {
+      "original": "1.17238465",
+      "name": "Moulin Rouge!",
+      "overlap": 1.0,
+      "basis": "2010 Blu-ray piece: a new intro, then the full 2001 review reprinted («Jeg mener fremdeles hvert eneste ord»)."
+    },
+    "1.17237988": {
+      "original": "1.17237990",
+      "name": "Jernanger",
+      "overlap": 1.0,
+      "basis": "2009 blog double post a day apart; the copy lost its terningkast."
+    },
+    "1.17237941": {
+      "original": "1.17237943",
+      "name": "Man on wire",
+      "overlap": 1.0,
+      "basis": "2009 blog double post, 4 days apart."
+    },
+    "1.17237660": {
+      "original": "1.17237674",
+      "name": "L.A. Gigolo",
+      "overlap": 1.0,
+      "basis": "2009 blog double post, 7 days apart."
+    },
+    "1.17237714": {
+      "original": "1.17237722",
+      "name": "Last chance Harvey",
+      "overlap": 1.0,
+      "basis": "2009 blog double post, 6 days apart."
+    },
+    "1.17237696": {
+      "original": "1.17237703",
+      "name": "My Bloody Valentine 3D",
+      "overlap": 1.0,
+      "basis": "2009 blog double post, 4 days apart."
+    },
+    "1.17237892": {
+      "original": "1.17237897",
+      "name": "Lett på tråden",
+      "overlap": 0.99,
+      "basis": "2009 blog double post a day apart."
+    },
+    "1.17237957": {
+      "original": "1.17237955",
+      "name": "New York i et nøtteskall",
+      "overlap": 0.96,
+      "basis": "2009 blog double post the same day; no TMDB match, so the same-day dedupe misses it."
+    },
+    "1.17232008": {
+      "original": "1.17232499",
+      "name": "The Captive",
+      "overlap": 0.77,
+      "basis": "The May 2014 Cannes review reworked for the November cinema release: new headline and intro, mostly the same text, same terningkast 4."
+    },
+    "1.17253307": {
+      "original": "1.17237512",
+      "name": "Fryktelig lykkelig",
+      "overlap": 1.0,
+      "basis": "Blog double post; the earliest is kept."
+    },
+    "1.17237870": {
+      "original": "1.6360781",
+      "name": "Yes Man",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17237871": {
+      "original": "1.6357379",
+      "name": "The Boy in the Striped Pyjamas",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17237918": {
+      "original": "1.17253203",
+      "name": "The Reader",
+      "overlap": 1.0,
+      "basis": "Blog double post; the earliest is kept."
+    },
+    "1.17237967": {
+      "original": "1.17237974",
+      "name": "Olsenbanden Jr - Det sorte gullet",
+      "overlap": 0.98,
+      "basis": "Blog double post; the earliest is kept."
+    },
+    "1.17238000": {
+      "original": "1.6357387",
+      "name": "En julefortelling",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238003": {
+      "original": "1.6357339",
+      "name": "Klassen",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238223": {
+      "original": "1.6338173",
+      "name": "Zack and Miri make a porno",
+      "overlap": 0.93,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238017": {
+      "original": "1.6327493",
+      "name": "Spurvenes sang",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238296": {
+      "original": "1.6327463",
+      "name": "W.",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238026": {
+      "original": "1.6317328",
+      "name": "Madagaskar 2",
+      "overlap": 0.99,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238036": {
+      "original": "1.6306334",
+      "name": "Netter i Rodanthe",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238037": {
+      "original": "1.6306352",
+      "name": "The Wackness",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238047": {
+      "original": "1.6287544",
+      "name": "The Strangers",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238049": {
+      "original": "1.6287721",
+      "name": "Gjensyn med Brideshead",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238070": {
+      "original": "1.6268594",
+      "name": "Burn after reading",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238086": {
+      "original": "1.6244547",
+      "name": "Prøvetid",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238087": {
+      "original": "1.6244569",
+      "name": "Vicky Cristina Barcelona",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238088": {
+      "original": "1.6244560",
+      "name": "Flammen & Citronen",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238252": {
+      "original": "1.6244576",
+      "name": "Righteous Kill",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238102": {
+      "original": "1.6226950",
+      "name": "Nims hemmelige øy",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238103": {
+      "original": "1.6225071",
+      "name": "Ikke krøll med Zohan!",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238104": {
+      "original": "1.6225051",
+      "name": "Wild Child",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238108": {
+      "original": "1.6176151",
+      "name": "Star Wars: The Clone Wars",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238111": {
+      "original": "1.6216032",
+      "name": "De gales hus",
+      "overlap": 0.99,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238112": {
+      "original": "1.6212763",
+      "name": "Wanted",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238116": {
+      "original": "1.6206273",
+      "name": "Mongol",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238119": {
+      "original": "1.6206311",
+      "name": "Get Smart",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238127": {
+      "original": "1.6195245",
+      "name": "WALL-E.",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238129": {
+      "original": "1.6196698",
+      "name": "Towelhead",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238139": {
+      "original": "1.6182018",
+      "name": "Den siste revejakta",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238144": {
+      "original": "1.6167176",
+      "name": "Hancock",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238177": {
+      "original": "1.6133217",
+      "name": "The Bank Job",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238178": {
+      "original": "1.6133155",
+      "name": "The Mist",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238179": {
+      "original": "1.6134202",
+      "name": "The Mark of Cain",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238181": {
+      "original": "1.6115174",
+      "name": "Dumpet av Sarah Marshall",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238220": {
+      "original": "1.5818160",
+      "name": "En ekte mann",
+      "overlap": 1.0,
+      "basis": "Filmpolitiet blog copy of the NRK /kultur/ article; the /kultur/ date is kept (blog dates are unreliable)."
+    },
+    "1.17238406": {
+      "original": "1.17238349",
+      "name": "Planet Terror",
+      "overlap": 1.0,
+      "basis": "Blog double post; the copy's date has day and month swapped (2007-02-08 for 2007-08-02, before the film's release)."
+    }
+  }
+}
