@@ -738,7 +738,10 @@ function revealResults() {
               <span class="title-text" v-html="highlight(r.name)"></span>
               <span v-if="r.originalTitle && r.originalTitle !== r.name" class="orig italic">«<span v-html="highlight(r.originalTitle)"></span>»</span>
             </span>
-            <span class="kicker italic" v-if="r.headline">«<span v-html="highlight(r.headline)"></span>»</span>
+            <!-- Always rendered, so a row without a headline (most pre-2007
+                 reviews) keeps its grid columns instead of sliding the meta
+                 and die one cell left. -->
+            <span class="kicker italic"><template v-if="r.headline">«<span v-html="highlight(r.headline)"></span>»</template></span>
             <span class="meta t-mono">
               <span>{{ r.year }}</span>
               <span v-if="r.factbox?.regi || r.factbox?.serieskaper" class="sep">·</span>
@@ -1165,6 +1168,7 @@ section { display: flex; flex-direction: column; gap: 0.7rem; }
   white-space: normal;
   display: block;
 }
+.list--grid .kicker:empty { display: none; }
 .list--grid .kicker {
   font-size: 0.85rem;
   white-space: normal;
