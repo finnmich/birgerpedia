@@ -197,10 +197,27 @@ when it first ran. The review page notes «republisert av NRK <date>», and
 `sync-data.mjs` writes `src/_data/redirects.json` so the republish's old
 URL redirects to the original.
 
-The note's «på nett» links point at a second block of migrated reviews,
-`/kultur/<slug>-1.236xxxx` dated 4 May 2007, still live and outside the
-id range `resolve-live.mjs` searches — a source of live links for more
-Wayback-only reviews, not yet used.
+The note's «på nett» links point at `/kultur/<slug>-1.236xxxx` pages dated
+4 May 2007. They are not a migrated section, only the four Harry Potter
+reviews an editor copied that day — not worth resolving, since all four
+originals already link to NRK (Mysteriekammeret to its 1.531244 page, the
+other three to the 2026 rerun, which also shows the terningkast). Checked
+December 2026 so nobody needs to again:
+
+- The author API lists the pages NRK credits to Birger. Of its pre-2008
+  pages, 13 are not in the dex: the four copies, one news story, Dead
+  Rising (a review the page credits to Marte Hedenstad), and seven 2007
+  game reviews without Review markup (Call of Duty 3, Crackdown, Gears of
+  War, GRAW 2, Medal of Honor: Airborne, Project Gotham Racing 4,
+  ProStreet). None matches another archived review.
+- Ids from that day are NRK-wide and sparse: of 100 around the copies, two
+  were assigned, one of them Mysteriekammeret.
+- NRK's sitemap (500 shards, ~1.66M URLs) is no index of old /kultur/
+  pages: it has none of the four copies and 1 of the 107 resolved
+  1.5xxxxx pages.
+
+Open: the seven 2007 game reviews could join the dex if their pages show a
+terningkast the parser can read.
 
 ---
 
