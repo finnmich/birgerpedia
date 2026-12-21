@@ -1,7 +1,7 @@
 {
-  "builtAt": "2026-12-21T13:09:23.455Z",
+  "builtAt": "2026-12-21T13:41:59.680Z",
   "total": 3222,
-  "droppedNonBirgerOrInvalid": 0,
+  "droppedNonBirgerOrInvalid": 2,
   "byType": {
     "Movie": 3164,
     "TVSeries": 32,
