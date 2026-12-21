@@ -1,0 +1,6 @@
+{
+  "note": "Review URLs from before a name fix (the slug is <name>-<id tail>, so renaming moves the page). Each old path maps to the review id; sync-data.mjs redirects it to that review's current slug. Add an entry whenever a name override changes a published review's name.",
+  "slugs": {
+    "/reviews/heftig-og-begeistret-1762971": "wb.1762971"
+  }
+}

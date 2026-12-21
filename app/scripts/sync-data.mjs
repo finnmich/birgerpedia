@@ -117,8 +117,19 @@ for (const { kept, dropped } of dedupeResult.audit) {
   const keep = byIdRaw.get(kept.id);
   for (const d of dropped) redirects[`/reviews/${slugify(byIdRaw.get(d.id))}`] = `/reviews/${slugify(keep)}/`;
 }
+// Old slugs of reviews whose name was fixed later (data/renamed-slugs.json).
+let renamed = 0;
+try {
+  const { slugs } = JSON.parse(await readFile(resolve(ROOT, '..', 'data', 'renamed-slugs.json'), 'utf8'));
+  for (const [from, id] of Object.entries(slugs ?? {})) {
+    const r = byIdRaw.get(id);
+    if (!r) { console.warn(`[sync] renamed-slugs: ${id} not in the dex, ${from} skipped`); continue; }
+    const to = `/reviews/${slugify(r)}/`;
+    if (`${from}/` !== to) { redirects[from] = to; renamed++; }
+  }
+} catch { /* no renamed-slugs file */ }
 await writeFile(resolve(INTERNAL, 'redirects.json'), JSON.stringify(redirects, null, 2));
-console.log(`[sync] redirects.json — ${folded} folded republishes/reprints, ${Object.keys(redirects).length - folded} same-day duplicates`);
+console.log(`[sync] redirects.json — ${folded} folded republishes/reprints, ${Object.keys(redirects).length - folded - renamed} same-day duplicates, ${renamed} renamed`);
 
 // Read enrichment from per-review files for the TMDB lookup the dedupe needs.
 // This is the same source aggregated below; we read it once early.
