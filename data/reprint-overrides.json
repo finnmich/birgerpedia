@@ -1,5 +1,5 @@
 {
-  "note": "NRK articles that reprint another of Birger's reviews with no «først publisert» note, so the republish fold (PLAN.md § 4) can't see them. Each copy folds into its original exactly like a republish: no record of its own, an entry in the original's `republished` list, and its old URL redirects. The original is the NRK /kultur/ article where there is one (the blog copies' dates are unreliable), else the earliest, rated where one copy isn't. `overlap` is the share of the shorter review's 6-word shingles found in the other (body paragraphs only). Same-day pairs with one TMDB match are already handled by sync-data.mjs's dedupe. Only add a pair after reading both articles. Applied by build-dataset.mjs.",
+  "note": "NRK articles that reprint another of Birger's reviews with no «først publisert» note, so the republish fold (PLAN.md § 4) can't see them. Each copy folds into its original exactly like a republish: no record of its own, an entry in the original's `republished` list, and its old URL redirects. The original is the archived Wayback review or the NRK /kultur/ article where there is one (the migrated blog copies' dates are unreliable), else the earliest, rated where one copy isn't. `overlap` is the share of the shorter review's 6-word shingles found in the other (body paragraphs only). Same-day pairs with one TMDB match are already handled by sync-data.mjs's dedupe. Only add a pair after reading both articles. Applied by build-dataset.mjs.",
   "verifiedAt": "2026-12-21",
   "reprints": {
     "1.17236703": {
@@ -283,6 +283,84 @@
       "name": "Planet Terror",
       "overlap": 1.0,
       "basis": "Blog double post; the copy's date has day and month swapped (2007-02-08 for 2007-08-02, before the film's release)."
+    },
+    "1.17238001": {
+      "original": "wb.4563189",
+      "name": "Livet under vann med Steve Zissou",
+      "overlap": 1.0,
+      "basis": "Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17238423": {
+      "original": "wb.5560877",
+      "name": "Sin City",
+      "overlap": 0.99,
+      "basis": "The 2006 DVD review (not the 2005 cinema review, wb.4883001). Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17238426": {
+      "original": "wb.4519143",
+      "name": "Der Untergang",
+      "overlap": 0.99,
+      "basis": "The February 2005 cinema review (not wb.4978941). Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17237998": {
+      "original": "wb.5081493",
+      "name": "Oldboy",
+      "overlap": 0.98,
+      "basis": "Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17237586": {
+      "original": "wb.5783466",
+      "name": "Little Miss Sunshine",
+      "overlap": 0.97,
+      "basis": "Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17237014": {
+      "original": "wb.4174437",
+      "name": "Monstertorsdag",
+      "overlap": 0.94,
+      "basis": "Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17238002": {
+      "original": "wb.5319570",
+      "name": "King Kong",
+      "overlap": 0.94,
+      "basis": "Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17238004": {
+      "original": "wb.4645104",
+      "name": "Heat",
+      "overlap": 0.85,
+      "basis": "The archived DVD review minus its NOKAS intro and DVD paragraph, nothing added. Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17238456": {
+      "original": "wb.2302198",
+      "name": "Rabbit-proof fence",
+      "overlap": 0.81,
+      "basis": "Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17237021": {
+      "original": "wb.5720388",
+      "name": "Extreme Prejudice",
+      "overlap": 0.76,
+      "basis": "The archived review minus a paragraph on Walter Hill's career, nothing added. Migrated Filmpolitiet blog copy of the archived review; the archived page's date is kept (the copy's is a repost date), and the copy gives it a live link."
+    },
+    "1.17236698": {
+      "original": "wb.2347376",
+      "name": "Skjønnheten og udyret",
+      "overlap": 0.6,
+      "basis": "2010 Blu-ray piece (same day and form as Moulin Rouge!): a new intro, then the 2002 review reprinted. Not the 2017 live-action film."
+    },
+    "1.17238457": {
+      "original": "wb.3216613",
+      "name": "Alien",
+      "overlap": 0.89,
+      "basis": "Says it was written for the film's 25th-anniversary cinema run (2003), so the copy's 2002 date is wrong."
+    },
+    "wb.4137030": {
+      "original": "wb.3097990",
+      "name": "Confidence",
+      "overlap": 0.81,
+      "basis": "The 2004 radio-section piece is a shortened version of the 2003 cinema review."
     }
   }
 }

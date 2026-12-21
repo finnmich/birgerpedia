@@ -107800,59 +107800,6 @@
     "wordCount": 427
   },
   {
-    "id": "1.17236698",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_skjonnheten-og-udyret_-1.17236698",
-    "type": "Movie",
-    "name": "Skjønnheten og udyret",
-    "originalTitle": null,
-    "headline": "Skjønnheten og udyret",
-    "abstract": "ANMELDELSE: «Skjønnheten og udyret»",
-    "rating": 6,
-    "ratingMax": 6,
-    "publishedAt": "2010-10-27T18:00:51+02:00",
-    "modifiedAt": "2025-01-31T15:12:30+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/cTQ6m40nGOxyAzjlRUt-6QjV3sI18v-EK4Cxh8pbBWWg.jpg",
-    "section": "filmpolitiet",
-    "platform": "Walt Disney Studios Home Entertainment",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Gary Trousdale og Kirk Wise",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Barn",
-        "Eventyr"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2010-10-20",
-      "norgespremiereRaw": "20.10.2010",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 371
-  },
-  {
     "id": "1.17236706",
     "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_trolljegeren_-1.17236706",
     "type": "Movie",
@@ -109486,112 +109433,6 @@
       "spillselskap": null
     },
     "wordCount": 392
-  },
-  {
-    "id": "1.17237014",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_monstertorsdag_-1.17237014",
-    "type": "Movie",
-    "name": "Monstertorsdag",
-    "originalTitle": null,
-    "headline": "Monstertorsdag",
-    "abstract": "ANMELDELSE: «Monstertorsdag»",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2010-08-07T14:00:55+02:00",
-    "modifiedAt": "2025-01-31T14:10:43+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/mTR4H6gkPxT5x7X1M4eiSA0USGjGQcnGjdEB64KPE7Ug.jpg",
-    "section": "filmpolitiet",
-    "platform": "Sandrew Metronome",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Arild Østin Ommundsen",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Drama",
-        "Romantikk"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2004-10-15",
-      "norgespremiereRaw": "15.10.2004",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 420
-  },
-  {
-    "id": "1.17237021",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_extreme-prejudice_-1.17237021",
-    "type": "Movie",
-    "name": "Extreme Prejudice",
-    "originalTitle": null,
-    "headline": "Extreme Prejudice",
-    "abstract": "ANMELDELSE: «Extreme Prejudice»",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2010-08-05T14:18:55+02:00",
-    "modifiedAt": "2025-01-31T14:09:02+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/Hk_mLcKt0ZGE8qZvvRGC7A43z1MZoDnw9uPK1epe_2xg.jpg",
-    "section": "filmpolitiet",
-    "platform": "StudioCanal",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Walter Hill",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Action",
-        "Thriller"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2003-09-08",
-      "norgespremiereRaw": "08.09.2003",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 475
   },
   {
     "id": "1.17237022",
@@ -116238,60 +116079,6 @@
     "wordCount": 377
   },
   {
-    "id": "1.17237586",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_little-miss-sunshine_-1.17237586",
-    "type": "Movie",
-    "name": "Little Miss Sunshine",
-    "originalTitle": null,
-    "headline": "Little Miss Sunshine",
-    "abstract": "ANMELDELSE: «Little Miss Sunshine»",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2009-09-29T10:12:23+02:00",
-    "modifiedAt": "2025-01-31T10:56:45+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/DFvBvzqne4Hc_C0dM-QYzA4RvRqhd0ctXnF0a0Eg5NJA.jpg",
-    "section": "filmpolitiet",
-    "platform": "20th Century Fox",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Jonathan Dayton, Valerie Faris",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Drama",
-        "Familie",
-        "Komedie"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2009-09-28",
-      "norgespremiereRaw": "28. september 2009",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 374
-  },
-  {
     "id": "1.17237589",
     "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_vegas_-1.17237589",
     "type": "Movie",
@@ -121813,222 +121600,6 @@
       "spillselskap": null
     },
     "wordCount": 328
-  },
-  {
-    "id": "1.17237998",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_oldboy_-1.17237998",
-    "type": "Movie",
-    "name": "Oldboy",
-    "originalTitle": "올드보이",
-    "headline": "Oldboy",
-    "abstract": "ANMELDELSE: «Oldboy»",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2009-01-05T16:30:20+01:00",
-    "modifiedAt": "2025-01-31T11:23:01+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/FO3cwwv_yYdbGFotd8rdPgDMBjAM6a1U4S0J1JhKDBJQ.jpg",
-    "section": "filmpolitiet",
-    "platform": "Arthaus",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": "올드보이",
-      "regi": "Park Chan-wook",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Action",
-        "Krim",
-        "Skrekk",
-        "Spesialinteresser",
-        "Splatter",
-        "Thriller"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2005-09-23",
-      "norgespremiereRaw": "23.09.2005",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 321
-  },
-  {
-    "id": "1.17238001",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_livet-under-vann-med-steve-zissou_-1.17238001",
-    "type": "Movie",
-    "name": "Livet under vann med Steve Zissou",
-    "originalTitle": "The Life Aquatic with Steve Zissou",
-    "headline": "Livet under vann med Steve Zissou",
-    "abstract": "ANMELDELSE: «Livet under vann med Steve Zissou»",
-    "rating": 3,
-    "ratingMax": 6,
-    "publishedAt": "2009-01-05T11:42:58+01:00",
-    "modifiedAt": "2025-01-31T11:23:22+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/dGmErnbNGjWwHh1EjqG4hwucZdolu9LYituB8w5Xrf5g.jpg",
-    "section": "filmpolitiet",
-    "platform": null,
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": "The Life Aquatic with Steve Zissou",
-      "regi": "Wes Anderson",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Komedie"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2005-03-04",
-      "norgespremiereRaw": "04.03.2005",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 312
-  },
-  {
-    "id": "1.17238002",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_king-kong_-1.17238002",
-    "type": "Movie",
-    "name": "King Kong",
-    "originalTitle": null,
-    "headline": "King Kong",
-    "abstract": "ANMELDELSE: «King Kong»",
-    "rating": 6,
-    "ratingMax": 6,
-    "publishedAt": "2009-01-05T10:44:55+01:00",
-    "modifiedAt": "2025-01-31T11:23:29+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/mV0RWxgOOeHwFK9GmVqfvgplfqo2y45OtKdHIbh2MyIg.jpg",
-    "section": "filmpolitiet",
-    "platform": "UIP / Universal Pictures",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Peter Jackson",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Drama",
-        "Eventyr",
-        "Sci-fi"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2005-12-14",
-      "norgespremiereRaw": "14.12.2005",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 397
-  },
-  {
-    "id": "1.17238004",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_heat_-1.17238004",
-    "type": "Movie",
-    "name": "Heat",
-    "originalTitle": null,
-    "headline": "Heat",
-    "abstract": "ANMELDELSE: «Heat»",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2009-01-05T09:00:34+01:00",
-    "modifiedAt": "2025-01-31T11:23:48+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/PIzA30-fkpv5naX8ruKDFQ0UZGgjcgx7T7aILyo2NvgA.jpg",
-    "section": "filmpolitiet",
-    "platform": "Warner Bros. Pictures",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Michael Mann",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Action",
-        "Thriller"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "1996-04-29",
-      "norgespremiereRaw": "29.04.1996",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 351
   },
   {
     "id": "1.17238005",
@@ -137568,7 +137139,7 @@
   },
   {
     "id": "wb.5783466",
-    "url": "https://web.archive.org/web/20061007073951/http://www.nrk.no/programmer/radio/filmpolitiet/5783466.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_little-miss-sunshine_-1.17237586",
     "type": "Movie",
     "name": "Little miss sunshine",
     "originalTitle": null,
@@ -137626,7 +137197,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17237586",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_little-miss-sunshine_-1.17237586",
+        "name": "Little Miss Sunshine",
+        "publishedAt": "2009-09-29T10:12:23+02:00"
+      }
+    ]
   },
   {
     "id": "wb.5783417",
@@ -138772,7 +138351,7 @@
   },
   {
     "id": "wb.5720388",
-    "url": "https://web.archive.org/web/20070102041902/http://www.nrk.no/programmer/radio/filmpolitiet/5720388.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_extreme-prejudice_-1.17237021",
     "type": "Movie",
     "name": "Extreme Prejudice",
     "originalTitle": null,
@@ -138828,7 +138407,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17237021",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_extreme-prejudice_-1.17237021",
+        "name": "Extreme Prejudice",
+        "publishedAt": "2010-08-05T14:18:55+02:00"
+      }
+    ]
   },
   {
     "id": "1.17238420",
@@ -140806,7 +140393,7 @@
   },
   {
     "id": "wb.5560877",
-    "url": "https://web.archive.org/web/20060619150137/http://www.nrk.no/programmer/radio/filmpolitiet/5560877.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_sin-city_-1.17238423",
     "type": "Movie",
     "name": "Sin City",
     "originalTitle": null,
@@ -140862,7 +140449,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17238423",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_sin-city_-1.17238423",
+        "name": "Sin City",
+        "publishedAt": "2006-01-05T11:00:56+01:00"
+      }
+    ]
   },
   {
     "id": "wb.5452163",
@@ -141878,60 +141473,6 @@
     }
   },
   {
-    "id": "1.17238423",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_sin-city_-1.17238423",
-    "type": "Movie",
-    "name": "Sin City",
-    "originalTitle": null,
-    "headline": "Sin City – 2-disc special edition",
-    "abstract": "ANMELDELSE: «Sin City»",
-    "rating": 6,
-    "ratingMax": 6,
-    "publishedAt": "2006-01-05T11:00:56+01:00",
-    "modifiedAt": "2025-01-31T10:14:36+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/_mOAkdsl7Q2RYMx1mMcIBQbzmOcmu9fAxN54Hv8ZmMQQ.jpg",
-    "section": "filmpolitiet",
-    "platform": "SF Norge",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Robert Rodriguez",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Action",
-        "Drama",
-        "Krim"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2005-07-08",
-      "norgespremiereRaw": "8. juli 2005",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 433
-  },
-  {
     "id": "wb.5342945",
     "url": "https://web.archive.org/web/20060629093425/http://www.nrk.no/programmer/radio/filmpolitiet/5342945.html",
     "type": "Movie",
@@ -142473,7 +142014,7 @@
   },
   {
     "id": "wb.5319570",
-    "url": "https://web.archive.org/web/20060625221852/http://www.nrk.no/programmer/radio/filmpolitiet/5319570.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_king-kong_-1.17238002",
     "type": "Movie",
     "name": "King Kong",
     "originalTitle": null,
@@ -142529,7 +142070,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17238002",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_king-kong_-1.17238002",
+        "name": "King Kong",
+        "publishedAt": "2009-01-05T10:44:55+01:00"
+      }
+    ]
   },
   {
     "id": "wb.5303560",
@@ -145104,7 +144653,7 @@
   },
   {
     "id": "wb.5081493",
-    "url": "https://web.archive.org/web/20060115102900/http://www.nrk.no/programmer/radio/filmpolitiet/5081493.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_oldboy_-1.17237998",
     "type": "Movie",
     "name": "Oldboy",
     "originalTitle": null,
@@ -145160,7 +144709,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17237998",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_oldboy_-1.17237998",
+        "name": "Oldboy",
+        "publishedAt": "2009-01-05T16:30:20+01:00"
+      }
+    ]
   },
   {
     "id": "wb.5081368",
@@ -147561,60 +147118,6 @@
     }
   },
   {
-    "id": "1.17238426",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_der-untergang_-1.17238426",
-    "type": "Movie",
-    "name": "Der Untergang",
-    "originalTitle": null,
-    "headline": "Der Untergang",
-    "abstract": "ANMELDELSE: «Der Untergang»",
-    "rating": 6,
-    "ratingMax": 6,
-    "publishedAt": "2005-05-18T06:00:35+02:00",
-    "modifiedAt": "2025-01-31T10:15:04+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/uowNMSJ17zInz0_wwjVyOgaym_dYIfgPomL883Gv6lEg.jpg",
-    "section": "filmpolitiet",
-    "platform": "Sandrew Metronome",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Oliver Hirschbiegel",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Drama",
-        "Historisk",
-        "Krim"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2005-02-18",
-      "norgespremiereRaw": "18.02.2005",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 529
-  },
-  {
     "id": "wb.4743473",
     "url": "https://web.archive.org/web/20050526113534/http://www.nrk.no/programmer/radio/filmpolitiet/4743473.html",
     "type": "Movie",
@@ -148756,7 +148259,7 @@
   },
   {
     "id": "wb.4645104",
-    "url": "https://web.archive.org/web/20050911114943/http://www.nrk.no/programmer/radio/filmpolitiet/4645104.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_heat_-1.17238004",
     "type": "Movie",
     "name": "Heat",
     "originalTitle": null,
@@ -148812,7 +148315,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17238004",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_heat_-1.17238004",
+        "name": "Heat",
+        "publishedAt": "2009-01-05T09:00:34+01:00"
+      }
+    ]
   },
   {
     "id": "wb.4645133",
@@ -149593,7 +149104,7 @@
   },
   {
     "id": "wb.4563189",
-    "url": "https://web.archive.org/web/20050901023923/http://www.nrk.no/programmer/radio/filmpolitiet/4563189.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_livet-under-vann-med-steve-zissou_-1.17238001",
     "type": "Movie",
     "name": "Livet under vann med Steve Zissou",
     "originalTitle": null,
@@ -149648,7 +149159,15 @@
       "ratingFrom": [
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17238001",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_livet-under-vann-med-steve-zissou_-1.17238001",
+        "name": "Livet under vann med Steve Zissou",
+        "publishedAt": "2009-01-05T11:42:58+01:00"
+      }
+    ]
   },
   {
     "id": "1.17238427",
@@ -150062,7 +149581,7 @@
   },
   {
     "id": "wb.4519143",
-    "url": "https://web.archive.org/web/20050217190424/http://www.nrk.no/programmer/radio/filmpolitiet/4519143.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_der-untergang_-1.17238426",
     "type": "Movie",
     "name": "Der Untergang",
     "originalTitle": null,
@@ -150118,7 +149637,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17238426",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_der-untergang_-1.17238426",
+        "name": "Der Untergang",
+        "publishedAt": "2005-05-18T06:00:35+02:00"
+      }
+    ]
   },
   {
     "id": "wb.4509557",
@@ -153149,7 +152676,7 @@
   },
   {
     "id": "wb.4174437",
-    "url": "https://web.archive.org/web/20060528030526/http://www.nrk.no/programmer/radio/filmpolitiet/4174437.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_monstertorsdag_-1.17237014",
     "type": "Movie",
     "name": "Monstertorsdag",
     "originalTitle": null,
@@ -153205,7 +152732,15 @@
         "title",
         "popcorn"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17237014",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_monstertorsdag_-1.17237014",
+        "name": "Monstertorsdag",
+        "publishedAt": "2010-08-07T14:00:55+02:00"
+      }
+    ]
   },
   {
     "id": "wb.4153223",
@@ -153616,65 +153151,6 @@
       "source": "wayback",
       "path": "programmer/radio/filmpolitiet/4128682.html",
       "archiveUrl": "https://web.archive.org/web/20050119021902/http://www.nrk.no/programmer/radio/filmpolitiet/4128682.html",
-      "coAuthors": [],
-      "bylineFrom": "av",
-      "ratingFrom": [
-        "popcorn"
-      ]
-    }
-  },
-  {
-    "id": "wb.4137030",
-    "url": "https://web.archive.org/web/20041212214334/http://www.nrk.no/programmer/radio/filmpolitiet/4137030.html",
-    "type": "Movie",
-    "name": "Confidence",
-    "originalTitle": null,
-    "headline": null,
-    "abstract": "\"Confidence\" har litt av et stjernelag på rollelista. Det har ikke blitt en stjernefilm av den grunn, mener filmpoliti Birger Vestmo.",
-    "rating": 4,
-    "ratingMax": 6,
-    "publishedAt": "2004-10-01T11:52:00+02:00",
-    "modifiedAt": null,
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": null,
-    "section": "Filmpolitiet",
-    "platform": null,
-    "reviewType": "Film",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": null,
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": null,
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": null,
-      "norgespremiereRaw": null,
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 178,
-    "legacy": {
-      "source": "wayback",
-      "path": "programmer/radio/filmpolitiet/4137030.html",
-      "archiveUrl": "https://web.archive.org/web/20041212214334/http://www.nrk.no/programmer/radio/filmpolitiet/4137030.html",
       "coAuthors": [],
       "bylineFrom": "av",
       "ratingFrom": [
@@ -159884,7 +159360,15 @@
       "ratingFrom": [
         "star"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17238457",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_alien_-1.17238457",
+        "name": "Alien",
+        "publishedAt": "2002-07-01T09:36:22+02:00"
+      }
+    ]
   },
   {
     "id": "1.17238445",
@@ -160734,7 +160218,15 @@
       "ratingFrom": [
         "star"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "wb.4137030",
+        "url": "https://web.archive.org/web/20041212214334/http://www.nrk.no/programmer/radio/filmpolitiet/4137030.html",
+        "name": "Confidence",
+        "publishedAt": "2004-10-01T11:52:00+02:00"
+      }
+    ]
   },
   {
     "id": "wb.3097451",
@@ -164951,7 +164443,7 @@
   },
   {
     "id": "wb.2347376",
-    "url": "https://web.archive.org/web/20030314013909/http://www.nrk.no/programmer/radio/filmpolitiet/2347376.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_skjonnheten-og-udyret_-1.17236698",
     "type": "Movie",
     "name": "Skjønnheten og Udyret",
     "originalTitle": null,
@@ -165006,7 +164498,15 @@
       "ratingFrom": [
         "meter"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17236698",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_skjonnheten-og-udyret_-1.17236698",
+        "name": "Skjønnheten og udyret",
+        "publishedAt": "2010-10-27T18:00:51+02:00"
+      }
+    ]
   },
   {
     "id": "wb.2346364",
@@ -165507,7 +165007,7 @@
   },
   {
     "id": "wb.2302198",
-    "url": "https://web.archive.org/web/20030210150340/http://www.nrk.no/programmer/radio/filmpolitiet/2302198.html",
+    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_rabbit-proof-fence_-1.17238456",
     "type": "Movie",
     "name": "Rabbit-proof fence",
     "originalTitle": null,
@@ -165562,7 +165062,15 @@
       "ratingFrom": [
         "meter"
       ]
-    }
+    },
+    "republished": [
+      {
+        "id": "1.17238456",
+        "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_rabbit-proof-fence_-1.17238456",
+        "name": "Rabbit-Proof Fence",
+        "publishedAt": "2002-09-13T11:09:21+02:00"
+      }
+    ]
   },
   {
     "id": "wb.2301984",
@@ -167459,58 +166967,6 @@
     }
   },
   {
-    "id": "1.17238456",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_rabbit-proof-fence_-1.17238456",
-    "type": "Movie",
-    "name": "Rabbit-Proof Fence",
-    "originalTitle": null,
-    "headline": "Rabbit-Proof Fence",
-    "abstract": "ANMELDELSE: «Rabbit-Proof Fence»",
-    "rating": 5,
-    "ratingMax": 6,
-    "publishedAt": "2002-09-13T11:09:21+02:00",
-    "modifiedAt": "2025-01-31T10:19:24+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/xHumVWAby7PSAHuq5FN6OwW5TrxaYvjszCrmsnSz5FXA.jpg",
-    "section": "filmpolitiet",
-    "platform": "Norsk Filmdistribusjon",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Philip Noyce",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Drama"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": "11",
-      "norgespremiere": "2002-09-13",
-      "norgespremiereRaw": "13.09.2002",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 340
-  },
-  {
     "id": "wb.2130513",
     "url": "https://web.archive.org/web/20040310072156/http://www.nrk.no/programmer/radio/filmpolitiet/2130513.html",
     "type": "Movie",
@@ -168689,60 +168145,6 @@
         "meter"
       ]
     }
-  },
-  {
-    "id": "1.17238457",
-    "url": "https://www.nrk.no/filmpolitiet/anmeldelse_--_alien_-1.17238457",
-    "type": "Movie",
-    "name": "Alien",
-    "originalTitle": null,
-    "headline": "Alien – Director’s Cut",
-    "abstract": "ANMELDELSE: «Alien»",
-    "rating": 6,
-    "ratingMax": 6,
-    "publishedAt": "2002-07-01T09:36:22+02:00",
-    "modifiedAt": "2025-01-31T10:19:33+01:00",
-    "author": {
-      "id": "18.264",
-      "name": "Birger Vestmo",
-      "url": "https://www.nrk.no/forfatter/birger-vestmo-18.264",
-      "email": "birger.vestmo@nrk.no"
-    },
-    "image": "https://gfx.nrk.no/gA-huV4oC4mhHLanlVOPCQAceoPz2WWKF_dEyhlU92aQ.jpg",
-    "section": "filmpolitiet",
-    "platform": "Twentieth Century Fox Norway",
-    "reviewType": "Film",
-    "language": "nb",
-    "factbox": {
-      "tittel": null,
-      "originaltittel": null,
-      "regi": "Ridley Scott",
-      "serieskaper": null,
-      "manus": null,
-      "skuespillere": null,
-      "distributor": null,
-      "sjanger": [
-        "Sci-fi",
-        "Skrekk",
-        "Thriller"
-      ],
-      "lengde": null,
-      "lengdeMinutes": null,
-      "aldersgrense": null,
-      "norgespremiere": "2003-10-29",
-      "norgespremiereRaw": "29.10.2003",
-      "produksjonsAr": null,
-      "land": null,
-      "sprak": null,
-      "produsent": null,
-      "foto": null,
-      "musikk": null,
-      "klipp": null,
-      "basertPa": null,
-      "utgiver": null,
-      "spillselskap": null
-    },
-    "wordCount": 453
   },
   {
     "id": "wb.1957613",
