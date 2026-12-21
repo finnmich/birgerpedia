@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T09:49:17.882Z",
+  "updatedAt": "2026-12-21T11:20:36.326Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
@@ -564,103 +564,103 @@
     },
     "1.17231024": {
       "url": "https://www.nrk.no/filmpolitiet/ingen-pris-til-den-beste-filmen-1.17231024",
-      "checkedAt": "2026-12-08T14:59:59.508Z"
+      "checkedAt": "2026-12-21T11:20:11.655Z"
     },
     "1.17231025": {
       "url": "https://www.nrk.no/filmpolitiet/dromte-om-a-vaere-16-arig-jente-1.17231025",
-      "checkedAt": "2026-12-08T15:00:00.637Z"
+      "checkedAt": "2026-12-21T11:20:12.321Z"
     },
     "1.17231031": {
       "url": "https://www.nrk.no/filmpolitiet/var-pa-syre-i-flere-filmklipp-1.17231031",
-      "checkedAt": "2026-12-08T15:00:01.704Z"
+      "checkedAt": "2026-12-21T11:20:13.556Z"
     },
     "1.17231034": {
       "url": "https://www.nrk.no/filmpolitiet/_-det-handler-om-a-ta-sjanser-1.17231034",
-      "checkedAt": "2026-12-08T15:00:02.609Z"
+      "checkedAt": "2026-12-21T11:20:14.317Z"
     },
     "1.17231037": {
       "url": "https://www.nrk.no/filmpolitiet/_-dette-er-ikke-typen-film-man-gjor-veldig-mye-research-for-1.17231037",
-      "checkedAt": "2026-12-08T15:00:04.435Z"
+      "checkedAt": "2026-12-21T11:20:15.324Z"
     },
     "1.17231039": {
       "url": "https://www.nrk.no/filmpolitiet/_-det-er-mye-mere-glam_-1.17231039",
-      "checkedAt": "2026-12-08T15:00:04.979Z"
+      "checkedAt": "2026-12-21T11:20:16.504Z"
     },
     "1.17231040": {
       "url": "https://www.nrk.no/filmpolitiet/disse-kan-vinne-gullpalmen-1.17231040",
-      "checkedAt": "2026-12-08T15:00:05.688Z"
+      "checkedAt": "2026-12-21T11:20:17.507Z"
     },
     "1.17231042": {
       "url": "https://www.nrk.no/filmpolitiet/_-han-er-sin-egen-sjanger_-1.17231042",
-      "checkedAt": "2026-12-08T15:00:06.984Z"
+      "checkedAt": "2026-12-21T11:20:18.337Z"
     },
     "1.17231044": {
       "url": "https://www.nrk.no/filmpolitiet/_-jeg-vil-lage-filmer-resten-av-livet_-1.17231044",
-      "checkedAt": "2026-12-08T15:00:07.975Z"
+      "checkedAt": "2026-12-21T11:20:19.488Z"
     },
     "1.17231046": {
       "url": "https://www.nrk.no/filmpolitiet/_-det-burde-gjore-deg-sint_-1.17231046",
-      "checkedAt": "2026-12-08T15:00:08.904Z"
+      "checkedAt": "2026-12-21T11:20:20.474Z"
     },
     "1.17231050": {
       "url": "https://www.nrk.no/filmpolitiet/_-det-blir-ikke-en-president-trump_-1.17231050",
-      "checkedAt": "2026-12-08T15:00:10.097Z"
+      "checkedAt": "2026-12-21T11:20:21.511Z"
     },
     "1.17231057": {
       "url": "https://www.nrk.no/filmpolitiet/_-jeg-vil-ikke-konkurrere-1.17231057",
-      "checkedAt": "2026-12-08T15:00:11.046Z"
+      "checkedAt": "2026-12-21T11:20:22.552Z"
     },
     "1.17231060": {
       "url": "https://www.nrk.no/filmpolitiet/festival-for-gamle-menn-1.17231060",
-      "checkedAt": "2026-12-08T15:00:12.009Z"
+      "checkedAt": "2026-12-21T11:20:23.498Z"
     },
     "1.17231124": {
       "url": "https://www.nrk.no/filmpolitiet/filmpolitiets-tv-paske-1.17231124",
-      "checkedAt": "2026-12-08T15:00:12.876Z"
+      "checkedAt": "2026-12-21T11:20:24.286Z"
     },
     "1.17231156": {
       "url": "https://www.nrk.no/filmpolitiet/endelig-oscar-til-leo-1.17231156",
-      "checkedAt": "2026-12-08T15:00:14.583Z"
+      "checkedAt": "2026-12-21T11:20:25.332Z"
     },
     "1.17231157": {
       "url": "https://www.nrk.no/filmpolitiet/disse-vinner-oscar-i-ar-1.17231157",
-      "checkedAt": "2026-12-08T15:00:14.983Z"
+      "checkedAt": "2026-12-21T11:20:26.599Z"
     },
     "1.17231251": {
       "url": "https://www.nrk.no/filmpolitiet/disse-vinner-golden-globe-i-natt-1.17231251",
-      "checkedAt": "2026-12-08T15:00:15.942Z"
+      "checkedAt": "2026-12-21T11:20:28.016Z"
     },
     "1.17231261": {
       "url": "https://www.nrk.no/filmpolitiet/topp-10_-filmene-vi-gleder-oss-til-i-2016-1.17231261",
-      "checkedAt": "2026-12-09T17:29:07.006Z"
+      "checkedAt": "2026-12-21T11:20:28.290Z"
     },
     "1.17231374": {
       "url": "https://www.nrk.no/filmpolitiet/_star-wars_-har-blitt-myte-1.17231374",
-      "checkedAt": "2026-12-09T17:29:07.948Z"
+      "checkedAt": "2026-12-21T11:20:29.487Z"
     },
     "1.17231406": {
       "url": "https://www.nrk.no/filmpolitiet/_-han-er-en-stor-regissor_-1.17231406",
-      "checkedAt": "2026-12-09T17:29:08.947Z"
+      "checkedAt": "2026-12-21T11:20:30.578Z"
     },
     "1.17231439": {
       "url": "https://www.nrk.no/filmpolitiet/flyktninger-pa-film-1.17231439",
-      "checkedAt": "2026-12-09T17:29:11.400Z"
+      "checkedAt": "2026-12-21T11:20:32.538Z"
     },
     "1.17231462": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-filmer-om-diktatur-1.17231462",
-      "checkedAt": "2026-12-09T17:29:11.674Z"
+      "checkedAt": "2026-12-21T11:20:32.760Z"
     },
     "1.17231621": {
       "url": "https://www.nrk.no/filmpolitiet/er-dette-arets-gullpalme-vinner_-1.17231621",
-      "checkedAt": "2026-12-09T17:29:12.993Z"
+      "checkedAt": "2026-12-21T11:20:34.063Z"
     },
     "1.17231626": {
       "url": "https://www.nrk.no/filmpolitiet/fikk-ideen-til-sin-nye-film-hjemme-1.17231626",
-      "checkedAt": "2026-12-09T17:29:14.337Z"
+      "checkedAt": "2026-12-21T11:20:34.921Z"
     },
     "1.17231630": {
       "url": "https://www.nrk.no/filmpolitiet/blir-gjenkjent-som-batmans-butler-1.17231630",
-      "checkedAt": "2026-12-09T17:29:14.780Z"
+      "checkedAt": "2026-12-21T11:20:36.212Z"
     },
     "1.17231639": {
       "url": "https://www.nrk.no/filmpolitiet/_-seksualitet-er-en-privatsak-1.17231639",
