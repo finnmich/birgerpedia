@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-21T11:20:10.774Z",
+  "fetchedAt": "2026-12-23T11:01:54.213Z",
   "pageCount": 2,
-  "pluggCount": 3001,
+  "pluggCount": 3002,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "ringenes-herre-ringens-brorskap-en-umiddelbar-klassiker-1535620",
+      "title": "En umiddelbar klassiker!",
+      "description": "«Ringenes herre: Ringens brorskap» er en fabelaktig eventyrfilm og en umiddelbar klassiker!",
+      "url": "https://www.nrk.no/artikkel/ringenes-herre-ringens-brorskap-en-umiddelbar-klassiker-1535620",
+      "image": null,
+      "published": "2026-12-22T23:00:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "harry-potter-og-dodstalismanene-del-1-2010-akkurat-passe-eventyrlig-1536074",
       "title": "Harry Potter og Dødstalismanene - Del 1",

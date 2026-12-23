@@ -171616,6 +171616,67 @@
     }
   },
   {
+    "id": "ringenes-herre-ringens-brorskap-en-umiddelbar-klassiker-1535620",
+    "url": "https://www.nrk.no/artikkel/ringenes-herre-ringens-brorskap-en-umiddelbar-klassiker-1535620",
+    "type": "Movie",
+    "name": "Ringenes herre: Ringens brorskap",
+    "originalTitle": null,
+    "headline": "En umiddelbar klassiker!",
+    "abstract": "«Ringenes herre: Ringens brorskap» er en fabelaktig eventyrfilm og en umiddelbar klassiker!",
+    "rating": 6,
+    "ratingMax": 6,
+    "publishedAt": "2001-12-23T12:00:00Z",
+    "modifiedAt": null,
+    "author": {
+      "id": null,
+      "name": "Birger Vestmo",
+      "url": "https://www.nrk.no/forfatter/birger-vestmo-3936",
+      "email": "birger.vestmo@nrk.no"
+    },
+    "image": "https://bilder.nrk.no/UXqmMGW04Bp70Cf7zi2pNA?im=Crop%2Crect%3D(0%2C(func%3DoriginalHeight*0.0026)%2C(func%3DoriginalWidth*1)%2C(func%3DoriginalHeight*0.9948))%2Cgravity%3DNorthWest%3BResize%2Cwidth%3D2000&token=exp=1829541618~hmac=dcad22057ef8d3cde3a816f35b79583f9d024d9ae69e23507ad5a2a0945f5936",
+    "section": null,
+    "platform": "Kjøp og leie hos digitale tjenester og til strømming hos Prime Video",
+    "reviewType": "Film",
+    "language": "nb",
+    "factbox": {
+      "tittel": null,
+      "originaltittel": null,
+      "regi": null,
+      "serieskaper": null,
+      "manus": null,
+      "skuespillere": null,
+      "distributor": null,
+      "sjanger": [
+        "Action",
+        "eventyr"
+      ],
+      "lengde": null,
+      "lengdeMinutes": null,
+      "aldersgrense": "12 år",
+      "norgespremiere": "2001-12-19",
+      "norgespremiereRaw": "19. desember 2001",
+      "produksjonsAr": null,
+      "land": null,
+      "sprak": null,
+      "produsent": null,
+      "foto": null,
+      "musikk": null,
+      "klipp": null,
+      "basertPa": null,
+      "utgiver": null,
+      "spillselskap": null
+    },
+    "wordCount": 431,
+    "republished": [
+      {
+        "id": "ringenes-herre-ringens-brorskap-en-umiddelbar-klassiker-1535620",
+        "url": "https://www.nrk.no/artikkel/ringenes-herre-ringens-brorskap-en-umiddelbar-klassiker-1535620",
+        "name": "Ringenes herre: Ringens brorskap",
+        "publishedAt": "2026-12-22T23:00:00.000Z"
+      }
+    ]
+  },
+  {
     "id": "wb.1525846",
     "url": "https://web.archive.org/web/20030820140928/http://www.nrk.no/programmer/radio/filmpolitiet/1525846.html",
     "type": "Movie",
