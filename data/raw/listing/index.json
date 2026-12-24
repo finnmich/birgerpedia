@@ -1,10 +1,19 @@
 {
   "authorId": "18.264",
-  "fetchedAt": "2026-12-23T11:01:54.213Z",
+  "fetchedAt": "2026-12-24T11:02:51.755Z",
   "pageCount": 2,
-  "pluggCount": 3002,
+  "pluggCount": 3003,
   "stoppedEarly": true,
   "plugs": [
+    {
+      "id": "ringenes-herre-ringens-brorskap-2001-en-umiddelbar-klassiker-1535620",
+      "title": "En umiddelbar klassiker!",
+      "description": "«Ringenes herre: Ringens brorskap» er en fabelaktig eventyrfilm og en umiddelbar klassiker!",
+      "url": "https://www.nrk.no/artikkel/ringenes-herre-ringens-brorskap-2001-en-umiddelbar-klassiker-1535620",
+      "image": null,
+      "published": "2026-12-22T23:00:00.000Z",
+      "source": "newcms"
+    },
     {
       "id": "ringenes-herre-ringens-brorskap-en-umiddelbar-klassiker-1535620",
       "title": "En umiddelbar klassiker!",
