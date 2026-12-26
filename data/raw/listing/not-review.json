@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:14:10.503Z",
+  "updatedAt": "2026-12-26T10:43:24.058Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
@@ -160,35 +160,35 @@
     },
     "1.17228898": {
       "url": "https://www.nrk.no/filmpolitiet/den-storste-filmen-i-venezia-er-litt-norsk-1.17228898",
-      "checkedAt": "2026-12-15T23:56:07.489Z"
+      "checkedAt": "2026-12-26T10:42:58.760Z"
     },
     "1.15492356": {
       "url": "https://www.nrk.no/kultur/anbefaling_-10-filmar-og-tv-seriar-om-idrett-1.15492356",
-      "checkedAt": "2026-12-15T23:56:08.113Z"
+      "checkedAt": "2026-12-26T10:42:59.694Z"
     },
     "1.15499438": {
       "url": "https://www.nrk.no/kultur/anbefaling_-22.-juli-filmer-og--serier-1.15499438",
-      "checkedAt": "2026-12-15T23:56:09.110Z"
+      "checkedAt": "2026-12-26T10:43:00.691Z"
     },
     "1.15479692": {
       "url": "https://www.nrk.no/kultur/anbefaling_-franske-kulturtips-1.15479692",
-      "checkedAt": "2026-12-15T23:56:10.176Z"
+      "checkedAt": "2026-12-26T10:43:01.706Z"
     },
     "1.15485518": {
       "url": "https://www.nrk.no/kultur/anbefaling_-amerikanske-kulturtips-til-4.-juli-1.15485518",
-      "checkedAt": "2026-12-15T23:56:11.131Z"
+      "checkedAt": "2026-12-26T10:43:03.582Z"
     },
     "1.17228942": {
       "url": "https://www.nrk.no/filmpolitiet/10-filmer-vi-gleder-oss-til-i-sommer-1.17228942",
-      "checkedAt": "2026-12-15T23:56:12.101Z"
+      "checkedAt": "2026-12-26T10:43:03.853Z"
     },
     "1.15479647": {
       "url": "https://www.nrk.no/kultur/anbefaling_-20-danske-og-svenske-kulturtips-1.15479647",
-      "checkedAt": "2026-12-15T23:56:14.494Z"
+      "checkedAt": "2026-12-26T10:43:06.708Z"
     },
     "1.17228997": {
       "url": "https://www.nrk.no/filmpolitiet/mangfoldet-var-arets-storste-oscar-vinner-1.17228997",
-      "checkedAt": "2026-12-15T23:56:15.053Z"
+      "checkedAt": "2026-12-26T10:43:07.314Z"
     },
     "1.17229001": {
       "url": "https://www.nrk.no/filmpolitiet/7-oscar-filmer-du-bor-se-1.17229001",
@@ -1112,71 +1112,71 @@
     },
     "1.17236095": {
       "url": "https://www.nrk.no/filmpolitiet/_-kritikere-skremmer-meg_-1.17236095",
-      "checkedAt": "2026-12-14T20:10:50.614Z"
+      "checkedAt": "2026-12-26T10:43:08.106Z"
     },
     "1.17236100": {
       "url": "https://www.nrk.no/filmpolitiet/emily-browning-imponerer-i-cannes-1.17236100",
-      "checkedAt": "2026-12-14T20:10:51.592Z"
+      "checkedAt": "2026-12-26T10:43:09.102Z"
     },
     "1.17236107": {
       "url": "https://www.nrk.no/filmpolitiet/_-jeg-har-store-forventninger_-1.17236107",
-      "checkedAt": "2026-12-14T20:10:52.665Z"
+      "checkedAt": "2026-12-26T10:43:10.138Z"
     },
     "1.17236209": {
       "url": "https://www.nrk.no/filmpolitiet/kanon-for-limbo-1.17236209",
-      "checkedAt": "2026-12-14T20:10:53.672Z"
+      "checkedAt": "2026-12-26T10:43:11.188Z"
     },
     "1.17236352": {
       "url": "https://www.nrk.no/filmpolitiet/kortfilmkonkurransen-stjerneskudd-2011-1.17236352",
-      "checkedAt": "2026-12-14T20:10:54.610Z"
+      "checkedAt": "2026-12-26T10:43:11.976Z"
     },
     "1.17236353": {
       "url": "https://www.nrk.no/filmpolitiet/pameldingskjema-stjerneskudd-2011-1.17236353",
-      "checkedAt": "2026-12-14T20:10:55.513Z"
+      "checkedAt": "2026-12-26T10:43:12.924Z"
     },
     "1.17236460": {
       "url": "https://www.nrk.no/filmpolitiet/samarbeider-med-hollywood-legende-1.17236460",
-      "checkedAt": "2026-12-14T20:10:56.580Z"
+      "checkedAt": "2026-12-26T10:43:13.904Z"
     },
     "1.17236462": {
       "url": "https://www.nrk.no/filmpolitiet/hjelp_-jeg-er-oscar-nominert_-1.17236462",
-      "checkedAt": "2026-12-14T20:10:57.457Z"
+      "checkedAt": "2026-12-26T10:43:15.065Z"
     },
     "1.17236482": {
       "url": "https://www.nrk.no/filmpolitiet/nakensjokk-pa-tiff_-1.17236482",
-      "checkedAt": "2026-12-14T20:10:58.407Z"
+      "checkedAt": "2026-12-26T10:43:15.896Z"
     },
     "1.17236491": {
       "url": "https://www.nrk.no/filmpolitiet/_-i_ll-be-back_-1.17236491",
-      "checkedAt": "2026-12-14T20:10:59.441Z"
+      "checkedAt": "2026-12-26T10:43:16.898Z"
     },
     "1.17236544": {
       "url": "https://www.nrk.no/filmpolitiet/de-10-beste_-basta_-1.17236544",
-      "checkedAt": "2026-12-14T20:11:00.379Z"
+      "checkedAt": "2026-12-26T10:43:17.914Z"
     },
     "1.17236548": {
       "url": "https://www.nrk.no/filmpolitiet/rockeulven-fra-ostblokken-1.17236548",
-      "checkedAt": "2026-12-14T20:11:01.361Z"
+      "checkedAt": "2026-12-26T10:43:18.905Z"
     },
     "1.17236565": {
       "url": "https://www.nrk.no/filmpolitiet/de-beste-filmgavene-1.17236565",
-      "checkedAt": "2026-12-14T20:11:02.397Z"
+      "checkedAt": "2026-12-26T10:43:19.882Z"
     },
     "1.17236694": {
       "url": "https://www.nrk.no/filmpolitiet/noomi-mot-alien_-1.17236694",
-      "checkedAt": "2026-12-14T20:11:03.373Z"
+      "checkedAt": "2026-12-26T10:43:20.883Z"
     },
     "1.17236716": {
       "url": "https://www.nrk.no/filmpolitiet/pa-fest-med-jonas-1.17236716",
-      "checkedAt": "2026-12-14T20:11:04.373Z"
+      "checkedAt": "2026-12-26T10:43:22.070Z"
     },
     "1.17236721": {
       "url": "https://www.nrk.no/filmpolitiet/_-speed-er-bra-for-deg-1.17236721",
-      "checkedAt": "2026-12-14T20:11:05.537Z"
+      "checkedAt": "2026-12-26T10:43:23.059Z"
     },
     "1.17236723": {
       "url": "https://www.nrk.no/filmpolitiet/dolph-lundgren-og-finanskrisa-1.17236723",
-      "checkedAt": "2026-12-14T20:11:06.638Z"
+      "checkedAt": "2026-12-26T10:43:23.974Z"
     },
     "1.17236742": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-slashere-1.17236742",
