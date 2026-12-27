@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:43:24.058Z",
+  "updatedAt": "2026-12-27T10:48:39.656Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
@@ -192,35 +192,35 @@
     },
     "1.17229001": {
       "url": "https://www.nrk.no/filmpolitiet/7-oscar-filmer-du-bor-se-1.17229001",
-      "checkedAt": "2026-12-16T14:58:14.000Z"
+      "checkedAt": "2026-12-27T10:48:15.610Z"
     },
     "1.15397956": {
       "url": "https://www.nrk.no/kultur/anbefaling_-ni-filmtips-som-kan-samle-hele-familien-foran-tv-en-1.15397956",
-      "checkedAt": "2026-12-16T14:58:14.632Z"
+      "checkedAt": "2026-12-27T10:48:16.489Z"
     },
     "1.17229048": {
       "url": "https://www.nrk.no/filmpolitiet/10-strommetips-til-golden-globe-helga-1.17229048",
-      "checkedAt": "2026-12-16T14:58:15.616Z"
+      "checkedAt": "2026-12-27T10:48:17.526Z"
     },
     "1.17229102": {
       "url": "https://www.nrk.no/filmpolitiet/2021_-filmene-vi-gleder-oss-til-1.17229102",
-      "checkedAt": "2026-12-16T14:58:16.622Z"
+      "checkedAt": "2026-12-27T10:48:18.527Z"
     },
     "1.17229103": {
       "url": "https://www.nrk.no/filmpolitiet/2021_-seriene-vi-gleder-oss-til-1.17229103",
-      "checkedAt": "2026-12-16T14:58:17.668Z"
+      "checkedAt": "2026-12-27T10:48:19.511Z"
     },
     "1.17229107": {
       "url": "https://www.nrk.no/filmpolitiet/2020_-arets-beste-filmer-1.17229107",
-      "checkedAt": "2026-12-16T14:58:18.743Z"
+      "checkedAt": "2026-12-27T10:48:20.493Z"
     },
     "1.17229145": {
       "url": "https://www.nrk.no/filmpolitiet/ti-grunner-til-at-vi-elsker-_alene-hjemme_-1.17229145",
-      "checkedAt": "2026-12-16T14:58:19.639Z"
+      "checkedAt": "2026-12-27T10:48:21.477Z"
     },
     "1.15208249": {
       "url": "https://www.nrk.no/kultur/anbefaling_-14-filmer-og-serier-for-enhver-smak-til-halloween-1.15208249",
-      "checkedAt": "2026-12-16T14:58:20.611Z"
+      "checkedAt": "2026-12-27T10:48:22.489Z"
     },
     "1.17229189": {
       "url": "https://www.nrk.no/filmpolitiet/8-emmy-serier-du-bor-sjekke-ut-1.17229189",
@@ -1180,71 +1180,71 @@
     },
     "1.17236742": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-slashere-1.17236742",
-      "checkedAt": "2026-12-15T23:56:15.654Z"
+      "checkedAt": "2026-12-27T10:48:23.741Z"
     },
     "1.17236840": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-george-clooney-1.17236840",
-      "checkedAt": "2026-12-15T23:56:16.668Z"
+      "checkedAt": "2026-12-27T10:48:24.767Z"
     },
     "1.17236877": {
       "url": "https://www.nrk.no/filmpolitiet/_-hans-og-grete_-1.17236877",
-      "checkedAt": "2026-12-15T23:56:17.658Z"
+      "checkedAt": "2026-12-27T10:48:25.664Z"
     },
     "1.17236911": {
       "url": "https://www.nrk.no/filmpolitiet/baz-pa-blu-ray-1.17236911",
-      "checkedAt": "2026-12-15T23:56:18.849Z"
+      "checkedAt": "2026-12-27T10:48:26.664Z"
     },
     "1.17236938": {
       "url": "https://www.nrk.no/filmpolitiet/stjerne-i-sikte-1.17236938",
-      "checkedAt": "2026-12-15T23:56:19.881Z"
+      "checkedAt": "2026-12-27T10:48:27.637Z"
     },
     "1.17236946": {
       "url": "https://www.nrk.no/filmpolitiet/disse-vant-amanda_-1.17236946",
-      "checkedAt": "2026-12-15T23:56:20.771Z"
+      "checkedAt": "2026-12-27T10:48:28.845Z"
     },
     "1.17236995": {
       "url": "https://www.nrk.no/filmpolitiet/cera-kommer_-1.17236995",
-      "checkedAt": "2026-12-15T23:56:21.811Z"
+      "checkedAt": "2026-12-27T10:48:29.621Z"
     },
     "1.17237006": {
       "url": "https://www.nrk.no/filmpolitiet/john-carter_-1.17237006",
-      "checkedAt": "2026-12-15T23:56:23.140Z"
+      "checkedAt": "2026-12-27T10:48:31.201Z"
     },
     "1.17237011": {
       "url": "https://www.nrk.no/filmpolitiet/legenden-jackie-chan-1.17237011",
-      "checkedAt": "2026-12-15T23:56:23.731Z"
+      "checkedAt": "2026-12-27T10:48:31.804Z"
     },
     "1.17237013": {
       "url": "https://www.nrk.no/filmpolitiet/tom-cruise-rir-igjen_-1.17237013",
-      "checkedAt": "2026-12-15T23:56:24.908Z"
+      "checkedAt": "2026-12-27T10:48:32.694Z"
     },
     "1.17237015": {
       "url": "https://www.nrk.no/filmpolitiet/topp-5_-filmvapen-1.17237015",
-      "checkedAt": "2026-12-15T23:56:25.777Z"
+      "checkedAt": "2026-12-27T10:48:33.677Z"
     },
     "1.17237023": {
       "url": "https://www.nrk.no/filmpolitiet/forbuden-film-1.17237023",
-      "checkedAt": "2026-12-15T23:56:26.774Z"
+      "checkedAt": "2026-12-27T10:48:34.531Z"
     },
     "1.17237032": {
       "url": "https://www.nrk.no/filmpolitiet/predatorene-er-tilbake_-1.17237032",
-      "checkedAt": "2026-12-15T23:56:27.851Z"
+      "checkedAt": "2026-12-27T10:48:35.471Z"
     },
     "1.17237199": {
       "url": "https://www.nrk.no/filmpolitiet/steven-seagal-1.17237199",
-      "checkedAt": "2026-12-15T23:56:28.688Z"
+      "checkedAt": "2026-12-27T10:48:36.484Z"
     },
     "1.17237224": {
       "url": "https://www.nrk.no/filmpolitiet/zwart-suksess_-1.17237224",
-      "checkedAt": "2026-12-15T23:56:29.831Z"
+      "checkedAt": "2026-12-27T10:48:37.484Z"
     },
     "1.17237242": {
       "url": "https://www.nrk.no/filmpolitiet/del-toro-har-det-vondt-1.17237242",
-      "checkedAt": "2026-12-15T23:56:30.821Z"
+      "checkedAt": "2026-12-27T10:48:38.664Z"
     },
     "1.17237243": {
       "url": "https://www.nrk.no/filmpolitiet/vampyrer_-aliens-og-cruise-1.17237243",
-      "checkedAt": "2026-12-15T23:56:31.836Z"
+      "checkedAt": "2026-12-27T10:48:39.630Z"
     },
     "1.17237246": {
       "url": "https://www.nrk.no/filmpolitiet/snehvit-blir-slem_-1.17237246",
