@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:48:39.656Z",
+  "updatedAt": "2026-12-28T12:39:04.668Z",
   "note": "Listing plugs with no schema.org Review markup. Skipped by crawl-articles.mjs, re-checked on rotation.",
   "ids": {
     "10-filmer-vi-gleder-oss-til-i-host-1523805": {
@@ -224,35 +224,35 @@
     },
     "1.17229189": {
       "url": "https://www.nrk.no/filmpolitiet/8-emmy-serier-du-bor-sjekke-ut-1.17229189",
-      "checkedAt": "2026-12-17T10:40:53.611Z"
+      "checkedAt": "2026-12-28T12:38:40.804Z"
     },
     "1.17229202": {
       "url": "https://www.nrk.no/filmpolitiet/14-serier-vi-gleder-oss-til-i-host-1.17229202",
-      "checkedAt": "2026-12-17T10:40:54.187Z"
+      "checkedAt": "2026-12-28T12:38:41.763Z"
     },
     "1.15072455": {
       "url": "https://www.nrk.no/kultur/anbefaling_-15-tips-til-serier-og-filmer-om-skoleliv-1.15072455",
-      "checkedAt": "2026-12-17T10:40:55.232Z"
+      "checkedAt": "2026-12-28T12:38:42.529Z"
     },
     "1.15073802": {
       "url": "https://www.nrk.no/kultur/anbefaling_-9-tips-til-boker_-filmar-og-spel-som-gir-feriestemning-1.15073802",
-      "checkedAt": "2026-12-17T10:40:56.192Z"
+      "checkedAt": "2026-12-28T12:38:43.466Z"
     },
     "1.15058825": {
       "url": "https://www.nrk.no/kultur/anbefaling_-13-tips-til-filmsommeren-1.15058825",
-      "checkedAt": "2026-12-17T10:40:57.184Z"
+      "checkedAt": "2026-12-28T12:38:44.466Z"
     },
     "1.17229285": {
       "url": "https://www.nrk.no/filmpolitiet/_-vil-vise-mitt-sanne-jeg-1.17229285",
-      "checkedAt": "2026-12-17T10:40:58.239Z"
+      "checkedAt": "2026-12-28T12:38:45.713Z"
     },
     "1.14965955": {
       "url": "https://www.nrk.no/kultur/underholdning-for-enhver-smak-_-over-200-anbefalinger-1.14965955",
-      "checkedAt": "2026-12-17T10:40:59.204Z"
+      "checkedAt": "2026-12-28T12:38:47.389Z"
     },
     "1.17229295": {
       "url": "https://www.nrk.no/filmpolitiet/9-filmtips-til-deg-som-savner-hytta-1.17229295",
-      "checkedAt": "2026-12-17T10:41:00.188Z"
+      "checkedAt": "2026-12-28T12:38:47.809Z"
     },
     "1.17229297": {
       "url": "https://www.nrk.no/filmpolitiet/filmpolitiets-store-paskeguide-1.17229297",
@@ -1248,71 +1248,71 @@
     },
     "1.17237246": {
       "url": "https://www.nrk.no/filmpolitiet/snehvit-blir-slem_-1.17237246",
-      "checkedAt": "2026-12-16T14:58:21.603Z"
+      "checkedAt": "2026-12-28T12:38:48.780Z"
     },
     "1.17237249": {
       "url": "https://www.nrk.no/filmpolitiet/arne-treholt-som-ninja_-1.17237249",
-      "checkedAt": "2026-12-16T14:58:22.859Z"
+      "checkedAt": "2026-12-28T12:38:49.629Z"
     },
     "1.17237264": {
       "url": "https://www.nrk.no/filmpolitiet/hobbiten-i-trobbel_-1.17237264",
-      "checkedAt": "2026-12-16T14:58:23.652Z"
+      "checkedAt": "2026-12-28T12:38:50.590Z"
     },
     "1.17237313": {
       "url": "https://www.nrk.no/filmpolitiet/_-fra-sverd-til-maskingevaer_-1.17237313",
-      "checkedAt": "2026-12-16T14:58:24.805Z"
+      "checkedAt": "2026-12-28T12:38:51.794Z"
     },
     "1.17237394": {
       "url": "https://www.nrk.no/filmpolitiet/hvem-vinner-oscar-prisene_-1.17237394",
-      "checkedAt": "2026-12-16T14:58:25.593Z"
+      "checkedAt": "2026-12-28T12:38:52.632Z"
     },
     "1.6957422": {
       "url": "https://www.nrk.no/trondelag/kjendisfilm-apner-kosmorama-1.6957422",
-      "checkedAt": "2026-12-16T14:58:26.601Z"
+      "checkedAt": "2026-12-28T12:38:53.916Z"
     },
     "1.17237487": {
       "url": "https://www.nrk.no/filmpolitiet/gled-deg_-1.17237487",
-      "checkedAt": "2026-12-16T14:58:27.765Z"
+      "checkedAt": "2026-12-28T12:38:54.790Z"
     },
     "1.17253308": {
       "url": "https://www.nrk.no/filmpolitiet/rockeulver-fra-ostblokken-1.17253308",
-      "checkedAt": "2026-12-16T14:58:28.814Z"
+      "checkedAt": "2026-12-28T12:38:55.630Z"
     },
     "1.17237605": {
       "url": "https://www.nrk.no/filmpolitiet/filmpolitiet-minnes-patrick-swayze-1.17237605",
-      "checkedAt": "2026-12-16T14:58:29.624Z"
+      "checkedAt": "2026-12-28T12:38:56.651Z"
     },
     "1.6741723": {
       "url": "https://www.nrk.no/kultur/her-er-amanda-vinnerne-1.6741723",
-      "checkedAt": "2026-12-16T14:58:31.133Z"
+      "checkedAt": "2026-12-28T12:38:58.037Z"
     },
     "1.17253265": {
       "url": "https://www.nrk.no/filmpolitiet/pass-opp-for-dildoen_-1.17253265",
-      "checkedAt": "2026-12-16T14:58:31.822Z"
+      "checkedAt": "2026-12-28T12:38:58.626Z"
     },
     "1.17253259": {
       "url": "https://www.nrk.no/filmpolitiet/historien-stinker-1.17253259",
-      "checkedAt": "2026-12-16T14:58:32.872Z"
+      "checkedAt": "2026-12-28T12:38:59.750Z"
     },
     "1.6589267": {
       "url": "https://www.nrk.no/tromsogfinnmark/will-ferrell-i-ny-wirkola-film-1.6589267",
-      "checkedAt": "2026-12-16T14:58:33.623Z"
+      "checkedAt": "2026-12-28T12:39:00.656Z"
     },
     "1.6251174": {
       "url": "https://www.nrk.no/kultur/racingspillet-pure-1.6251174",
-      "checkedAt": "2026-12-16T14:58:34.791Z"
+      "checkedAt": "2026-12-28T12:39:01.772Z"
     },
     "1.6221164": {
       "url": "https://www.nrk.no/kultur/tryneknusing-i-facebreaker-1.6221164",
-      "checkedAt": "2026-12-16T14:58:35.890Z"
+      "checkedAt": "2026-12-28T12:39:02.861Z"
     },
     "1.6185376": {
       "url": "https://www.nrk.no/kultur/arn-_-riket-ved-veiens...-4_-1.6185376",
-      "checkedAt": "2026-12-16T14:58:36.702Z"
+      "checkedAt": "2026-12-28T12:39:03.838Z"
     },
     "1.6179705": {
       "url": "https://www.nrk.no/kultur/amanda-prisene-utdelt_-1.6179705",
-      "checkedAt": "2026-12-16T14:58:37.588Z"
+      "checkedAt": "2026-12-28T12:39:04.643Z"
     },
     "1.6179590": {
       "url": "https://www.nrk.no/kultur/klart-for-amanda_-1.6179590",
